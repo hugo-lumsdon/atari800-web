@@ -4,6 +4,7 @@ const canvas = document.querySelector('canvas');
 const context = canvas.getContext('2d');
 const image = context.createImageData(canvas.width, canvas.height);
 const el = id => document.getElementById(id);
+const tube = el('tube');
 const button = el('power'), file = el('file'), status = el('status');
 const hardware = ['machine','memory','video','basic','file'].map(el);
 const keys = new Set(), typed = [];
@@ -118,6 +119,7 @@ function wireDial(dial,target) {
 
 let displayBounds, controls;
 const stage = el('stage');
+el('scene').addEventListener('load',prepareFeedback);
 function layoutView() {
   if (!displayBounds) return;
   const mode = el('view').value;
@@ -307,7 +309,6 @@ const notice = message => {
   el('notice').textContent = message;
   el('notice').hidden = !message;
 };
-const tube = el('tube');
 for (const type of ['dragenter','dragover','drop']) {
   window.addEventListener(type, event => {
     if (event.dataTransfer.types.includes('Files')) event.preventDefault();
@@ -698,7 +699,6 @@ function prepareFeedback(){
     button.style.setProperty('--feedback','url('+cell.toDataURL()+')');
   }
 }
-el('scene').addEventListener('load',prepareFeedback);
 document.addEventListener('pointerdown',e=>{
   const key=e.target.closest('#keyboard button,#consoleKeys button');
   if(key){key.classList.add('pressedPhoto');clearTimeout(key.releaseTimer);
