@@ -107,29 +107,49 @@ function wireDial(dial,target) {
   };
 }
 
-let displayBounds;
+let displayBounds, controls;
 const stage = el('stage'), dock = el('dock');
 function layoutView() {
   if (!displayBounds) return;
   const mode = el('view').value;
   document.querySelector('main').dataset.view = mode;
-  dock.hidden = mode === 'room';
+  dock.hidden = false;
   const [x,y,w,h] = displayBounds;
   const aspect = Number(stage.style.getPropertyValue('--ratio'));
-  const available = Math.max(80, innerHeight - dock.offsetHeight - 8);
+  const available = Math.max(80, innerHeight - 4);
   if (mode === 'receiver') {
     const width = Math.min(innerWidth * 330 / w, available * aspect * 305 / h);
     Object.assign(stage.style,{width:width+'px',left:(innerWidth/2-width*(x+w/2)/330)+'px',top:(available/2-width/aspect*(y+h/2)/305)+'px',transform:'none'});
   } else {
     for (const prop of ['width','left','top','transform']) stage.style.removeProperty(prop);
   }
-  el('cycleView').title='Double-click the picture to change view';
-  const parent = mode === 'room' ? stage : dock;
-  if(consoleKeys.parentNode !== parent) parent.prepend(consoleKeys);
-  for(const key of consoleKeys.children) key.style.order=key.dataset.order;
-  if(mode==='room') el('drawer').setAttribute('aria-expanded','false');
-  document.querySelector('main').classList.toggle('drawerOpen',mode!=='room' && el('drawer').getAttribute('aria-expanded')==='true');
+  dock.hidden=false;
+  const glass=tube.getBoundingClientRect();
+  const left=Math.min(innerWidth-dock.offsetWidth, Math.max(0,glass.right-dock.offsetWidth));
+  const top=mode==='screen'?glass.top:Math.min(innerHeight-dock.offsetHeight,glass.bottom);
+  Object.assign(dock.style,{left:left+'px',top:top+'px'});
+  const floating=el('drawer').getAttribute('aria-expanded')==='true';
+  el('keyWindow').hidden=!floating;
+  const parent=floating?el('keyScene'):stage;
+  if(consoleKeys.parentNode!==parent) parent.append(el('keyboard'),consoleKeys);
+  if(floating) clampKeyboard();
+
 }
+function clampKeyboard(x,y) {
+  const win=el('keyWindow'), box=win.getBoundingClientRect();
+  win.style.left=Math.max(0,Math.min(x??box.left,innerWidth-box.width))+'px';
+  win.style.top=Math.max(0,Math.min(y??box.top,innerHeight-box.height))+'px';
+}
+let grab;
+el('grip').onpointerdown=e=>{
+  if(e.target!==el('grip'))return;
+  const box=el('keyWindow').getBoundingClientRect();
+  grab=[e.clientX-box.left,e.clientY-box.top];
+  e.target.setPointerCapture(e.pointerId);
+};
+el('grip').onpointermove=e=>{if(grab)clampKeyboard(e.clientX-grab[0],e.clientY-grab[1]);};
+el('grip').onlostpointercapture=()=>{grab=null;};
+el('hideKeys').onclick=()=>el('drawer').click();
 function cycleView() {
   const view=el('view');
   view.selectedIndex=(view.selectedIndex+1)%view.options.length;
@@ -162,25 +182,25 @@ function receiver(style) {
   consoleKeys.style.setProperty('--switch-image','url("'+photo.src+'")');
   consoleKeys.style.setProperty('--switch-size',(330/switches[2]*100)+'% '+(305/switches[3]*100)+'%');
   consoleKeys.style.setProperty('--switch-position',(switches[0]/(330-switches[2])*100)+'% '+(switches[1]/(305-switches[3])*100)+'%');
-  const horizontal=model==='xe';
-  const order=horizontal?[16,1,2,4,8]:model==='xl'?[8,4,2,1,16]:[1,2,4,8];
-  for(const key of consoleKeys.children){
-    const i=order.indexOf(Number(key.dataset.bit));
-    key.hidden=i<0;key.dataset.order=i;
-    const shortcut=Object.keys(hostConsole).find(k=>hostConsole[k]===Number(key.dataset.bit));
-    key.title=key.textContent+' ('+shortcut+')';key.setAttribute('aria-keyshortcuts',shortcut);
-    Object.assign(key.style,{left:horizontal?100*i/order.length+'%':'0',top:horizontal?'0':100*i/order.length+'%',width:horizontal?100/order.length+'%':'100%',height:horizontal?'100%':100/order.length+'%'});
-  }
-  el('dials').replaceChildren(...dials.map(([x,y,target])=>{
+  const map=controls[id];
+  mapPhotoKeys(map.keys);
+  const crop=el('keyCrop'), detail=el('keyScene');
+  const cx=Math.min(keyboard[0],switches[0])-5, cy=Math.min(keyboard[1],switches[1])-4;
+  const cw=Math.max(keyboard[0]+keyboard[2],switches[0]+switches[2])-cx+5;
+  const ch=Math.max(keyboard[1]+keyboard[3],switches[1]+switches[3])-cy+4;
+  crop.style.aspectRatio=String(ratio*(cw/330)/(ch/305));
+  Object.assign(detail.style,{width:330/cw*100+'%',height:305/ch*100+'%',left:-cx/cw*100+'%',top:-cy/ch*100+'%'});
+  el('keyPhoto').src=photo.src;
+  el('dials').replaceChildren(...map.dials.map(([x,y,rx,ry,target])=>{
     const dial=document.createElement('button');
-    dial.className='spot';
-    dial.title={tune:'Tune television',power:'Power',volume:'Volume',settings:'Display controls',brightness:'Brightness',contrast:'Contrast',colour:'Colour',scan:'Scanlines'}[target];
+    dial.className='spot dial';
+    dial.title={tune:'Tune television',view:'Change display view',volume:'Volume',brightness:'Brightness',contrast:'Contrast',colour:'Colour'}[target];
     dial.setAttribute('aria-label',dial.title);
-    place(dial,[x-3.5,y-4,7,8]);
+    place(dial,[x-rx,y-ry,2*rx,2*ry]);
+    dial.style.borderRadius=target==='view' || rx>ry*1.8?'15%':'50%';
     dial.onclick=()=>{
-      if(target==='power') button.click();
-      else if(target==='scan') el('scan').click();
-      else {panel.showModal(); el(target==='settings'?'scan':target).focus();}
+      if(target==='view') cycleView();
+      else {panel.showModal();el(target).focus();}
     };
     wireDial(dial,target);
     return dial;
@@ -209,24 +229,30 @@ for (const type of ['dragenter','dragover','drop']) {
     if (event.dataTransfer.types.includes('Files')) event.preventDefault();
   });
 }
-tube.ondragover = event => {
-  event.preventDefault();
-  tube.classList.add('drop');
+function mediaType(bytes) {
+  if(bytes.length>=16 && bytes[0]===0x96 && bytes[1]===0x02)return 1;
+  if(bytes.length>=6 && bytes[0]===255 && bytes[1]===255)return 2;
+  throw new Error('Choose an Atari executable (XEX) or an ATR disk image.');
+}
+const workstation=document.querySelector('main');
+workstation.ondragover=event=>{
+  if(event.dataTransfer.types.includes('Files'))event.preventDefault();
 };
-tube.ondragleave = () => tube.classList.remove('drop');
-tube.ondrop = async event => {
+workstation.ondrop=async event=>{
   event.preventDefault();
-  tube.classList.remove('drop');
-  const files = event.dataTransfer.files;
-  if (files.length !== 1 || !/\.atr$/i.test(files[0].name))
-    return notice('Drop one Atari disk image (.atr).');
-  if (playing || booting) return notice('Power off before replacing the boot disk.');
-  file.files = files;
-  notice('Drive 1 · ' + files[0].name);
+  const files=event.dataTransfer.files;
+  if(files.length!==1)return notice('Drop one Atari executable or disk image.');
+  if(booting)return notice('The computer is starting.');
+  const droppedFile=files[0];
+  try {mediaType(new Uint8Array(await droppedFile.slice(0,16).arrayBuffer()));}
+  catch(error){return notice(error.message);}
+  // The browser only exposes the drag data store during the drop dispatch.
+  const transfer=new DataTransfer();
+  transfer.items.add(droppedFile);
+  file.files=transfer.files;
+  notice('');
   button.click();
 };
-el('drive').ondrop = tube.ondrop;
-el('drive').ondragover = e => e.preventDefault();
 el('drive').onclick = () => { panel.showModal(); if(!file.disabled) file.click(); };
 function download(blob, extension) {
   const link = document.createElement('a');
@@ -343,6 +369,33 @@ for (const row of keyRows) {
   }
   el('keyboard').append(line);
 }
+const keyTemplates=new Map();
+for(const key of el('keyboard').querySelectorAll('button')) keyTemplates.set(key.textContent,key);
+function mapPhotoKeys(outlines) {
+  const keyboard=el('keyboard');
+  keyboard.replaceChildren();
+  for(const key of consoleKeys.children) key.hidden=true;
+  for(const [name,points] of outlines) {
+    let key=Array.from(consoleKeys.children).find(k=>k.textContent===name);
+    if(key) {
+      key.hidden=false;
+      const shortcut=Object.keys(hostConsole).find(k=>hostConsole[k]===Number(key.dataset.bit));
+      key.title=name+' ('+shortcut+')';
+    } else {
+      const template=keyTemplates.get(name);
+      if(!template)continue;
+      key=template.cloneNode(false);
+      key.textContent=name;
+      key.onclick=template.onclick;
+      keyboard.append(key);
+    }
+    const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
+    const x=Math.min(...xs),y=Math.min(...ys),w=Math.max(...xs)-x,h=Math.max(...ys)-y;
+    place(key,[x,y,w,h]);
+    key.style.clipPath='polygon('+points.map(([px,py])=>((px-x)/w*100)+'% '+((py-y)/h*100)+'%').join(',')+')';
+  }
+  for(const layer of [keyboard,consoleKeys]) place(layer,[0,0,330,305]);
+}
 document.addEventListener('fullscreenchange', () => { el('full').textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen'; });
 function clearInput(){for(const key of consoleKeys.children) key.classList.remove('down');for(const key of el('keyboard').querySelectorAll('.down')) key.classList.remove('down');keys.clear();typed.length=0;heldPanel=pendingPanel=0;}
 el('inputMode').onchange = () => {
@@ -393,6 +446,9 @@ async function load(url, json = false) {
 }
 
 button.onclick = async () => {
+  if(booting)return;
+  booting=button.disabled=true;
+  status.textContent='Starting';
   if (playing) {
     playing = false;
     cancelAnimationFrame(frameId);
@@ -407,19 +463,20 @@ button.onclick = async () => {
     el('fps').textContent = el('target').textContent = '—';
     document.querySelector('.idle').hidden = false;
     status.textContent = 'Power off';
-    button.textContent = 'Power on';
-    return;
+    button.textContent = 'Restart with settings';
   }
   booting = button.disabled = true;
   for (const field of hardware) field.disabled = true;
   try {
     audio = new AudioContext();
-    await audio.resume();
+    if(navigator.userActivation?.isActive) void audio.resume();
     const disk = file.files[0] ? await file.files[0].arrayBuffer() :
       config.disk ? await load(config.disk) : null;
     const emu = await createEmulator();
-    if (disk) emu.FS.writeFile('/boot.atr', new Uint8Array(disk));
-    if (!emu._boot(Number(el('memory').value), el('video').value === 'pal', Boolean(disk), el('basic').value === 'auto' ? !disk : el('basic').value === 'on'))
+    const bytesToBoot=disk && new Uint8Array(disk);
+    const media=bytesToBoot?mediaType(bytesToBoot):0;
+    if(media)emu.FS.writeFile(media===2?'/boot.xex':'/boot.atr',bytesToBoot);
+    if (!emu._boot(Number(el('memory').value), el('video').value === 'pal', media, el('basic').value === 'auto' ? !disk : el('basic').value === 'on'))
       throw new Error('Atari800 failed to initialise');
     const palette = emu._palette() >>> 2;
     const screen = emu._libatari800_get_screen_ptr();
@@ -440,6 +497,7 @@ button.onclick = async () => {
     el('volume').oninput = setVolume;
     setVolume();
     function queueAudio() {
+      if(audio.state!=='running')return;
       const count = emu._libatari800_get_sound_buffer_len() / (channels * bytes);
       if (!count) return;
       const ptr = emu._libatari800_get_sound_buffer();
@@ -502,7 +560,8 @@ button.onclick = async () => {
     el('record').disabled = !canRecord;
     status.textContent = 'Running';
     consoleKeys.disabled = button.disabled = el('pause').disabled = false;
-    button.textContent = 'Power off';
+    for(const field of hardware) field.disabled=false;
+    button.textContent = 'Restart with settings';
     document.querySelector('.idle').hidden = true;
     if(panel.open) panel.close();
     canvas.focus();
@@ -516,7 +575,7 @@ button.onclick = async () => {
 };
 
 try {
-  config = await load('./player.json', true);
+  [config,controls] = await Promise.all([load('./player.json',true),load('./controls.json',true)]);
   if (!(config.machine in models) || !['pal','ntsc'].includes(config.video)) throw new Error('Invalid player configuration');
   el('machine').value = config.machine;
   el('video').value = config.video;
@@ -524,22 +583,27 @@ try {
   displayStyle();
   if (config.disk) { el('inputMode').value = 'joystick'; el('inputMode').onchange(); }
   button.disabled = false;
+  await button.onclick();
 } catch (error) { status.textContent = error.message; }
 
 // Reuse the exact pixels under each key. A pressed cap travels down into its
 // original well while the surrounding case and neighbouring keys stay still.
 function pressPhoto(event) {
   const key=event.target.closest('#keyboard button,#consoleKeys button');
-  if(!key || !stage.contains(key) || (event.type==='keydown' && !key.classList.contains('down'))) return;
+  if(!key || (event.type==='keydown' && !key.classList.contains('down'))) return;
   setCapPhoto(key);
 }
 function setCapPhoto(key) {
-  const face=key.getBoundingClientRect(), photo=el('scene').getBoundingClientRect();
-  if(!stage.contains(key) || !face.width || !photo.width) return;
+  const face=key.getBoundingClientRect(), photo=(el('keyScene').contains(key)?el('keyPhoto'):el('scene')).getBoundingClientRect();
+  if(!face.width || !photo.width) return;
   key.style.setProperty('--cap-photo','url("'+el('scene').src+'")');
   key.style.setProperty('--cap-size',photo.width+'px '+photo.height+'px');
   key.style.setProperty('--cap-position',(photo.left-face.left)+'px '+(photo.top-face.top)+'px');
 }
-stage.addEventListener('pointerover',pressPhoto);
-stage.addEventListener('pointerdown',pressPhoto,true);
-canvas.addEventListener('keydown',()=>{for(const key of stage.querySelectorAll('button.down'))setCapPhoto(key);});
+document.addEventListener('pointerover',pressPhoto);
+document.addEventListener('pointerdown',pressPhoto,true);
+canvas.addEventListener('keydown',()=>{for(const key of document.querySelectorAll('button.down'))setCapPhoto(key);});
+
+function unlockAudio(){if(audio?.state==='suspended' && !paused)void audio.resume();}
+window.addEventListener('pointerdown',unlockAudio,true);
+window.addEventListener('keydown',unlockAudio,true);

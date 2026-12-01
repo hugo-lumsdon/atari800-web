@@ -28,3 +28,17 @@ main.drawerOpen #stage #keyboard{display:block;position:fixed;left:50%!important
 main.drawerOpen #keyboard button::after{display:none}
 #dock #consoleKeys{background-image:var(--switch-image);background-size:var(--switch-size);background-position:var(--switch-position);padding:2px;border-radius:4px}
 #dock #consoleKeys button{background:linear-gradient(#ebe4d399,#c3bfb2bb);text-shadow:0 1px #fff9}
+
+#dock,main[data-view=screen] #dock{position:fixed;bottom:auto;transform:none;opacity:1;gap:2px;padding:2px;background:#292824e8;border-radius:3px}
+#dock button{font:600 clamp(10px,1vw,13px) system-ui;padding:2px 5px;color:#f3ede1;background:#3e3a34;border:1px solid #746c61}
+#keyWindow{position:fixed;z-index:8;top:60%;left:5%;width:min(680px,95vw,130dvh);border:1px solid #655e53;background:#252321;border-radius:6px;overflow:hidden;box-shadow:0 7px 30px #0008}
+#grip{display:flex;align-items:center;justify-content:space-between;padding:3px 8px;cursor:move;touch-action:none;user-select:none;color:#e8e4dc;font-size:12px}
+#grip button{background:transparent;color:inherit;border:0;font-size:19px}
+#keyCrop{position:relative;overflow:hidden}
+#keyScene,#keyPhoto{position:absolute}
+#keyPhoto{inset:0;width:100%;height:100%}
+#keyboard,#consoleKeys{pointer-events:none}
+:is(#keyboard,#consoleKeys) button{position:absolute;pointer-events:auto;overflow:hidden;border:0;padding:0;margin:0;background:transparent;color:transparent;touch-action:manipulation}
+#keyScene #keyboard{display:block}
+:is(#keyboard,#consoleKeys) button:is(.down,:active)::after{content:"";position:absolute;inset:0;background-image:var(--cap-photo);background-size:var(--cap-size);background-position:var(--cap-position);transform:translateY(7%) scale(.98,.94);filter:brightness(.86);pointer-events:none}
+:is(#keyboard,#consoleKeys) button:is(:hover,:focus-visible){background-color:#ffdca629}
