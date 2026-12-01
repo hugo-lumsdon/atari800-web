@@ -190,7 +190,10 @@ export function createReceiver(mapPhotoKeys) {
     if (grab) clampKeyboard(e.clientX - grab[0], e.clientY - grab[1]);
   };
   el("grip").onlostpointercapture = () => {
-    if (grab) canvas.focus({ preventScroll: true });
+    if (grab) {
+      document.dispatchEvent(new Event("keyboardlayout"));
+      canvas.focus({ preventScroll: true });
+    }
     grab = null;
   };
   el("hideKeys").onclick = () => el("drawer").click();
@@ -259,7 +262,7 @@ export function createReceiver(mapPhotoKeys) {
     item.onclick = () => {
       el("view").value = item.dataset.view;
       closeMenu();
-      layoutView();
+      el("view").dispatchEvent(new Event("change", { bubbles: true }));
       canvas.focus();
     };
   tube.addEventListener("contextmenu", (e) => {
@@ -341,6 +344,7 @@ export function createReceiver(mapPhotoKeys) {
       String(k.getAttribute("aria-expanded") !== "true"),
     );
     layoutView();
+    document.dispatchEvent(new Event("keyboardlayout"));
     canvas.focus({ preventScroll: true });
   };
   window.addEventListener("resize", layoutView);

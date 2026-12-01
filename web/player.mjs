@@ -1,6 +1,7 @@
 import { el, canvas, panel, consoleKeys } from "./elements.mjs";
 import { createKeyboard } from "./keyboard.mjs";
 import { createReceiver } from "./receiver.mjs";
+import { restorePreferences } from "./preferences.mjs";
 import createEmulator from "./atari800.mjs";
 
 const context = canvas.getContext("2d");
@@ -406,11 +407,8 @@ try {
     throw new Error("Invalid player configuration");
   el("machine").value = config.machine;
   el("video").value = config.video;
-  memoryOptions();
-  if (config.disk) {
-    el("inputMode").value = "joystick";
-    el("inputMode").onchange();
-  }
+  if (config.disk) el("inputMode").value = "joystick";
+  restorePreferences(memoryOptions);
   button.disabled = false;
   await button.onclick();
 } catch (error) {
