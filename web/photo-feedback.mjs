@@ -74,16 +74,18 @@ export function prepareFeedback() {
   }
 }
 
-document.addEventListener("pointerdown", (e) => {
-  const key = e.target.closest("#keyboard button,#consoleKeys button");
-  if (key) {
+export function showKeyTravel(key) {
     key.classList.add("pressedPhoto");
     clearTimeout(key.releaseTimer);
     key.releaseTimer = setTimeout(
       () => key.classList.remove("pressedPhoto"),
-      200,
+      140,
     );
-  }
+}
+
+document.addEventListener("pointerdown", (event) => {
+  const key = event.target.closest("#keyboard button,#consoleKeys button");
+  if (key) showKeyTravel(key);
 });
 
 export function knobAngle(input) {

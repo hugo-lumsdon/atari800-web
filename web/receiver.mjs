@@ -190,6 +190,7 @@ export function createReceiver(mapPhotoKeys) {
     if (grab) clampKeyboard(e.clientX - grab[0], e.clientY - grab[1]);
   };
   el("grip").onlostpointercapture = () => {
+    if (grab) canvas.focus({ preventScroll: true });
     grab = null;
   };
   el("hideKeys").onclick = () => el("drawer").click();
@@ -288,6 +289,7 @@ export function createReceiver(mapPhotoKeys) {
       String(k.getAttribute("aria-expanded") !== "true"),
     );
     layoutView();
+    canvas.focus({ preventScroll: true });
   };
   window.addEventListener("resize", layoutView);
 

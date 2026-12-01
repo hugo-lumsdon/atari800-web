@@ -1,5 +1,7 @@
 import { el, canvas, consoleKeys } from "./elements.mjs";
 import { place, placeKeyCap } from "./scene-geometry.mjs";
+import { showKeyTravel } from "./photo-feedback.mjs";
+
 const keys = new Set(),
   typed = [];
 const directions = { ArrowUp: 1, ArrowDown: 2, ArrowLeft: 4, ArrowRight: 8 };
@@ -9,6 +11,7 @@ const special = {
   ArrowLeft: 0x86,
   ArrowRight: 0x87,
 };
+const cursorCaps = { ArrowUp: "-", ArrowDown: "=", ArrowLeft: "+", ArrowRight: "*" };
 const ascii = { Enter: 10, Backspace: 8, Tab: 9, Escape: 27, Delete: 127 };
 const hostConsole = { F2: 4, F3: 2, F4: 1, F5: 8, F6: 16 };
 
@@ -179,8 +182,10 @@ export function createKeyboard(acceptsInput) {
 
   function clearInput() {
     for (const key of consoleKeys.children) key.classList.remove("down");
-    for (const key of el("keyboard").querySelectorAll(".down"))
+    for (const key of el("keyboard").querySelectorAll(".down")) {
+      delete key.dataset.host;
       key.classList.remove("down");
+    }
     keys.clear();
     typed.length = 0;
     heldPanel = pendingPanel = 0;
@@ -213,17 +218,23 @@ export function createKeyboard(acceptsInput) {
       }
       return;
     }
-    const legend =
-      { Enter: "Return", Escape: "Esc", Control: "Ctrl", " ": "Space" }[
-        e.key
-      ] || (e.key.length === 1 ? e.key.toUpperCase() : e.key);
-    const matches = Array.from(
-      el("keyboard").querySelectorAll("button"),
-    ).filter((key) => key.textContent === legend);
-    const pressed = e.code === "ShiftRight" ? matches.at(-1) : matches[0];
-    if (pressed) {
-      pressed.classList.add("down");
-      pressed.dataset.host = e.code;
+    const keyboardMode = el("inputMode").value === "keyboard";
+    const cursor = keyboardMode && cursorCaps[e.key];
+    const legends = cursor ? ["Ctrl", cursor] : [
+      { Enter: "Return", Escape: "Esc", Control: "Ctrl", " ": "Space", CapsLock: "Caps" }[e.key]
+        || (e.code.startsWith("Digit") ? e.code.slice(5) : "")
+        || (e.key.length === 1 ? e.key.toUpperCase() : e.key),
+    ];
+    for (const legend of legends) {
+      const matches = Array.from(el("keyboard").querySelectorAll("button"))
+        .filter((key) => key.textContent === legend);
+      const cap = e.code === "ShiftRight" ? matches.at(-1) : matches[0];
+      if (!cap) continue;
+      cap.classList.add("down");
+      if (!e.repeat) showKeyTravel(cap);
+      const owners = new Set((cap.dataset.host || "").split(" ").filter(Boolean));
+      owners.add(e.code);
+      cap.dataset.host = [...owners].join(" ");
     }
     if (
       el("inputMode").value === "joystick" &&
@@ -236,8 +247,9 @@ export function createKeyboard(acceptsInput) {
         (e.key.length === 1 && e.key.charCodeAt(0) < 128
           ? e.key.charCodeAt(0)
           : 0);
-      if (!ch && !special[e.key]) return;
-      typed.push([ch, special[e.key] || 0, Number(e.ctrlKey)], [0, 0, 0]);
+      const raw = special[e.key] || (e.key === "CapsLock" ? rawKey.Caps : 0);
+      if (!ch && !raw) return;
+      typed.push([ch, raw, Number(e.ctrlKey)], [0, 0, 0]);
     }
     e.preventDefault();
   };
@@ -256,7 +268,11 @@ export function createKeyboard(acceptsInput) {
         .classList.remove("down");
     }
     for (const key of el("keyboard").querySelectorAll(".down"))
-      if (key.dataset.host === e.code) key.classList.remove("down");
+      {
+        const owners = (key.dataset.host || "").split(" ").filter((code) => code && code !== e.code);
+        key.dataset.host = owners.join(" ");
+        if (!owners.length) key.classList.remove("down");
+      }
   };
   canvas.onblur = clearInput;
 
