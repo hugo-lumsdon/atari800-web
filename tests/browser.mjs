@@ -57,6 +57,18 @@ try {
   await page.keyboard.up('Space');
   await page.waitForFunction(old => [...document.querySelector('canvas').getContext('2d')
     .getImageData(5,110,1,1).data].join(',') === old, right);
+  // Drop a segmented Atari executable. It continuously paints the border
+  // bright grey, independent of BASIC, the disk loader and joystick state.
+  const program=[255,255,0,32,7,32,0xa9,0x0e,0x8d,0x1a,0xd0,0x4c,0,32,0xe0,2,0xe1,2,0,32];
+  await page.locator('#drive').dispatchEvent('drop',{dataTransfer:await page.evaluateHandle(bytes=>{
+    const transfer=new DataTransfer();
+    transfer.items.add(new File([new Uint8Array(bytes)],'border.xex'));
+    return transfer;
+  },program)});
+  await page.waitForFunction(()=>{
+    const [r,g,b]=document.querySelector('canvas').getContext('2d').getImageData(5,110,1,1).data;
+    return r>200 && g>200 && b>200;
+  });
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();
