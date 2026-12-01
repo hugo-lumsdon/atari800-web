@@ -8,11 +8,11 @@ Docker downloads the versioned Emscripten SDK image. The script downloads and ve
 
     busybox httpd -f -p 8080 -h dist
 
-Open http://localhost:8080, select a bootable ATR and click Play. Arrow keys and Space operate joystick 1. To boot a bundled game, copy its ATR into dist/ and set player.json to:
+Open http://localhost:8080 and click Power on. With an empty drive, Auto starts BASIC. Select an ATR before powering on to boot from disk. Click the display to type on the Atari keyboard. The optional keyboard joystick maps arrows and Space to port 1. To boot a bundled game, copy its ATR into dist/ and set player.json to:
 
     {"machine":"xe","video":"pal","disk":"game-levels.atr"}
 
-Machine options are xl (64 KB) and xe (128 KB). Video options are pal and ntsc. BASIC is disabled. The player uses the bundled Altirra replacement OS. Each page load starts a fresh session.
+Machine options are 800 (48 KB), xl (64 KB) and xe (128 KB by default). The XE memory menu also offers 320 KB Compy Shop, 576 KB and 1088 KB profiles. Select PAL or NTSC before power-on. The display reports measured emulation frames per second and target frequency. Scanlines are enabled by default. Pause, volume and fullscreen are available during emulation. The player uses the bundled Altirra replacement OS. Each page load starts a fresh session.
 
 ## Upgrades and releases
 
