@@ -15,6 +15,18 @@ const hostConsole = { F2: 4, F3: 2, F4: 1, F5: 8, F6: 16 };
 // Latch console presses until the next emulated frame, even for a quick tap.
 
 export function createKeyboard(acceptsInput) {
+  // Break is a POKEY interrupt. Deliver the press on the next emulated frame,
+  // before any buffered typing, including on a keyboard without a Pause key.
+  const breakBit = 32;
+  const isBreak = (event) =>
+    event.code === "Pause" ||
+    event.code === "F7" ||
+    event.key === "Break" ||
+    event.key === "Cancel";
+  function interruptProgram() {
+    typed.length = 0;
+    pendingPanel |= breakBit;
+  }
   let heldPanel = 0,
     pendingPanel = 0;
   function bindConsoleKey(key) {
@@ -105,7 +117,7 @@ export function createKeyboard(acceptsInput) {
             : label.toLowerCase();
           const code =
             c === "Clear" ? 0x76 : c === "Insert" ? 0x77 : rawKey[label] || 0;
-          if (label === "Break") pendingPanel |= 32;
+          if (label === "Break") interruptProgram();
           else
             typed.push(
               [
@@ -180,6 +192,14 @@ export function createKeyboard(acceptsInput) {
   };
   canvas.onkeydown = (e) => {
     if (!acceptsInput() || e.metaKey || e.altKey) return;
+    if (isBreak(e)) {
+      e.preventDefault();
+      if (!e.repeat) interruptProgram();
+      for (const cap of el("keyboard").querySelectorAll("button")) {
+        if (cap.textContent === "Break") cap.classList.add("down");
+      }
+      return;
+    }
     const bit = hostConsole[e.code];
     if (bit) {
       const key = consoleKeys.querySelector('[data-bit="' + bit + '"]');
@@ -223,6 +243,12 @@ export function createKeyboard(acceptsInput) {
   };
   canvas.onkeyup = (e) => {
     keys.delete(e.code);
+    if (isBreak(e)) {
+      for (const cap of el("keyboard").querySelectorAll("button.down")) {
+        if (cap.textContent === "Break") cap.classList.remove("down");
+      }
+      return;
+    }
     if (hostConsole[e.code]) {
       heldPanel &= ~hostConsole[e.code];
       consoleKeys

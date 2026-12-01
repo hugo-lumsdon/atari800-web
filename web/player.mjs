@@ -347,7 +347,11 @@ button.onclick = async () => {
 try {
   [config, controls] = await Promise.all([
     load("./player.json", true),
-    load("./controls.json", true),
+    load(
+      "./controls.json?revision=" +
+        document.querySelector('meta[name="player-revision"]').content,
+      true,
+    ),
   ]);
   if (!(config.machine in models) || !["pal", "ntsc"].includes(config.video))
     throw new Error("Invalid player configuration");

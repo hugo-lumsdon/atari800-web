@@ -159,7 +159,10 @@ export function createReceiver(mapPhotoKeys) {
       for (const prop of ["width", "left", "top", "transform"])
         stage.style.removeProperty(prop);
     }
-    const floating = el("drawer").getAttribute("aria-expanded") === "true";
+    const drawer = el("drawer");
+    drawer.hidden = mode === "room";
+    if (drawer.hidden) drawer.setAttribute("aria-expanded", "false");
+    const floating = drawer.getAttribute("aria-expanded") === "true";
     el("keyWindow").hidden = !floating;
     const parent = floating ? el("keyScene") : stage;
     if (consoleKeys.parentNode !== parent)
