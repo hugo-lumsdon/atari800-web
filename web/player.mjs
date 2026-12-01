@@ -190,7 +190,7 @@ function receiver(style) {
   const ch=Math.max(keyboard[1]+keyboard[3],switches[1]+switches[3])-cy+4;
   crop.style.aspectRatio=String(ratio*(cw/330)/(ch/305));
   Object.assign(detail.style,{width:330/cw*100+'%',height:305/ch*100+'%',left:-cx/cw*100+'%',top:-cy/ch*100+'%'});
-  el('keyPhoto').src=photo.src;
+  el('keyPhoto').src=photo.getAttribute('src');
   el('dials').replaceChildren(...map.dials.map(([x,y,rx,ry,target])=>{
     const dial=document.createElement('button');
     dial.className='spot dial';
