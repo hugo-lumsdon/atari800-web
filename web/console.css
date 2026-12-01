@@ -558,3 +558,9 @@ main :is(#keyboard, #consoleKeys) button::after {
   filter: none;
   transition: transform 35ms ease-out;
 }
+
+/* On the XE the console row sits behind the typing row. Its sloping front
+   lip must not intercept the letter keys where their silhouettes meet. */
+main:has(#stage[data-scene^="130xe-"]) #keyboard {
+  z-index: 1;
+}
