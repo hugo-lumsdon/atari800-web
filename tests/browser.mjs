@@ -1,9 +1,10 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
-// Check the rendered pixels inside each cap and its unpainted corners.
-async function verifyTravel(page, raised, pressed, label) {
+// Compare a padded screenshot against the swept polygon. A slanted key can
+// legitimately touch a corner of its bounding box.
+async function verifyTravel(page, raised, pressed, polygon, label) {
   const difference = await page.evaluate(
-    async (images) => {
+    async ({ images, polygon }) => {
       const samples = await Promise.all(
         images.map(async (encoded) => {
           const img = new Image();
@@ -18,6 +19,14 @@ async function verifyTravel(page, raised, pressed, label) {
         }),
       );
       const [a, b] = samples;
+      const geometry = document.createElement("canvas").getContext("2d");
+      const boundary = new Path2D();
+      polygon.forEach(([x, y], i) => {
+        if (i) boundary.lineTo(x, y);
+        else boundary.moveTo(x, y);
+      });
+      boundary.closePath();
+      geometry.lineWidth = 3; // Allow rasterisation at fractional CSS coordinates.
       let visible = 0,
         corner = 0;
       for (let y = 0; y < a.height; y++)
@@ -28,18 +37,24 @@ async function verifyTravel(page, raised, pressed, label) {
           );
           if (delta < 5) continue;
           visible++;
-          if ((x === 0 || x === a.width - 1) && (y === 0 || y === a.height - 1))
+          if (
+            !geometry.isPointInPath(boundary, x + 0.5, y + 0.5) &&
+            !geometry.isPointInStroke(boundary, x + 0.5, y + 0.5)
+          )
             corner++;
         }
       return { visible, corner };
     },
-    [raised.toString("base64"), pressed.toString("base64")],
+    {
+      images: [raised.toString("base64"), pressed.toString("base64")],
+      polygon,
+    },
   );
   assert.ok(difference.visible >= 2, label + " needs visible movement");
   assert.equal(
     difference.corner,
     0,
-    label + " changed a corner outside the top",
+    label + " changed pixels outside the moving key",
   );
 }
 
@@ -140,7 +155,9 @@ try {
             path + " mapped key count",
           );
           for (let i = 0; i < expected; i++) {
-            const cap = caps.nth(i);
+            // Alternate keyboard halves so the last released key is outside this crop.
+            const index = Math.floor(i / 2) + (i % 2) * Math.ceil(expected / 2);
+            const cap = caps.nth(index);
             const name = await cap.textContent();
             const box = await cap.boundingBox();
             const x = box.x + box.width / 2,
@@ -154,13 +171,51 @@ try {
               path + " hit target " + name,
             );
             await page.mouse.move(x, y);
-            const raised = await cap.screenshot();
+            const clip = {
+              x: Math.floor(box.x) - 2,
+              y: Math.floor(box.y) - 2,
+              width: Math.ceil(box.width) + 5,
+              height: Math.ceil(box.height) + 5,
+            };
+            const polygon = await cap.evaluate((button, clip) => {
+              const r = button.getBoundingClientRect();
+              const v = button.style.clipPath.match(/[-.\d]+/g).map(Number);
+              return v.flatMap((n, i) =>
+                i % 2
+                  ? []
+                  : [
+                      [
+                        r.x - clip.x + (n * r.width) / 100,
+                        r.y - clip.y + (v[i + 1] * r.height) / 100,
+                      ],
+                    ],
+              );
+            }, clip);
+            const raised = await page.screenshot({ clip });
             await page.mouse.down();
             try {
+              await cap.evaluate(async (button) => {
+                await Promise.all(
+                  button
+                    .getAnimations({ subtree: true })
+                    .map((a) => a.finished),
+                );
+              });
+              assert.ok(
+                await cap.evaluate((button) => {
+                  const style = getComputedStyle(button, "::after");
+                  return (
+                    style.transform !== "none" &&
+                    new DOMMatrix(style.transform).m42 >= 1
+                  );
+                }),
+                name + " top face should move at least one display pixel",
+              );
               await verifyTravel(
                 page,
                 raised,
-                await cap.screenshot(),
+                await page.screenshot({ clip }),
+                polygon,
                 path + " " + name + " " + root,
               );
             } finally {
