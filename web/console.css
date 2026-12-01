@@ -42,3 +42,5 @@ main.drawerOpen #keyboard button::after{display:none}
 #keyScene #keyboard{display:block}
 :is(#keyboard,#consoleKeys) button:is(.down,:active)::after{content:"";position:absolute;inset:0;background-image:var(--cap-photo);background-size:var(--cap-size);background-position:var(--cap-position);transform:translateY(7%) scale(.98,.94);filter:brightness(.86);pointer-events:none}
 :is(#keyboard,#consoleKeys) button:is(:hover,:focus-visible){background-color:#ffdca629}
+
+#tube.standby{background:#111}#tube.standby canvas,#tube.standby::after{visibility:hidden}

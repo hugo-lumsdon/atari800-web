@@ -191,15 +191,15 @@ function receiver(style) {
   crop.style.aspectRatio=String(ratio*(cw/330)/(ch/305));
   Object.assign(detail.style,{width:330/cw*100+'%',height:305/ch*100+'%',left:-cx/cw*100+'%',top:-cy/ch*100+'%'});
   el('keyPhoto').src=photo.getAttribute('src');
-  el('dials').replaceChildren(...map.dials.map(([x,y,rx,ry,target])=>{
+  el('dials').replaceChildren(...map.dials.map(([target,points])=>{
     const dial=document.createElement('button');
     dial.className='spot dial';
-    dial.title={tune:'Tune television',view:'Change display view',volume:'Volume',brightness:'Brightness',contrast:'Contrast',colour:'Colour'}[target];
+    dial.title={tune:'Tune television',standby:'Display standby',hhold:'Horizontal hold',vhold:'Vertical hold',tint:'Tint',volume:'Volume',brightness:'Brightness',contrast:'Contrast',colour:'Colour'}[target];
     dial.setAttribute('aria-label',dial.title);
-    place(dial,[x-rx,y-ry,2*rx,2*ry]);
-    dial.style.borderRadius=target==='view' || rx>ry*1.8?'15%':'50%';
+    placeOutline(dial,points);
+    dial.style.borderRadius='0';
     dial.onclick=()=>{
-      if(target==='view') cycleView();
+      if(target==='standby') {tube.classList.toggle('standby');dial.setAttribute('aria-pressed',String(tube.classList.contains('standby')));}
       else {panel.showModal();el(target).focus();}
     };
     wireDial(dial,target);
@@ -207,9 +207,10 @@ function receiver(style) {
   }));
   layoutView();
 }
-for(const name of ['brightness','contrast','colour'])
-  el(name).oninput=()=>canvas.style.filter='brightness('+el('brightness').value+'%) contrast('+el('contrast').value+'%) saturate('+el('colour').value+'%)';
+for(const name of ['brightness','contrast','colour','tint'])
+  el(name).oninput=()=>canvas.style.filter='brightness('+el('brightness').value+'%) contrast('+el('contrast').value+'%) saturate('+el('colour').value+'%) hue-rotate('+el('tint').value+'deg)';
 
+for(const id of ['hhold','vhold'])el(id).oninput=()=>{canvas.style.transform='translate('+el('hhold').value+'%,'+el('vhold').value+'%)';};
 function displayStyle() {
   const scan = el('scan').checked;
   tube.classList.toggle('scan',scan);
@@ -371,6 +372,12 @@ for (const row of keyRows) {
 }
 const keyTemplates=new Map();
 for(const key of el('keyboard').querySelectorAll('button')) keyTemplates.set(key.textContent,key);
+function placeOutline(node,points){
+    const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
+    const x=Math.min(...xs),y=Math.min(...ys),w=Math.max(...xs)-x,h=Math.max(...ys)-y;
+    place(node,[x,y,w,h]);
+    node.style.clipPath='polygon('+points.map(([px,py])=>((px-x)/w*100)+'% '+((py-y)/h*100)+'%').join(',')+')';
+}
 function mapPhotoKeys(outlines) {
   const keyboard=el('keyboard');
   keyboard.replaceChildren();
@@ -389,10 +396,7 @@ function mapPhotoKeys(outlines) {
       key.onclick=template.onclick;
       keyboard.append(key);
     }
-    const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
-    const x=Math.min(...xs),y=Math.min(...ys),w=Math.max(...xs)-x,h=Math.max(...ys)-y;
-    place(key,[x,y,w,h]);
-    key.style.clipPath='polygon('+points.map(([px,py])=>((px-x)/w*100)+'% '+((py-y)/h*100)+'%').join(',')+')';
+    placeOutline(key,points);
   }
   for(const layer of [keyboard,consoleKeys]) place(layer,[0,0,330,305]);
 }
