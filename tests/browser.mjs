@@ -100,6 +100,13 @@ try {
     assert.equal(await page.locator("#panel [data-settings]:visible").count(), 1);
   }
   assert.equal(await page.locator("#machine").inputValue(), "xl");
+  // This XE photograph includes a physical Break key for the pointer test.
+  await page.locator("#tube").click({ button: "right" });
+  await page.locator("#viewSettings").click();
+  await page.locator("#settingsFlyout").getByRole("button", { name: "Machine", exact: true }).click();
+  await page.getByLabel("Model", { exact: true }).selectOption("xe");
+  await page.getByRole("button", { name: "Restart with settings" }).click();
+  await page.waitForFunction(() => document.getElementById("status").textContent === "Running");
   await checkBasicBreak(page);
   await page.locator("#tube").click({ button: "right" });
   await page.locator("#viewSettings").click();
