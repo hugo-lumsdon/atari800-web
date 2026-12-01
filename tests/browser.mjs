@@ -6,9 +6,10 @@ try {
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.goto('http://127.0.0.1:8080/');
-  await page.locator('input').setInputFiles(process.argv[2]);
-  await page.getByRole('button',{name:'Play'}).click();
-  await page.getByText('Running · Arrow keys move · Space fires').waitFor();
+  await page.locator('input[type=file]').setInputFiles(process.argv[2]);
+  await page.getByRole('combobox',{name:'Input',exact:true}).selectOption('joystick');
+  await page.getByRole('button',{name:'Power on'}).click();
+  await page.getByRole('status').filter({hasText:'Running'}).waitFor();
   // Sample blank border pixels written by the boot sector on every scanline.
   const pixel = () => [...document.querySelector('canvas').getContext('2d')
     .getImageData(5,110,1,1).data].join(',');
