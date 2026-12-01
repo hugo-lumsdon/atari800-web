@@ -107,6 +107,42 @@ function wireDial(dial,target) {
   };
 }
 
+let displayBounds;
+const stage = el('stage'), dock = el('dock');
+function layoutView() {
+  if (!displayBounds) return;
+  const mode = el('view').value;
+  document.querySelector('main').dataset.view = mode;
+  dock.hidden = mode === 'room';
+  const [x,y,w,h] = displayBounds;
+  const aspect = Number(stage.style.getPropertyValue('--ratio'));
+  const available = Math.max(80, innerHeight - dock.offsetHeight - 8);
+  if (mode === 'receiver') {
+    const width = Math.min(innerWidth * 330 / w, available * aspect * 305 / h);
+    Object.assign(stage.style,{width:width+'px',left:(innerWidth/2-width*(x+w/2)/330)+'px',top:(available/2-width/aspect*(y+h/2)/305)+'px',transform:'none'});
+  } else {
+    for (const prop of ['width','left','top','transform']) stage.style.removeProperty(prop);
+  }
+  el('cycleView').title='Double-click the picture to change view';
+  const parent = mode === 'room' ? stage : dock;
+  if(consoleKeys.parentNode !== parent) parent.prepend(consoleKeys);
+  for(const key of consoleKeys.children) key.style.order=key.dataset.order;
+  if(mode==='room') el('drawer').setAttribute('aria-expanded','false');
+  document.querySelector('main').classList.toggle('drawerOpen',mode!=='room' && el('drawer').getAttribute('aria-expanded')==='true');
+}
+function cycleView() {
+  const view=el('view');
+  view.selectedIndex=(view.selectedIndex+1)%view.options.length;
+  layoutView();
+  if(playing) canvas.focus();
+}
+el('view').onchange=layoutView;
+el('cycleView').onclick=cycleView;
+el('viewSettings').onclick=()=>panel.showModal();
+el('drawer').onclick=()=>{const k=el('drawer');k.setAttribute('aria-expanded',String(k.getAttribute('aria-expanded')!=='true'));layoutView();};
+canvas.ondblclick=cycleView;
+window.addEventListener('resize',layoutView);
+const hostConsole={F2:4,F3:2,F4:1,F5:8,F6:16};
 function receiver(style) {
   const model=el('machine').value, standard=el('video').value;
   const id=[{xe:'130xe',xl:'800xl','800':'800'}[model],standard,style].join('-');
@@ -116,14 +152,23 @@ function receiver(style) {
   photo.alt=el('machine').selectedOptions[0].textContent+' · '+standard.toUpperCase()+' '+style;
   const ratio=id==='130xe-pal-tv'?1.5:id==='800-ntsc-monitor'?434/286:1672/941;
   stage.style.setProperty('--ratio',ratio);
+  const [gx,gy,gw,gh]=glass;
+  const right=Math.max(gx+gw+8,...dials.map(([x])=>x+8));
+  const bottom=Math.max(gy+gh+8,...dials.map(([,y])=>y+8));
+  displayBounds=[gx-9,Math.max(0,gy-12),right-gx+9,bottom-Math.max(0,gy-12)];
   place(tube,glass);place(el('keyboard'),keyboard);place(consoleKeys,switches);
   place(el('about'),badge);place(el('drive'),drive);
   place(el('settings'),[badge[0]+badge[2],badge[1],model==='xe'?50:40,badge[3]]);
+  consoleKeys.style.setProperty('--switch-image','url("'+photo.src+'")');
+  consoleKeys.style.setProperty('--switch-size',(330/switches[2]*100)+'% '+(305/switches[3]*100)+'%');
+  consoleKeys.style.setProperty('--switch-position',(switches[0]/(330-switches[2])*100)+'% '+(switches[1]/(305-switches[3])*100)+'%');
   const horizontal=model==='xe';
   const order=horizontal?[16,1,2,4,8]:model==='xl'?[8,4,2,1,16]:[1,2,4,8];
   for(const key of consoleKeys.children){
     const i=order.indexOf(Number(key.dataset.bit));
-    key.hidden=i<0;key.title=key.textContent;
+    key.hidden=i<0;key.dataset.order=i;
+    const shortcut=Object.keys(hostConsole).find(k=>hostConsole[k]===Number(key.dataset.bit));
+    key.title=key.textContent+' ('+shortcut+')';key.setAttribute('aria-keyshortcuts',shortcut);
     Object.assign(key.style,{left:horizontal?100*i/order.length+'%':'0',top:horizontal?'0':100*i/order.length+'%',width:horizontal?100/order.length+'%':'100%',height:horizontal?'100%':100/order.length+'%'});
   }
   el('dials').replaceChildren(...dials.map(([x,y,target])=>{
@@ -140,6 +185,7 @@ function receiver(style) {
     wireDial(dial,target);
     return dial;
   }));
+  layoutView();
 }
 for(const name of ['brightness','contrast','colour'])
   el(name).oninput=()=>canvas.style.filter='brightness('+el('brightness').value+'%) contrast('+el('contrast').value+'%) saturate('+el('colour').value+'%)';
@@ -246,10 +292,11 @@ for (const key of consoleKeys.querySelectorAll('button')) {
   key.onpointerdown = event => {
     event.preventDefault();
     key.setPointerCapture(event.pointerId);
+    key.classList.add('down');
     heldPanel |= bit;
     pendingPanel |= bit;
   };
-  key.onlostpointercapture = () => { heldPanel &= ~bit; };
+  key.onlostpointercapture = () => { heldPanel &= ~bit; key.classList.remove('down'); };
   key.onclick = event => {
     if (!event.detail) pendingPanel |= bit;
     canvas.focus();
@@ -297,7 +344,7 @@ for (const row of keyRows) {
   el('keyboard').append(line);
 }
 document.addEventListener('fullscreenchange', () => { el('full').textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen'; });
-function clearInput(){for(const key of el('keyboard').querySelectorAll('.down')) key.classList.remove('down');keys.clear();typed.length=0;heldPanel=pendingPanel=0;}
+function clearInput(){for(const key of consoleKeys.children) key.classList.remove('down');for(const key of el('keyboard').querySelectorAll('.down')) key.classList.remove('down');keys.clear();typed.length=0;heldPanel=pendingPanel=0;}
 el('inputMode').onchange = () => {
   clearInput();
   el('mapping').hidden = el('inputMode').value !== 'joystick';
@@ -305,6 +352,12 @@ el('inputMode').onchange = () => {
 };
 canvas.onkeydown = e => {
   if (!playing || paused || e.metaKey || e.altKey) return;
+  const bit=hostConsole[e.code];
+  if(bit) {
+    const key=consoleKeys.querySelector('[data-bit="'+bit+'"]');
+    if(!key.hidden){e.preventDefault();if(!e.repeat){heldPanel|=bit;pendingPanel|=bit;key.classList.add('down');} }
+    return;
+  }
   const legend = {Enter:'Return',Escape:'Esc',Control:'Ctrl',' ':'Space'}[e.key] || (e.key.length===1 ? e.key.toUpperCase() : e.key);
   for (const key of el('keyboard').querySelectorAll('button'))
     if (key.title===legend) {key.classList.add('down');key.dataset.host=e.code;}
@@ -319,6 +372,7 @@ canvas.onkeydown = e => {
 };
 canvas.onkeyup = e => {
   keys.delete(e.code);
+  if(hostConsole[e.code]){heldPanel &= ~hostConsole[e.code];consoleKeys.querySelector('[data-bit="'+hostConsole[e.code]+'"]').classList.remove('down');}
   for(const key of el('keyboard').querySelectorAll('.down')) if(key.dataset.host===e.code) key.classList.remove('down');
 };
 canvas.onblur = clearInput;
@@ -471,3 +525,21 @@ try {
   if (config.disk) { el('inputMode').value = 'joystick'; el('inputMode').onchange(); }
   button.disabled = false;
 } catch (error) { status.textContent = error.message; }
+
+// Reuse the exact pixels under each key. A pressed cap travels down into its
+// original well while the surrounding case and neighbouring keys stay still.
+function pressPhoto(event) {
+  const key=event.target.closest('#keyboard button,#consoleKeys button');
+  if(!key || !stage.contains(key) || (event.type==='keydown' && !key.classList.contains('down'))) return;
+  setCapPhoto(key);
+}
+function setCapPhoto(key) {
+  const face=key.getBoundingClientRect(), photo=el('scene').getBoundingClientRect();
+  if(!stage.contains(key) || !face.width || !photo.width) return;
+  key.style.setProperty('--cap-photo','url("'+el('scene').src+'")');
+  key.style.setProperty('--cap-size',photo.width+'px '+photo.height+'px');
+  key.style.setProperty('--cap-position',(photo.left-face.left)+'px '+(photo.top-face.top)+'px');
+}
+stage.addEventListener('pointerover',pressPhoto);
+stage.addEventListener('pointerdown',pressPhoto,true);
+canvas.addEventListener('keydown',()=>{for(const key of stage.querySelectorAll('button.down'))setCapPhoto(key);});

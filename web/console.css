@@ -10,3 +10,21 @@ dialog{border:1px solid #68625a;border-radius:12px;background:#252421;color:#eee
 
 #snow{position:absolute;inset:0;z-index:2;pointer-events:none;image-rendering:pixelated}#dialValue{inset:auto auto 3% 50%;transform:translateX(-50%);margin:0;padding:6px 12px;color:white;background:#201e1be6;border:1px solid #776e62;border-radius:5px;pointer-events:none}
 .keyrow button{min-width:0;overflow:hidden;white-space:nowrap}.keyrow button.wide{flex:1.45}.keyrow:last-child button.wide{flex:0 0 57%}
+#tube,#tube canvas:focus,#tube canvas:focus-visible{outline:0;border:0}
+#tube canvas{image-rendering:pixelated}
+#dock{position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:5px;padding:5px;background:#211e1bf2;border-radius:7px;max-width:100%;z-index:5}
+#dock button,.drawerOpen #keyboard button{color:#262421;background:linear-gradient(#e6e1d7,#bdb8ac 74%,#999487);border:1px solid #66635b;border-bottom:3px solid #635f55;border-radius:4px;padding:.3em .55em;font:600 clamp(10px,1.3vw,14px) system-ui}
+#dock #consoleKeys{position:static;display:flex;gap:3px;width:auto!important;height:auto!important}
+#dock #consoleKeys button{position:static;width:auto!important;height:auto!important}
+main[data-view=screen] #stage{position:static;transform:none;width:100%;height:100%;background:#000}
+main[data-view=screen] #stage>:not(#tube):not(#keyboard){display:none}
+main[data-view=screen] #tube{left:50%!important;top:50%!important;width:min(100vw,140dvh)!important;height:auto!important;aspect-ratio:336/240;transform:translate(-50%,-50%);border-radius:0}
+main[data-view=screen] #dock{opacity:0;transition:opacity .15s}main[data-view=screen] #dock:is(:hover,:focus-within),main[data-view=screen]:has(#tube:hover) #dock{opacity:1}
+main:not([data-view=room]) #keyboard{display:none}
+main.drawerOpen #stage #keyboard{display:block;position:fixed;left:50%!important;top:auto!important;bottom:46px;width:min(740px,98vw)!important;height:min(205px,36dvh)!important;transform:translateX(-50%);z-index:4;padding:8px;background:#45423c;border-radius:6px}
+#stage :is(.keyrow,#consoleKeys) button:is(:active,.down){transform:none;background:#28231f;box-shadow:inset 0 2px 3px #0009}
+#stage :is(.keyrow,#consoleKeys) button:is(:active,.down)::after{content:"";position:absolute;inset:0;border-radius:inherit;background-image:var(--cap-photo);background-size:var(--cap-size);background-position:var(--cap-position);filter:brightness(.88);transform:translateY(8%) scale(.98,.94);box-shadow:inset 0 1px 1px #fff4,0 1px 2px #0009;pointer-events:none}
+#dock button:is(:active,.down),.drawerOpen #keyboard button:is(:active,.down){transform:translateY(2px);border-bottom-width:1px;filter:brightness(.88)}
+main.drawerOpen #keyboard button::after{display:none}
+#dock #consoleKeys{background-image:var(--switch-image);background-size:var(--switch-size);background-position:var(--switch-position);padding:2px;border-radius:4px}
+#dock #consoleKeys button{background:linear-gradient(#ebe4d399,#c3bfb2bb);text-shadow:0 1px #fff9}
