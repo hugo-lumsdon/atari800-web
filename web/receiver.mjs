@@ -307,7 +307,6 @@ export function createReceiver(mapPhotoKeys) {
     const off = tube.classList.contains("standby");
     const lamp = el("standbyLamp");
     lamp.hidden = !off || !lamps[stage.dataset.scene];
-    el("screenPower").setAttribute("aria-pressed", String(off));
     for (const button of el("dials").querySelectorAll("[data-control=standby]"))
       button.setAttribute("aria-pressed", String(off));
   }
@@ -316,12 +315,6 @@ export function createReceiver(mapPhotoKeys) {
     tube.classList.toggle("standby");
     syncStandby();
   }
-  el("screenPower").onclick = () => {
-    switchReceiver();
-    closeMenu();
-    canvas.focus();
-  };
-
   function receiver(style, controls) {
     const model = el("machine").value,
       standard = el("video").value;
@@ -377,6 +370,9 @@ export function createReceiver(mapPhotoKeys) {
         "%",
     );
     const map = controls[id];
+    if (!map.dials.some(([control]) => control === "standby")) {
+      tube.classList.remove("standby");
+    }
     mapPhotoKeys(map.keys);
     const crop = el("keyCrop"),
       detail = el("keyScene");
