@@ -175,7 +175,13 @@ export function createKeyboard(acceptsInput) {
         key.onclick = template.onclick;
         keyboard.append(key);
       }
-      placeKeyCap(key, points);
+      // The next row occludes the key skirt. Stop at that row in this photo.
+      const x = (points[0][0] + points[1][0]) / 2;
+      const rim = Math.max(points[2][1], points[3][1]);
+      const nextRow = outlines.filter(([, corners]) =>
+        corners[0][1] > rim && corners[0][0] <= x && corners[1][0] >= x
+      ).map(([, corners]) => corners[0][1]);
+      placeKeyCap(key, points, Math.min(...nextRow) - rim);
     }
     for (const layer of [keyboard, consoleKeys]) place(layer, [0, 0, 330, 305]);
   }
@@ -214,6 +220,7 @@ export function createKeyboard(acceptsInput) {
           heldPanel |= bit;
           pendingPanel |= bit;
           key.classList.add("down");
+          showKeyTravel(key);
         }
       }
       return;

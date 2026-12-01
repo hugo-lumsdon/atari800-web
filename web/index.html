@@ -42,6 +42,7 @@
           <button data-bit="2">Select</button>
           <button data-bit="1">Start</button>
         </fieldset>
+        <button id="robotLamp" title="Launch Atari Robot Demo" aria-label="Launch Atari Robot Demo"></button>
         <button id="drive" aria-label="Load Atari file"></button>
       </section>
       <nav id="displayMenu" hidden aria-label="Monitor menu">
@@ -64,6 +65,43 @@
       <p id="notice" role="alert" hidden></p>
       <dialog id="panel" aria-label="Emulator settings">
         <form method="dialog"><button autofocus>Close</button></form>
+<nav id="settingsSections" aria-label="Settings sections">
+          <button data-section="Machine">Machine</button>
+          <button data-section="Display">Display</button>
+          <button data-section="Input">Input</button>
+          <button data-section="Media">Media</button>
+          <button data-section="Sound">Sound</button>
+          <button data-section="Capture">Capture</button>
+</nav>
+        <section data-settings="Machine" hidden>
+          <h2>Machine</h2>
+          <label>
+          Model
+          <select aria-label="Model" id="machine">
+            <option value="xe">Atari 130XE</option>
+            <option value="xl">Atari 800XL</option>
+            <option value="800">Atari 800</option>
+          </select>
+        </label>
+          <label>
+          Memory
+          <select id="memory"></select>
+        </label>
+          <label>
+          Video standard
+          <select aria-label="Video standard" id="video">
+            <option value="pal">PAL</option>
+            <option value="ntsc">NTSC</option>
+          </select>
+        </label>
+          <label>
+          BASIC
+          <select id="basic">
+            <option value="auto">Auto · on without disk</option>
+            <option value="on">Enabled</option>
+            <option value="off">Disabled</option>
+          </select>
+        </label>
         <output id="status" role="status">Power off</output>
         <div class="meters">
           <div>
@@ -79,14 +117,11 @@
             <strong id="ram">128 KB</strong>
           </div>
         </div>
-        <div class="transport">
-          <button id="power" disabled>Restart with settings</button>
-          <button id="pause" disabled>Pause</button>
-          <button id="shot" disabled>Screenshot</button>
-          <button id="record" disabled>Record video</button>
-          <button id="full">Full screen</button>
-        </div>
-        <label>
+<button id="power" disabled>Restart with settings</button><button id="pause" disabled>Pause</button>
+        </section>
+        <section data-settings="Display" hidden>
+          <h2>Display</h2>
+          <label>
           View
           <select id="view">
             <option value="room">Whole setup</option>
@@ -94,81 +129,63 @@
             <option value="screen">Screen only</option>
           </select>
         </label>
-        <h2>Machine</h2>
-        <label>
-          Model
-          <select aria-label="Model" id="machine">
-            <option value="xe">Atari 130XE</option>
-            <option value="xl">Atari 800XL</option>
-            <option value="800">Atari 800</option>
-          </select>
+          <label>
+          Scanlines
+          <input id="scan" type="checkbox" role="switch" checked />
         </label>
-        <label>
-          Memory
-          <select id="memory"></select>
+          <label>
+          Brightness
+          <input id="brightness" type="range" min="50" max="150" value="100" />
         </label>
-        <label>
-          Video standard
-          <select aria-label="Video standard" id="video">
-            <option value="pal">PAL</option>
-            <option value="ntsc">NTSC</option>
-          </select>
+          <label>
+          Contrast
+          <input id="contrast" type="range" min="50" max="150" value="100" />
         </label>
-        <label>
-          BASIC
-          <select id="basic">
-            <option value="auto">Auto · on without disk</option>
-            <option value="on">Enabled</option>
-            <option value="off">Disabled</option>
-          </select>
+          <label>
+          Colour
+          <input id="colour" type="range" min="50" max="150" value="100" />
         </label>
-        <h2>Drive 1</h2>
-        <label class="disk">
-          Boot media · ATR or XEX
-          <input id="file" type="file" accept=".atr,.xex,.exe,.com" />
+          <label>
+          Tint
+          <input id="tint" type="range" min="-45" max="45" value="0" />
         </label>
-        <h2>Controls</h2>
-        <label>
+          <label>
+          Horizontal hold
+          <input id="hhold" type="range" min="-10" max="10" value="0" />
+        </label>
+          <label>
+          Vertical hold
+          <input id="vhold" type="range" min="-10" max="10" value="0" />
+        </label><button id="full">Full screen</button>
+        </section>
+        <section data-settings="Input" hidden>
+          <h2>Input</h2>
+          <label>
           Input
           <select aria-label="Input" id="inputMode">
             <option value="keyboard">Atari keyboard</option>
             <option value="joystick">Keyboard joystick · port 1</option>
           </select>
-        </label>
-        <p>Pause/Break or F7 · Atari Break</p>
-        <p id="mapping" hidden>Arrows · directions &nbsp; Space · trigger</p>
-        <label>
-          Scanlines
-          <input id="scan" type="checkbox" role="switch" checked />
-        </label>
-        <label>
-          Brightness
-          <input id="brightness" type="range" min="50" max="150" value="100" />
-        </label>
-        <label>
-          Contrast
-          <input id="contrast" type="range" min="50" max="150" value="100" />
-        </label>
-        <label>
-          Colour
-          <input id="colour" type="range" min="50" max="150" value="100" />
-        </label>
-        <label>
-          Tint
-          <input id="tint" type="range" min="-45" max="45" value="0" />
-        </label>
-        <label>
-          Horizontal hold
-          <input id="hhold" type="range" min="-10" max="10" value="0" />
-        </label>
-        <label>
-          Vertical hold
-          <input id="vhold" type="range" min="-10" max="10" value="0" />
-        </label>
-        <label>
+        </label><p>PC arrows move the Atari cursor. Pause/Break or F7 interrupts BASIC.</p><p id="mapping" hidden>Joystick mode uses the arrows for direction and Space to fire.</p>
+        </section>
+        <section data-settings="Media" hidden>
+          <h2>Media</h2>
+          <label class="disk">
+          Boot media · ATR or XEX
+          <input id="file" type="file" accept=".atr,.xex,.exe,.com" />
+        </label><button id="robotSetup">Choose Robot Demo…</button>
+        </section>
+        <section data-settings="Sound" hidden>
+          <h2>Sound</h2>
+          <label>
           Volume
           <input id="volume" type="range" min="0" max="100" value="75" />
         </label>
+        </section>
+        <section data-settings="Capture" hidden>
+          <h2>Capture</h2>
+<button id="shot" disabled>Screenshot</button> <button id="record" disabled>Record video</button>
+        </section>
       </dialog>
       <dialog id="credits" aria-labelledby="creditTitle">
         <form method="dialog"><button autofocus>Close</button></form>

@@ -186,26 +186,32 @@ export function placeOutline(node, points) {
 
 // The cap can travel into its own front bevel. Include this short sweep in the
 // button clip so the front edge stays visible as it descends.
-export function placeKeyCap(button, points) {
+export function placeKeyCap(button, points, clearance) {
   const xs = points.map(([x]) => x),
     ys = points.map(([, y]) => y);
   const left = Math.min(...xs),
     top = Math.min(...ys);
   const width = Math.max(...xs) - left,
     faceHeight = Math.max(...ys) - top;
-  const travel = faceHeight * 0.36;
-  const height = faceHeight + travel * 1.45;
+  const depth = Math.min(faceHeight * 0.85, Math.max(0.3, clearance - 0.18));
+  const travel = depth * 0.72;
+  const height = faceHeight + depth;
+  // Console keys follow the slanted seam into their recessed front lip.
+  const lean = button.dataset.bit ? (points[3][0] - points[0][0]) * 0.16 : 0;
+  const origin = Math.min(left, ...points.slice(2).map(([x]) => x + lean));
+  const span = Math.max(left + width, ...points.slice(2).map(([x]) => x + lean)) - origin;
   const [tl, tr, br, bl] = points;
-  const shifted = ([x, y]) => [x, y + travel];
+  const shifted = ([x, y]) => [x + lean * 0.72, y + travel];
   const outline = [tl, tr];
   if (tr[0] > br[0]) outline.push(shifted(tr));
   else outline.push(br);
-  outline.push([br[0], br[1] + travel * 1.45], [bl[0], bl[1] + travel * 1.45]);
+  outline.push([br[0] + lean, br[1] + depth], [bl[0] + lean, bl[1] + depth]);
   if (bl[0] < tl[0]) outline.push(bl);
   else outline.push(shifted(tl));
   placeOutline(button, outline);
   button.dataset.surface = JSON.stringify(
-    points.map(([x, y]) => [(x - left) / width, (y - top) / height]),
+    points.map(([x, y]) => [(x - origin) / span, (y - top) / height]),
   );
+  button.style.setProperty("--travel-x", (100 * lean * 0.72) / span + "%");
   button.style.setProperty("--travel-y", (100 * travel) / height + "%");
 }

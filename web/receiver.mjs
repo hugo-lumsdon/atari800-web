@@ -241,7 +241,18 @@ export function createReceiver(mapPhotoKeys) {
     });
   }
 
-  function openSettings() {
+  function settingsSection(name) {
+    for (const section of panel.querySelectorAll("[data-settings]"))
+      section.hidden = section.dataset.settings !== name;
+    for (const button of panel.querySelectorAll("[data-section]"))
+      button.setAttribute("aria-pressed", String(button.dataset.section === name));
+  }
+  for (const button of panel.querySelectorAll("[data-section]"))
+    button.onclick = () => settingsSection(button.dataset.section);
+  panel.addEventListener("settings-media", () => openSettings("Media"));
+
+  function openSettings(section = "Machine") {
+    settingsSection(section);
     closeMenu();
     alignPanel();
     panel.showModal();
@@ -280,7 +291,7 @@ export function createReceiver(mapPhotoKeys) {
     }
   };
 
-  el("viewSettings").onclick = openSettings;
+  el("viewSettings").onclick = () => openSettings();
   el("drawer").onclick = () => {
     closeMenu();
     const k = el("drawer");
@@ -358,6 +369,7 @@ export function createReceiver(mapPhotoKeys) {
     place(consoleKeys, switches);
     place(el("about"), badge);
     place(el("drive"), drive);
+    place(el("robotLamp"), controls[id].driveLamp);
 
     consoleKeys.style.setProperty("--switch-image", 'url("' + photo.src + '")');
     consoleKeys.style.setProperty(
@@ -415,7 +427,7 @@ export function createReceiver(mapPhotoKeys) {
         dial.onclick = () => {
           if (target === "standby") switchReceiver();
           else {
-            openSettings();
+            openSettings(target === "volume" ? "Sound" : "Display");
             el(target).focus();
           }
         };

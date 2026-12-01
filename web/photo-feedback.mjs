@@ -30,6 +30,51 @@ function clipKeyFace(context, button, width, height) {
   context.clip();
 }
 
+// Inverse-map each destination pixel into the photographed cap. The top and
+// rounded ridge travel together. The skirt shortens towards its seated edge.
+// This runs once per scene change. Key presses only composite cached images.
+function preparePressedCap(photo, button, source, size) {
+  const [x, y, w, h] = source;
+  const [width, height] = size;
+  const layer = document.createElement("canvas");
+  layer.width = width;
+  layer.height = height;
+  const ctx = layer.getContext("2d");
+  ctx.drawImage(photo, x, y, w, h, 0, 0, width, height);
+  const raised = ctx.getImageData(0, 0, width, height);
+  const down = ctx.createImageData(width, height);
+  const [tl, tr, br, bl] = JSON.parse(button.dataset.surface);
+  const dx = parseFloat(button.style.getPropertyValue("--travel-x")) / 100;
+  const dy = parseFloat(button.style.getPropertyValue("--travel-y")) / 100;
+  const depth = dy / 0.72;
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  for (let row = 0; row < height; row++) {
+    const v = (row + 0.5) / height;
+    for (let column = 0; column < width; column++) {
+      const u = (column + 0.5) / width;
+      const across = Math.max(0, Math.min(1, (u-bl[0]) / (br[0]-bl[0])));
+      const top = lerp(tl[1], tr[1], across);
+      const edge = lerp(bl[1], br[1], across);
+      const ridge = edge + depth * (0.06 + 0.10 * Math.sin(Math.PI * across));
+      const base = edge + depth;
+      if (v < top || v >= base - dy) continue;
+      const front = Math.max(0, (v - ridge) / (base - dy - ridge));
+      const fraction = Math.min(1, (v - top) / (ridge - top));
+      const left = lerp(tl[0], bl[0], fraction) + front * (dx / 0.72 - dx);
+      const right = lerp(tr[0], br[0], fraction) + front * (dx / 0.72 - dx);
+      if (u < left || u > right) continue;
+      const sx = Math.max(0, Math.min(width - 1, Math.floor((u + dx * front) * width)));
+      const sy = Math.min(height - 1, Math.floor((v + dy * front) * height));
+      const src = (sy * width + sx) * 4;
+      const dst = (row * width + column) * 4;
+      down.data.set(raised.data.subarray(src, src + 4), dst);
+    }
+  }
+  ctx.putImageData(down, 0, 0);
+  button.style.setProperty("--pressed-cap", "url(" + layer.toDataURL() + ")");
+}
+
 export function prepareFeedback() {
   const photo = el("scene");
   if (!photo.complete || !photo.naturalWidth) return;
@@ -47,26 +92,7 @@ export function prepareFeedback() {
     const ctx = cell.getContext("2d");
 
     if (button.dataset.surface) {
-      // Build the exposed well and compressed front skirt from this photo.
-      // Each column follows its own rim so sloping console keys retain their bevel.
-      const points = JSON.parse(button.dataset.surface);
-      const [tl, tr, br, bl] = points;
-      const travel = parseFloat(button.style.getPropertyValue("--travel-y")) / 100;
-      for (let column = 0; column < cell.width; column++) {
-        const u = (column + 0.5) / cell.width;
-        const rim = bl[1] + (br[1] - bl[1]) *
-          Math.max(0, Math.min(1, (u - bl[0]) / (br[0] - bl[0])));
-        const top = tl[1] + (tr[1] - tl[1]) *
-          Math.max(0, Math.min(1, (u - tl[0]) / (tr[0] - tl[0])));
-        const bottom = Math.min(1, rim + travel * 1.45);
-        const sx = x + u * w;
-        ctx.fillStyle = "#201b18";
-        ctx.fillRect(column, top * cell.height, 1, (rim + travel - top) * cell.height);
-        ctx.drawImage(photo, sx, y + rim * h, w / cell.width, (bottom - rim) * h,
-          column, (rim + travel) * cell.height, 1, (bottom - rim - travel) * cell.height);
-      }
-      button.style.setProperty("--pressed-well", "url(" + cell.toDataURL() + ")");
-      ctx.clearRect(0, 0, cell.width, cell.height);
+      preparePressedCap(photo, button, [x, y, w, h], [cell.width, cell.height]);
       clipKeyFace(ctx, button, cell.width, cell.height);
     }
     ctx.drawImage(photo, x, y, w, h, 0, 0, cell.width, cell.height);

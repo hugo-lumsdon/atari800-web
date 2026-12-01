@@ -76,8 +76,57 @@ workstation.ondrop = async (event) => {
   button.click();
 };
 el("drive").onclick = () => {
-  panel.showModal();
+  panel.dispatchEvent(new Event("settings-media"));
   if (!file.disabled) file.click();
+};
+
+// A user-selected demo stays in this browser. Store small Atari files as
+// base64 so the physical drive lamp can restart it on a later visit.
+const robotKey = "atari800.robotDemo.v1";
+let robotFile;
+const chooser = document.createElement("input");
+chooser.type = "file";
+chooser.accept = file.accept;
+function launchRobot(demo) {
+  if (booting) return;
+  const transfer = new DataTransfer();
+  transfer.items.add(demo);
+  file.files = transfer.files;
+  notice("");
+  button.click();
+}
+chooser.onchange = async () => {
+  const selected = chooser.files[0];
+  if (!selected) return;
+  chooser.value = "";
+  try {
+    const bytes = new Uint8Array(await selected.arrayBuffer());
+    mediaType(bytes);
+    robotFile = selected;
+    if (bytes.length <= 512 * 1024) {
+      let raw = "";
+      for (const byte of bytes) raw += String.fromCharCode(byte);
+      try { localStorage.setItem(robotKey, btoa(raw)); } catch {}
+    }
+    launchRobot(selected);
+  } catch (error) {
+    notice(error.message);
+  }
+};
+el("robotSetup").onclick = () => chooser.click();
+el("robotLamp").onclick = () => {
+  if (!robotFile) {
+    try {
+      const saved = localStorage.getItem(robotKey);
+      if (saved) {
+        const bytes = Uint8Array.from(atob(saved), (c) => c.charCodeAt(0));
+        const type = mediaType(bytes);
+        robotFile = new File([bytes], type === 1 ? "robot.atr" : "robot.xex");
+      }
+    } catch {}
+  }
+  if (robotFile) launchRobot(robotFile);
+  else chooser.click();
 };
 
 function download(blob, extension) {
