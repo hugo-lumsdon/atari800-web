@@ -4,7 +4,7 @@ const browser = await chromium.launch();
 try {
   const page = await browser.newPage();
   const errors = [];
-  page.on('pageerror', e => errors.push(e.message));
+  page.on('pageerror', e => {errors.push(e.message);console.error(e.stack);});
   await page.goto('http://127.0.0.1:8080/');
   await page.waitForFunction(() => document.getElementById('status').textContent === 'Running');
   await page.locator('#tube').click({button:'right'});
@@ -23,6 +23,32 @@ try {
         const mapped=await page.locator('#keyboard button').evaluateAll(keys=>keys.filter(key=>key.style.clipPath.startsWith('polygon(')).length);
         assert.ok(mapped>45);
         assert.equal(await page.locator('#keyPhoto').getAttribute('src'),path);
+        await page.locator('#panel form button').click();
+        const key=page.locator('#keyboard button').filter({hasText:/^A$/}).first();
+        const box=await key.boundingBox();
+        await page.mouse.move(box.x+box.width/2,box.y+box.height/2);
+        const raised=await key.screenshot();
+        await page.mouse.down();
+        try {
+          const pressed=await key.screenshot();
+          assert.ok(!raised.equals(pressed),path+' key travel');
+        } finally {await page.mouse.up();}
+        const dial=page.locator('#dials [data-motion=turn],#dials [data-motion=slide]').first();
+        if(await dial.count()){
+          const before=await dial.screenshot();
+          await dial.click();
+          assert.ok(!before.equals(await dial.screenshot()),path+' dial motion');
+        }
+        const power=page.locator('#dials [data-control=standby]');
+        if(await power.count()){
+          const before=await power.screenshot();
+          await power.click();
+          assert.ok(!before.equals(await power.screenshot()),path+' switch travel');
+          assert.ok(await page.locator('#tube.standby').count());
+          await power.click();
+        }
+        await page.locator('#tube').click({button:'right'});
+        await page.locator('#viewSettings').click();
       }
     }
   }
