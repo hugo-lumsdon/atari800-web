@@ -30,9 +30,9 @@ try {
   await page.getByRole('combobox',{name:'Input',exact:true}).selectOption('joystick');
   await page.getByRole('button',{name:'Restart with settings'}).click();
   await page.waitForFunction(() => document.getElementById('status').textContent === 'Running');
-  await page.locator('#cycleView').click();
+  await page.locator('#tube').click({button:'right'});
   await page.locator('#displayMenu [data-view=receiver]').click();
-  await page.locator('#cycleView').click();
+  await page.locator('#tube').click({button:'right'});
   await page.locator('#drawer').click();
   await page.locator('#keyScene button[data-bit="8"]').click();
   const grip=await page.locator('#grip').boundingBox();
