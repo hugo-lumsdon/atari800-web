@@ -1,18 +1,19 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Atari800 · Emulator</title><link rel="stylesheet" href="console.css">
-<main><header><div class="brand"><i aria-hidden="true"></i> Atari800</div><span>WebAssembly emulator</span></header>
-<div class="layout"><section class="monitor"><div class="monitorbar"><h1>Display</h1><output id="status" role="status">Power off</output></div>
-<div id="tube" class="scan"><canvas width="336" height="240" tabindex="0" aria-label="Atari display and keyboard input"></canvas><div class="idle" aria-hidden="true"><b>ATARI<span>800</span></b></div></div>
-<div class="transport"><button id="power" disabled>Power on</button><button id="pause" disabled>Pause</button><button id="full">Full screen</button></div>
-<div class="meters"><div>Frame rate<strong id="fps">—</strong></div><div>Target<strong id="target">—</strong></div><div>Memory<strong id="ram">128 KB</strong></div></div></section>
-<aside><h2>Machine</h2><label>Model<select id="machine"><option value="xe">Atari 130XE</option><option value="xl">Atari 800XL</option><option value="800">Atari 800</option></select></label>
+<main>
+<section id="stage" aria-label="Atari workstation"><img id="scene" src="backgrounds/130xe-pal-tv.webp" alt="Atari 130XE PAL television">
+<div id="tube" class="scan"><canvas width="336" height="240" tabindex="0" aria-label="Atari display and keyboard input"></canvas><canvas id="snow" width="144" height="96" hidden aria-hidden="true"></canvas><div class="idle" aria-hidden="true"></div></div>
+<div id="dials"></div>
+<button class="spot" id="about" title="Atari · About and credits" aria-label="About and credits"></button><button id="settings" class="spot" title="Machine settings" aria-label="Settings"></button><div id="keyboard" aria-label="Atari keyboard"></div><fieldset id="consoleKeys" disabled aria-label="Atari console keys"><button data-bit="16">Help</button><button data-bit="8">Reset</button><button data-bit="4">Option</button><button data-bit="2">Select</button><button data-bit="1">Start</button></fieldset>
+<button id="drive" title="Drive 1 · Insert disk" aria-label="Insert boot disk"></button></section>
+<output popover="manual" id="dialValue"></output><p id="notice" role="alert" hidden></p><dialog id="panel" aria-label="Emulator settings"><form method="dialog"><button autofocus>Close</button></form><output id="status" role="status">Power off</output><div class="meters"><div>Frame rate<strong id="fps">—</strong></div><div>Target<strong id="target">—</strong></div><div>Memory<strong id="ram">128 KB</strong></div></div><div class="transport"><button id="power" disabled>Power on</button><button id="pause" disabled>Pause</button><button id="shot" disabled>Screenshot</button><button id="record" disabled>Record video</button><button id="full">Full screen</button></div><h2>Machine</h2><label>Model<select id="machine"><option value="xe">Atari 130XE</option><option value="xl">Atari 800XL</option><option value="800">Atari 800</option></select></label>
 <label>Memory<select id="memory"></select></label><label>Video standard<select id="video"><option value="pal">PAL</option><option value="ntsc">NTSC</option></select></label>
 <label>BASIC<select id="basic"><option value="auto">Auto · on without disk</option><option value="on">Enabled</option><option value="off">Disabled</option></select></label>
 <h2>Drive 1</h2><label class="disk">Boot disk · ATR<input id="file" type="file" accept=".atr"></label>
 <h2>Controls</h2><label>Input<select id="inputMode"><option value="keyboard">Atari keyboard</option><option value="joystick">Keyboard joystick · port 1</option></select></label>
 <p id="mapping" hidden>Arrows · directions &nbsp; Space · trigger</p>
 <label>Scanlines<input id="scan" type="checkbox" role="switch" checked></label>
-<label>Volume<input id="volume" type="range" min="0" max="100" value="75"></label></aside></div>
-<footer>Atari800 <span>•</span> Browser edition<a href="https://github.com/hugo-lumsdon/atari800-web">Source code ↗</a></footer></main>
+<label>Brightness<input id="brightness" type="range" min="50" max="150" value="100"></label><label>Contrast<input id="contrast" type="range" min="50" max="150" value="100"></label><label>Colour<input id="colour" type="range" min="50" max="150" value="100"></label><label>Volume<input id="volume" type="range" min="0" max="100" value="75"></label></dialog>
+<dialog id="credits" aria-labelledby="creditTitle"><form method="dialog"><button autofocus>Close</button></form><h2 id="creditTitle">About Atari800</h2><p>Emulation by the Atari800 team.</p><p>Altirra replacement operating system by Avery Lee.</p><a href="./Altirra-LICENSE">Firmware licence</a><p>Scene artwork supplied by Hugo Lumsdon.</p></dialog></main>
 <script type="module" src="player.mjs"></script></html>
