@@ -6,10 +6,25 @@ try {
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.goto('http://127.0.0.1:8080/');
+  await page.getByRole('button',{name:'Settings'}).click();
+  for (const [model, prefix] of [['800','800'], ['xl','800xl'], ['xe','130xe']]) {
+    await page.getByLabel('Model',{exact:true}).selectOption(model);
+    for (const standard of ['ntsc','pal']) {
+      await page.getByLabel('Video standard').selectOption(standard);
+      for (const television of [false,true]) {
+        await page.getByRole('switch',{name:'Scanlines'}).setChecked(television);
+        const path = 'backgrounds/'+prefix+'-'+standard+'-'+(television?'tv':'monitor')+'.webp';
+        await page.waitForFunction(path => {
+          const image = document.getElementById('scene');
+          return image.getAttribute('src') === path && image.complete && image.naturalWidth > 0;
+        },path);
+      }
+    }
+  }
   await page.locator('input[type=file]').setInputFiles(process.argv[2]);
   await page.getByRole('combobox',{name:'Input',exact:true}).selectOption('joystick');
   await page.getByRole('button',{name:'Power on'}).click();
-  await page.getByRole('status').filter({hasText:'Running'}).waitFor();
+  await page.waitForFunction(() => document.getElementById('status').textContent === 'Running');
   // Sample blank border pixels written by the boot sector on every scanline.
   const pixel = () => [...document.querySelector('canvas').getContext('2d')
     .getImageData(5,110,1,1).data].join(',');
