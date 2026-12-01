@@ -94,9 +94,15 @@ try {
   await page.waitForFunction(
     () => document.getElementById("status").textContent === "Running",
   );
+  async function changeSettings(name) {
+    await page.locator("#settingsBack").click();
+    await page.locator("#settingsFlyout").getByRole("button", { name, exact: true }).click();
+    assert.equal(await page.locator("#panel [data-settings]:visible").count(), 1);
+  }
   await checkBasicBreak(page);
   await page.locator("#tube").click({ button: "right" });
   await page.locator("#viewSettings").click();
+  await page.locator("#settingsFlyout").getByRole("button", { name: "Machine", exact: true }).click();
   for (const [model, prefix] of [
     ["800", "800"],
     ["xl", "800xl"],
@@ -106,7 +112,7 @@ try {
     for (const standard of ["ntsc", "pal"]) {
       await page.getByLabel("Video standard").selectOption(standard);
       for (const television of [false, true]) {
-        await page.locator('[data-section="Display"]').click();
+        await changeSettings("Display");
         await page
           .getByRole("switch", { name: "Scanlines" })
           .setChecked(television);
@@ -323,16 +329,17 @@ try {
         console.log("Verified", path);
         await page.locator("#tube").click({ button: "right" });
         await page.locator("#viewSettings").click();
+  await page.locator("#settingsFlyout").getByRole("button", { name: "Machine", exact: true }).click();
       }
     }
   }
-  await page.locator('[data-section="Media"]').click();
+  await changeSettings("Media");
   await page.locator("#file").setInputFiles(process.argv[2]);
-  await page.locator('[data-section="Input"]').click();
+  await changeSettings("Input");
   await page
     .getByRole("combobox", { name: "Input", exact: true })
     .selectOption("joystick");
-  await page.locator('[data-section="Machine"]').click();
+  await changeSettings("Machine");
   await page.getByRole("button", { name: "Restart with settings" }).click();
   await page.waitForFunction(
     () => document.getElementById("status").textContent === "Running",
