@@ -179,7 +179,7 @@ export function createKeyboard(acceptsInput) {
       const x = (points[0][0] + points[1][0]) / 2;
       const rim = Math.max(points[2][1], points[3][1]);
       const nextRow = outlines.filter(([, corners]) =>
-        corners[0][1] > rim && corners[0][0] <= x && corners[1][0] >= x
+        corners[0][1] > (points[0][1] + rim) / 2 && corners[0][0] <= x && corners[1][0] >= x
       ).map(([, corners]) => corners[0][1]);
       placeKeyCap(key, points, Math.min(...nextRow) - rim);
     }
