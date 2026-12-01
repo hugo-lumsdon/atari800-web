@@ -390,12 +390,14 @@ export function createReceiver(mapPhotoKeys) {
     mapPhotoKeys(map.keys);
     const crop = el("keyCrop"),
       detail = el("keyScene");
-    const cx = Math.min(keyboard[0], switches[0]) - 5,
-      cy = Math.min(keyboard[1], switches[1]) - 4;
-    const cw =
-      Math.max(keyboard[0] + keyboard[2], switches[0] + switches[2]) - cx + 5;
-    const ch =
-      Math.max(keyboard[1] + keyboard[3], switches[1] + switches[3]) - cy + 4;
+    // Use the traced caps as the source of truth, including extra photographed switches.
+    const points = map.keys.flatMap(([, outline]) => outline);
+    const xs = points.map(([x]) => x),
+      ys = points.map(([, y]) => y);
+    const cx = Math.min(...xs) - 5,
+      cy = Math.min(...ys) - 4;
+    const cw = Math.max(...xs) - cx + 5,
+      ch = Math.max(...ys) - cy + 4;
     crop.style.aspectRatio = String((ratio * (cw / 330)) / (ch / 305));
     Object.assign(detail.style, {
       width: (330 / cw) * 100 + "%",

@@ -140,7 +140,7 @@ export function createKeyboard(acceptsInput) {
         (k) => k.textContent === name,
       );
       if (key) {
-        // Two XE photos show an extra Option cap. Both operate the same switch.
+        // Duplicate caps in a photograph share the underlying console input.
         if (!key.hidden) {
           key = key.cloneNode(true);
           key.dataset.duplicate = "";

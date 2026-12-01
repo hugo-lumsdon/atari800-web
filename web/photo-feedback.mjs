@@ -53,12 +53,7 @@ export function prepareFeedback() {
 
     ctx.drawImage(photo, x, y, w, h, 0, 0, cell.width, cell.height);
     if (!button.dataset.control)
-      pressFace(
-        ctx,
-        cell.width,
-        cell.height,
-        button.dataset.bit && el("stage").dataset.scene.startsWith("130xe-"),
-      );
+      pressFace(ctx, cell.width, cell.height, Boolean(button.dataset.bit));
     button.style.setProperty("--feedback", "url(" + cell.toDataURL() + ")");
   }
 }
