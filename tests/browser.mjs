@@ -6,7 +6,8 @@ try {
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.goto('http://127.0.0.1:8080/');
-  await page.getByRole('button',{name:'Settings'}).click();
+  await page.waitForFunction(() => document.getElementById('status').textContent === 'Running');
+  await page.locator('#viewSettings').click();
   for (const [model, prefix] of [['800','800'], ['xl','800xl'], ['xe','130xe']]) {
     await page.getByLabel('Model',{exact:true}).selectOption(model);
     for (const standard of ['ntsc','pal']) {
@@ -18,13 +19,25 @@ try {
           const image = document.getElementById('scene');
           return image.getAttribute('src') === path && image.complete && image.naturalWidth > 0;
         },path);
+        const mapped=await page.locator('#keyboard button').evaluateAll(keys=>keys.filter(key=>key.style.clipPath.startsWith('polygon(')).length);
+        assert.ok(mapped>45);
+        assert.equal(await page.locator('#keyPhoto').getAttribute('src'),path);
       }
     }
   }
   await page.locator('input[type=file]').setInputFiles(process.argv[2]);
   await page.getByRole('combobox',{name:'Input',exact:true}).selectOption('joystick');
-  await page.getByRole('button',{name:'Power on'}).click();
+  await page.getByRole('button',{name:'Restart with settings'}).click();
   await page.waitForFunction(() => document.getElementById('status').textContent === 'Running');
+  await page.locator('#cycleView').click();
+  await page.locator('#drawer').click();
+  await page.locator('#keyScene button[data-bit="8"]').click();
+  const grip=await page.locator('#grip').boundingBox();
+  await page.mouse.move(grip.x+25,grip.y+8);
+  await page.mouse.down();await page.mouse.move(grip.x+50,grip.y-24);await page.mouse.up();
+  assert.ok((await page.locator('#grip').boundingBox()).y<grip.y);
+  await page.locator('#hideKeys').click();
+  await page.locator('canvas').first().focus();
   // Sample blank border pixels written by the boot sector on every scanline.
   const pixel = () => [...document.querySelector('canvas').getContext('2d')
     .getImageData(5,110,1,1).data].join(',');
