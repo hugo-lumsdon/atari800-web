@@ -106,6 +106,7 @@ try {
     for (const standard of ["ntsc", "pal"]) {
       await page.getByLabel("Video standard").selectOption(standard);
       for (const television of [false, true]) {
+        await page.locator('[data-section="Display"]').click();
         await page
           .getByRole("switch", { name: "Scanlines" })
           .setChecked(television);
@@ -320,10 +321,13 @@ try {
       }
     }
   }
-  await page.locator("input[type=file]").setInputFiles(process.argv[2]);
+  await page.locator('[data-section="Media"]').click();
+  await page.locator("#file").setInputFiles(process.argv[2]);
+  await page.locator('[data-section="Input"]').click();
   await page
     .getByRole("combobox", { name: "Input", exact: true })
     .selectOption("joystick");
+  await page.locator('[data-section="Machine"]').click();
   await page.getByRole("button", { name: "Restart with settings" }).click();
   await page.waitForFunction(
     () => document.getElementById("status").textContent === "Running",

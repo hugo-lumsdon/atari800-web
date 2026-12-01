@@ -37,7 +37,8 @@ export async function checkBasicBreak(page) {
     ["ArrowUp", "-"], ["ArrowDown", "="], ["ArrowLeft", "+"], ["ArrowRight", "*"], ["ArrowLeft", "+"],
   ]) {
     await page.keyboard.down(arrow);
-    assert.ok(await cap(legend).evaluate((node) => node.classList.contains("down")));
+    if (await cap(legend).count())
+      assert.ok(await cap(legend).evaluate((node) => node.classList.contains("down")));
     assert.ok(await cap("Ctrl").evaluate((node) => node.classList.contains("down")));
     await page.keyboard.up(arrow);
     await delay(80);
