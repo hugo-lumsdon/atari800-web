@@ -65,8 +65,8 @@ select:focus-visible {
   touch-action: manipulation;
   border-radius: 3px;
 }
-.controlHints .spot:hover,
-.controlHints #drive:hover {
+.spot:hover,
+#drive:hover {
   outline: 1px solid #ffe3a45c;
 }
 #keyboard,
@@ -312,10 +312,7 @@ main:not([data-view="room"]) #keyboard {
 #keyScene #keyboard {
   display: block;
 }
-.controlHints :is(#keyboard, #consoleKeys) button:hover,
-:is(#keyboard, #consoleKeys) button:focus-visible {
-  background-color: #ffdca629;
-}
+
 
 #tube.standby {
   background: #111;
@@ -433,6 +430,15 @@ main:has(#panel[open]) #tube::after {
     opacity 65ms;
   transform-origin: 50% 80%;
 }
+:is(#keyboard, #consoleKeys) button:is(:hover, :focus-visible)::after {
+  opacity: 1;
+  filter: brightness(1.14);
+}
+
+.dial:hover::after {
+  filter: brightness(1.15);
+}
+
 :is(#keyboard, #consoleKeys)
   button:is(.pressedPhoto, .down, :active, [aria-pressed="true"])::before {
   opacity: 0.94;

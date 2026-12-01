@@ -289,19 +289,6 @@ export function createReceiver(mapPhotoKeys) {
     );
     layoutView();
   };
-  const aids = el("accessibility");
-
-  function highlight(on) {
-    document.documentElement.classList.toggle("controlHints", on);
-    aids.setAttribute("aria-pressed", String(on));
-  }
-  highlight(localStorage.getItem("controlHints") === "true");
-  aids.onclick = () => {
-    const on = aids.getAttribute("aria-pressed") !== "true";
-    highlight(on);
-    localStorage.setItem("controlHints", String(on));
-  };
-
   window.addEventListener("resize", layoutView);
 
   // Position and extent of the actual luminous lens, in scene coordinates.
