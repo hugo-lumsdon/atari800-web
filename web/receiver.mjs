@@ -247,6 +247,7 @@ export function createReceiver(mapPhotoKeys) {
   }
 
   function settingsSection(name) {
+    el("sectionTitle").textContent = name;
     for (const section of panel.querySelectorAll("[data-settings]"))
       section.hidden = section.dataset.settings !== name;
   }
@@ -257,6 +258,7 @@ export function createReceiver(mapPhotoKeys) {
     closeMenu();
     alignPanel();
     panel.showModal();
+    if (section === "Media") panel.dispatchEvent(new Event("catalogue-open"));
   }
   for (const item of menu.querySelectorAll("[data-view]"))
     item.onclick = () => {
@@ -308,13 +310,16 @@ export function createReceiver(mapPhotoKeys) {
     const left = right + width <= innerWidth ? right : anchor.left - width - 3;
     flyout.style.left = Math.max(0, left) + "px";
     flyout.style.top = Math.max(0, Math.min(anchor.top, innerHeight - height)) + "px";
-    flyout.firstElementChild.focus();
+    if (document.activeElement === el("viewSettings")) flyout.firstElementChild.focus();
   }
   el("settingsBack").onclick = () => {
     panel.close();
     openMenu();
     showSections();
   };
+  el("viewSettings").addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse") showSections();
+  });
   el("viewSettings").onclick = showSections;
   el("viewSettings").onkeydown = (event) => {
     if (event.key === "ArrowRight") {

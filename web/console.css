@@ -514,3 +514,24 @@ main:has(#panel[open]) #tube::after {
   border: 1px solid #93bded;
 }
 #settingsFlyout[hidden] { display: none; }
+
+#panel .settingsHeader {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0 8px;
+  margin-bottom: 8px;
+  background: #182b56;
+  border-bottom: 1px solid #7895be;
+}
+#panel .settingsHeader h2 { margin: 0; text-align: center; }
+#panel .settingsHeader > button { justify-self: start; }
+#panel .settingsHeader form { position: static; float: none; margin: 0; justify-self: end; }
+#panel .settingsHeader button { position: static; float: none; margin: 0; padding: 3px 6px; }
+#catalogueList { max-height: 10em; overflow: auto; }
+#catalogueList button { display: block; width: 100%; text-align: left; margin: 3px 0; }
+#catalogueKinds [aria-pressed="true"] { color: #132859; background: #a4cfff; }

@@ -65,10 +65,12 @@
       <output popover="manual" id="dialValue"></output>
       <p id="notice" role="alert" hidden></p>
       <dialog id="panel" aria-label="Emulator settings">
-        <form method="dialog"><button autofocus>Close</button></form>
-<button id="settingsBack">‹ Back</button>
+        <header class="settingsHeader">
+          <button id="settingsBack" aria-label="Back to categories">‹ Back</button>
+          <h2 id="sectionTitle">Machine</h2>
+          <form method="dialog"><button aria-label="Close settings">Close ×</button></form>
+        </header>
         <section data-settings="Machine" hidden>
-          <h2>Machine</h2>
           <label>
           Model
           <select aria-label="Model" id="machine">
@@ -114,7 +116,6 @@
 <button id="power" disabled>Restart with settings</button><button id="pause" disabled>Pause</button>
         </section>
         <section data-settings="Display" hidden>
-          <h2>Display</h2>
           <label>
           View
           <select id="view">
@@ -153,7 +154,6 @@
         </label><button id="full">Full screen</button>
         </section>
         <section data-settings="Input" hidden>
-          <h2>Input</h2>
           <label>
           Input
           <select aria-label="Input" id="inputMode">
@@ -163,21 +163,24 @@
         </label><p>PC arrows move the Atari cursor. Pause/Break or F7 interrupts BASIC.</p><p id="mapping" hidden>Joystick mode uses the arrows for direction and Space to fire.</p>
         </section>
         <section data-settings="Media" hidden>
-          <h2>Media</h2>
+          <nav id="catalogueKinds" aria-label="Atari catalogue">
+            <button data-kind="Games">Games</button>
+            <button data-kind="Demoscene">Demoscene</button>
+          </nav>
+          <p id="catalogueStatus" role="status"></p>
+          <div id="catalogueList"></div>
           <label class="disk">
           Boot media · ATR or XEX
           <input id="file" type="file" accept=".atr,.xex,.exe,.com" />
         </label><button id="robotSetup">Choose Robot Demo…</button>
         </section>
         <section data-settings="Sound" hidden>
-          <h2>Sound</h2>
           <label>
           Volume
           <input id="volume" type="range" min="0" max="100" value="75" />
         </label>
         </section>
         <section data-settings="Capture" hidden>
-          <h2>Capture</h2>
 <button id="shot" disabled>Screenshot</button> <button id="record" disabled>Record video</button>
         </section>
       </dialog>

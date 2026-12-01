@@ -1,6 +1,7 @@
 import { el, canvas, panel, consoleKeys } from "./elements.mjs";
 import { createKeyboard } from "./keyboard.mjs";
 import { createReceiver } from "./receiver.mjs";
+import { createCatalogue } from "./catalogue.mjs";
 import { restorePreferences } from "./preferences.mjs";
 import createEmulator from "./atari800.mjs";
 
@@ -76,10 +77,12 @@ workstation.ondrop = async (event) => {
   notice("");
   button.click();
 };
-el("drive").onclick = () => {
-  panel.dispatchEvent(new Event("settings-media"));
-  if (!file.disabled) file.click();
-};
+const browse = createCatalogue(async (selected) => {
+  mediaType(new Uint8Array(await selected.slice(0, 16).arrayBuffer()));
+  launchMedia(selected);
+});
+el("drive").onclick = () => panel.dispatchEvent(new Event("settings-media"));
+panel.addEventListener("catalogue-open", () => browse("Games"));
 
 // A user-selected demo stays in this browser. Store small Atari files as
 // base64 so the physical drive lamp can restart it on a later visit.
@@ -88,7 +91,7 @@ let robotFile;
 const chooser = document.createElement("input");
 chooser.type = "file";
 chooser.accept = file.accept;
-function launchRobot(demo) {
+function launchMedia(demo) {
   if (booting) return;
   const transfer = new DataTransfer();
   transfer.items.add(demo);
@@ -109,7 +112,7 @@ chooser.onchange = async () => {
       for (const byte of bytes) raw += String.fromCharCode(byte);
       try { localStorage.setItem(robotKey, btoa(raw)); } catch {}
     }
-    launchRobot(selected);
+    launchMedia(selected);
   } catch (error) {
     notice(error.message);
   }
@@ -126,7 +129,7 @@ el("robotLamp").onclick = () => {
       }
     } catch {}
   }
-  if (robotFile) launchRobot(robotFile);
+  if (robotFile) launchMedia(robotFile);
   else chooser.click();
 };
 
