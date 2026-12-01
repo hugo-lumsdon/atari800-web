@@ -548,13 +548,13 @@ main:has(#panel[open]) #tube::after {
   visibility: hidden;
 }
 
-/* XL key tops keep the room lighting as they move. Darken only the slim
+/* Photographed key tops keep the room lighting as they move. Darken only the slim
    strip of keyboard well revealed above the descending cap. */
-main:has(#stage[data-scene^="800xl-"]) :is(#keyboard, #consoleKeys) button::before {
+main :is(#keyboard, #consoleKeys) button::before {
   background: linear-gradient(to bottom, #201c18 0%, #342d26 var(--travel-y), transparent var(--travel-y));
 }
 
-main:has(#stage[data-scene^="800xl-"]) :is(#keyboard, #consoleKeys) button::after {
+main :is(#keyboard, #consoleKeys) button::after {
   filter: none;
   transition: transform 35ms ease-out;
 }

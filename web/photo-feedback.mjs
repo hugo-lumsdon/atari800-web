@@ -106,7 +106,7 @@ export function showKeyTravel(key) {
     clearTimeout(key.releaseTimer);
     key.releaseTimer = setTimeout(
       () => key.classList.remove("pressedPhoto"),
-      key.closest("main")?.querySelector("#stage")?.dataset.scene?.startsWith("800xl-") ? 50 : 140,
+      50,
     );
 }
 
