@@ -1,38 +1,33 @@
 import { el } from "./elements.mjs";
 
-// Bend the photographed top surface down towards its front bevel.
-// Travel goes to zero at the bevel, so the legend moves once and the case stays still.
-function pressFace(context, width, height, consoleTop) {
-  const original = context.getImageData(0, 0, width, height);
-  const pressed = context.createImageData(width, height);
-  const faceHeight = consoleTop ? 1 : 0.67;
-  for (let y = 0; y < height; y++) {
-    const vertical = (y + 0.5) / height;
-    const depth = Math.max(
-      0,
-      Math.sin(Math.PI * Math.min(1, vertical / faceHeight)),
-    );
-    for (let x = 0; x < width; x++) {
-      const horizontal = (x + 0.5) / width;
-      const edge = Math.min(horizontal, 1 - horizontal);
-      const weight = depth * Math.max(0, Math.min(1, (edge - 0.06) / 0.12));
-      if (weight < 0.02 || vertical > faceHeight) continue;
-      const sourceY = Math.max(0, y - Math.min(7, height * 0.23) * weight);
-      const row = Math.floor(sourceY);
-      const blend = sourceY - row;
-      const offset = (y * width + x) * 4;
-      const first = (row * width + x) * 4;
-      const next = (Math.min(height - 1, row + 1) * width + x) * 4;
-      for (let channel = 0; channel < 3; channel++) {
-        pressed.data[offset + channel] =
-          (original.data[first + channel] * (1 - blend) +
-            original.data[next + channel] * blend) *
-          (1 - 0.23 * weight);
-      }
-      pressed.data[offset + 3] = Math.round(255 * Math.min(1, weight * 2));
+// Extract the entire photographed cap, including its rim and legend. The two
+// keyboard views move this transparent cutout over the same stationary well.
+function clipKeyFace(context, button, width, height) {
+  const points = JSON.parse(button.dataset.surface).map(([x, y]) => [
+    x * width,
+    y * height,
+  ]);
+  context.beginPath();
+  for (let i = 0; i < points.length; i++) {
+    const corner = points[i],
+      next = points[(i + 1) % points.length];
+    const middle = [(corner[0] + next[0]) / 2, (corner[1] + next[1]) / 2];
+    if (!i) {
+      const previous = points.at(-1);
+      context.moveTo(
+        (previous[0] + corner[0]) / 2,
+        (previous[1] + corner[1]) / 2,
+      );
     }
+    context.arcTo(
+      ...corner,
+      ...middle,
+      Math.min(width * 0.045, height * 0.075),
+    );
+    context.lineTo(...middle);
   }
-  context.putImageData(pressed, 0, 0);
+  context.closePath();
+  context.clip();
 }
 
 export function prepareFeedback() {
@@ -51,9 +46,9 @@ export function prepareFeedback() {
     cell.height = Math.ceil(h);
     const ctx = cell.getContext("2d");
 
+    if (button.dataset.surface)
+      clipKeyFace(ctx, button, cell.width, cell.height);
     ctx.drawImage(photo, x, y, w, h, 0, 0, cell.width, cell.height);
-    if (!button.dataset.control)
-      pressFace(ctx, cell.width, cell.height, Boolean(button.dataset.bit));
     button.style.setProperty("--feedback", "url(" + cell.toDataURL() + ")");
   }
 }

@@ -183,3 +183,29 @@ export function placeOutline(node, points) {
       .join(",") +
     ")";
 }
+
+// The cap can travel into its own front bevel. Include this short sweep in the
+// button clip so the front edge stays visible as it descends.
+export function placeKeyCap(button, points) {
+  const xs = points.map(([x]) => x),
+    ys = points.map(([, y]) => y);
+  const left = Math.min(...xs),
+    top = Math.min(...ys);
+  const width = Math.max(...xs) - left,
+    faceHeight = Math.max(...ys) - top;
+  const travel = faceHeight * 0.21;
+  const height = faceHeight + travel;
+  const [tl, tr, br, bl] = points;
+  const shifted = ([x, y]) => [x, y + travel];
+  const outline = [tl, tr];
+  if (tr[0] > br[0]) outline.push(shifted(tr));
+  else outline.push(br);
+  outline.push(shifted(br), shifted(bl));
+  if (bl[0] < tl[0]) outline.push(bl);
+  else outline.push(shifted(tl));
+  placeOutline(button, outline);
+  button.dataset.surface = JSON.stringify(
+    points.map(([x, y]) => [(x - left) / width, (y - top) / height]),
+  );
+  button.style.setProperty("--travel-y", (100 * travel) / height + "%");
+}

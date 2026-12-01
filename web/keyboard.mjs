@@ -1,5 +1,5 @@
 import { el, canvas, consoleKeys } from "./elements.mjs";
-import { place, placeOutline } from "./scene-geometry.mjs";
+import { place, placeKeyCap } from "./scene-geometry.mjs";
 const keys = new Set(),
   typed = [];
 const directions = { ArrowUp: 1, ArrowDown: 2, ArrowLeft: 4, ArrowRight: 8 };
@@ -160,7 +160,7 @@ export function createKeyboard(acceptsInput) {
         key.onclick = template.onclick;
         keyboard.append(key);
       }
-      placeOutline(key, points);
+      placeKeyCap(key, points);
     }
     for (const layer of [keyboard, consoleKeys]) place(layer, [0, 0, 330, 305]);
   }

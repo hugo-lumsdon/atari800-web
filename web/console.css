@@ -412,9 +412,37 @@ main:has(#panel[open]) #tube::after {
   font-size: 14px;
 }
 
-:is(#stage, #keyScene)
-  :is(#keyboard, #consoleKeys)
-  button:is(.pressedPhoto, .down, :active, [aria-pressed="true"])::after,
+/* Only the extracted top moves. Its transparent silhouette also masks the
+   shadow in the well, including the slanted faces of the XE console keys. */
+:is(#keyboard, #consoleKeys) button::before,
+:is(#keyboard, #consoleKeys) button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+:is(#keyboard, #consoleKeys) button::before {
+  background: #28221c;
+  mask: var(--feedback) center / 100% 100% no-repeat;
+}
+:is(#keyboard, #consoleKeys) button::after {
+  background: var(--feedback) center / 100% 100% no-repeat;
+  transition:
+    transform 65ms ease-out,
+    opacity 65ms;
+  transform-origin: 50% 80%;
+}
+:is(#keyboard, #consoleKeys)
+  button:is(.pressedPhoto, .down, :active, [aria-pressed="true"])::before {
+  opacity: 0.94;
+}
+:is(#keyboard, #consoleKeys)
+  button:is(.pressedPhoto, .down, :active, [aria-pressed="true"])::after {
+  opacity: 1;
+  filter: brightness(0.9);
+  transform: translateY(var(--travel-y)) scale(0.98, 0.97);
+}
 .dial::after {
   content: "";
   position: absolute;
