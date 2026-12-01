@@ -1,7 +1,6 @@
 import { el, canvas, panel, consoleKeys } from "./elements.mjs";
 import { createKeyboard } from "./keyboard.mjs";
 import { createReceiver } from "./receiver.mjs";
-import { createCatalogue } from "./catalogue.mjs";
 import { restorePreferences } from "./preferences.mjs";
 import createEmulator from "./atari800.mjs";
 
@@ -77,12 +76,25 @@ workstation.ondrop = async (event) => {
   notice("");
   button.click();
 };
-const browse = createCatalogue(async (selected) => {
-  mediaType(new Uint8Array(await selected.slice(0, 16).arrayBuffer()));
-  launchMedia(selected);
-});
-el("drive").onclick = () => panel.dispatchEvent(new Event("settings-media"));
-panel.addEventListener("catalogue-open", () => browse("Games"));
+// The drive slot boots the selected local file. Cancelling leaves the running
+// machine alone, and the settings form can still stage media for a restart.
+const drivePicker = document.createElement("input");
+drivePicker.type = "file";
+drivePicker.accept = file.accept;
+el("drive").onclick = () => {
+  if (!booting) drivePicker.click();
+};
+drivePicker.onchange = async () => {
+  const selected = drivePicker.files[0];
+  drivePicker.value = "";
+  if (!selected) return;
+  try {
+    mediaType(new Uint8Array(await selected.slice(0, 16).arrayBuffer()));
+    launchMedia(selected);
+  } catch (error) {
+    notice(error.message);
+  }
+};
 
 // A user-selected demo stays in this browser. Store small Atari files as
 // base64 so the physical drive lamp can restart it on a later visit.

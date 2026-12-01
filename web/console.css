@@ -532,6 +532,3 @@ main:has(#panel[open]) #tube::after {
 #panel .settingsHeader > button { justify-self: start; }
 #panel .settingsHeader form { position: static; float: none; margin: 0; justify-self: end; }
 #panel .settingsHeader button { position: static; float: none; margin: 0; padding: 3px 6px; }
-#catalogueList { max-height: 10em; overflow: auto; }
-#catalogueList button { display: block; width: 100%; text-align: left; margin: 3px 0; }
-#catalogueKinds [aria-pressed="true"] { color: #132859; background: #a4cfff; }

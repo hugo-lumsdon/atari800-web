@@ -251,14 +251,12 @@ export function createReceiver(mapPhotoKeys) {
     for (const section of panel.querySelectorAll("[data-settings]"))
       section.hidden = section.dataset.settings !== name;
   }
-  panel.addEventListener("settings-media", () => openSettings("Media"));
 
   function openSettings(section = "Machine") {
     settingsSection(section);
     closeMenu();
     alignPanel();
     panel.showModal();
-    if (section === "Media") panel.dispatchEvent(new Event("catalogue-open"));
   }
   for (const item of menu.querySelectorAll("[data-view]"))
     item.onclick = () => {

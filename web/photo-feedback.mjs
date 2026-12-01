@@ -46,7 +46,8 @@ function preparePressedCap(photo, button, source, size) {
   const [tl, tr, br, bl] = JSON.parse(button.dataset.surface);
   const dx = parseFloat(button.style.getPropertyValue("--travel-x")) / 100;
   const dy = parseFloat(button.style.getPropertyValue("--travel-y")) / 100;
-  const depth = dy / 0.72;
+  const stroke = Number(button.dataset.stroke);
+  const depth = dy / stroke;
   const lerp = (a, b, t) => a + (b - a) * t;
 
   for (let row = 0; row < height; row++) {
@@ -61,8 +62,8 @@ function preparePressedCap(photo, button, source, size) {
       if (v < top || v >= base - dy) continue;
       const front = Math.max(0, (v - ridge) / (base - dy - ridge));
       const fraction = Math.min(1, (v - top) / (ridge - top));
-      const left = lerp(tl[0], bl[0], fraction) + front * (dx / 0.72 - dx);
-      const right = lerp(tr[0], br[0], fraction) + front * (dx / 0.72 - dx);
+      const left = lerp(tl[0], bl[0], fraction) + front * (dx / stroke - dx);
+      const right = lerp(tr[0], br[0], fraction) + front * (dx / stroke - dx);
       if (u < left || u > right) continue;
       const sx = Math.max(0, Math.min(width - 1, Math.floor((u + dx * front) * width)));
       const sy = Math.min(height - 1, Math.floor((v + dy * front) * height));

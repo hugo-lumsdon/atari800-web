@@ -194,14 +194,19 @@ export function placeKeyCap(button, points, clearance) {
   const width = Math.max(...xs) - left,
     faceHeight = Math.max(...ys) - top;
   const depth = Math.min(faceHeight * 0.85, Math.max(faceHeight * 0.36, clearance - 0.18));
-  const travel = depth * 0.72;
+  const isXL = document.getElementById("stage").dataset.scene.startsWith("800xl-");
+  const space = button.textContent === "Space";
+  // The long front edge makes the same displacement more visible on Space.
+  const stroke = space ? (isXL ? 0.32 : 0.42) : (isXL ? 0.49 : 0.56);
+  button.dataset.stroke = String(stroke);
+  const travel = depth * stroke;
   const height = faceHeight + depth;
   // Console keys follow the slanted seam into their recessed front lip.
   const lean = button.dataset.bit ? (points[3][0] - points[0][0]) * 0.16 : 0;
   const origin = Math.min(left, ...points.slice(2).map(([x]) => x + lean));
   const span = Math.max(left + width, ...points.slice(2).map(([x]) => x + lean)) - origin;
   const [tl, tr, br, bl] = points;
-  const shifted = ([x, y]) => [x + lean * 0.72, y + travel];
+  const shifted = ([x, y]) => [x + lean * stroke, y + travel];
   const outline = [tl, tr];
   if (tr[0] > br[0]) outline.push(shifted(tr));
   else outline.push(br);
@@ -212,6 +217,6 @@ export function placeKeyCap(button, points, clearance) {
   button.dataset.surface = JSON.stringify(
     points.map(([x, y]) => [(x - origin) / span, (y - top) / height]),
   );
-  button.style.setProperty("--travel-x", (100 * lean * 0.72) / span + "%");
+  button.style.setProperty("--travel-x", (100 * lean * stroke) / span + "%");
   button.style.setProperty("--travel-y", (100 * travel) / height + "%");
 }
