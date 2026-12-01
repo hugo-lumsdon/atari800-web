@@ -1,19 +1,23 @@
 import { el } from "./elements.mjs";
 
-// Bend the photographed top surface down by at most two source pixels.
+// Bend the photographed top surface down towards its front bevel.
 // Travel goes to zero at the bevel, so the legend moves once and the case stays still.
-function pressFace(context, width, height) {
+function pressFace(context, width, height, consoleTop) {
   const original = context.getImageData(0, 0, width, height);
   const pressed = context.createImageData(width, height);
+  const faceHeight = consoleTop ? 1 : 0.67;
   for (let y = 0; y < height; y++) {
     const vertical = (y + 0.5) / height;
-    const depth = Math.max(0, Math.sin(Math.PI * Math.min(1, vertical / 0.62)));
+    const depth = Math.max(
+      0,
+      Math.sin(Math.PI * Math.min(1, vertical / faceHeight)),
+    );
     for (let x = 0; x < width; x++) {
       const horizontal = (x + 0.5) / width;
       const edge = Math.min(horizontal, 1 - horizontal);
       const weight = depth * Math.max(0, Math.min(1, (edge - 0.06) / 0.12));
-      if (weight < 0.02 || vertical > 0.62) continue;
-      const sourceY = Math.max(0, y - Math.min(2, height * 0.085) * weight);
+      if (weight < 0.02 || vertical > faceHeight) continue;
+      const sourceY = Math.max(0, y - Math.min(7, height * 0.23) * weight);
       const row = Math.floor(sourceY);
       const blend = sourceY - row;
       const offset = (y * width + x) * 4;
@@ -21,8 +25,9 @@ function pressFace(context, width, height) {
       const next = (Math.min(height - 1, row + 1) * width + x) * 4;
       for (let channel = 0; channel < 3; channel++) {
         pressed.data[offset + channel] =
-          original.data[first + channel] * (1 - blend) +
-          original.data[next + channel] * blend;
+          (original.data[first + channel] * (1 - blend) +
+            original.data[next + channel] * blend) *
+          (1 - 0.23 * weight);
       }
       pressed.data[offset + 3] = Math.round(255 * Math.min(1, weight * 2));
     }
@@ -47,7 +52,13 @@ export function prepareFeedback() {
     const ctx = cell.getContext("2d");
 
     ctx.drawImage(photo, x, y, w, h, 0, 0, cell.width, cell.height);
-    if (!button.dataset.control) pressFace(ctx, cell.width, cell.height);
+    if (!button.dataset.control)
+      pressFace(
+        ctx,
+        cell.width,
+        cell.height,
+        button.dataset.bit && el("stage").dataset.scene.startsWith("130xe-"),
+      );
     button.style.setProperty("--feedback", "url(" + cell.toDataURL() + ")");
   }
 }
@@ -59,7 +70,7 @@ document.addEventListener("pointerdown", (e) => {
     clearTimeout(key.releaseTimer);
     key.releaseTimer = setTimeout(
       () => key.classList.remove("pressedPhoto"),
-      120,
+      200,
     );
   }
 });
