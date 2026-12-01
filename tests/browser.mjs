@@ -7,6 +7,7 @@ try {
   page.on('pageerror', e => errors.push(e.message));
   await page.goto('http://127.0.0.1:8080/');
   await page.waitForFunction(() => document.getElementById('status').textContent === 'Running');
+  await page.locator('#tube').click({button:'right'});
   await page.locator('#viewSettings').click();
   for (const [model, prefix] of [['800','800'], ['xl','800xl'], ['xe','130xe']]) {
     await page.getByLabel('Model',{exact:true}).selectOption(model);
@@ -29,6 +30,8 @@ try {
   await page.getByRole('combobox',{name:'Input',exact:true}).selectOption('joystick');
   await page.getByRole('button',{name:'Restart with settings'}).click();
   await page.waitForFunction(() => document.getElementById('status').textContent === 'Running');
+  await page.locator('#cycleView').click();
+  await page.locator('#displayMenu [data-view=receiver]').click();
   await page.locator('#cycleView').click();
   await page.locator('#drawer').click();
   await page.locator('#keyScene button[data-bit="8"]').click();
