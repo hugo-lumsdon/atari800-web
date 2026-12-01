@@ -1,6 +1,8 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
-const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL });
+const browser = await chromium.launch({
+  channel: process.env.PLAYWRIGHT_CHANNEL,
+});
 try {
   const page = await browser.newPage();
   const errors = [];
@@ -73,48 +75,55 @@ try {
         assert.ok(mapped > 45);
         assert.equal(await page.locator("#keyPhoto").getAttribute("src"), path);
         await page.locator("#panel form button").click();
-        const key = page
-          .locator("#keyboard button")
-          .filter({ hasText: /^A$/ })
-          .first();
-
-        // The hit target can include the bevel. Only top-face pixels may change.
-        const hasTransparentEdges = await key.evaluate(async (button) => {
-          const url = button.style
-            .getPropertyValue("--feedback")
-            .match(/data:image[^)"]+/)[0];
-          const face = new Image();
-          face.src = url;
-          await face.decode();
-          const crop = document.createElement("canvas");
-          crop.width = face.width;
-          crop.height = face.height;
-          const context = crop.getContext("2d");
-          context.drawImage(face, 0, 0);
-          const pixels = context.getImageData(
-            0,
-            0,
-            crop.width,
-            crop.height,
-          ).data;
-          const alpha = (x, y) => pixels[(y * crop.width + x) * 4 + 3];
-          return (
-            alpha(crop.width >> 1, crop.height >> 1) > 0 &&
-            [0, crop.width - 1].every((x) =>
-              [0, crop.height - 1].every((y) => alpha(x, y) === 0),
-            )
+        const expected = await page.evaluate(async (path) => {
+          const maps = await (await fetch("controls.json")).json();
+          return maps[path.split("/").pop().replace(".webp", "")].keys.length;
+        }, path);
+        for (const floating of [false, true]) {
+          if (floating) {
+            await page.locator("#tube").click({ button: "right" });
+            await page.locator("#drawer").click();
+          }
+          const root = floating ? "#keyScene" : "#stage";
+          const caps = page.locator(
+            root +
+              " #keyboard button:visible, " +
+              root +
+              " #consoleKeys button:visible",
           );
-        });
-        assert.ok(hasTransparentEdges, path + " top face mask");
-        const box = await key.boundingBox();
-        await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-        const raised = await key.screenshot();
-        await page.mouse.down();
-        try {
-          const pressed = await key.screenshot();
-          assert.ok(!raised.equals(pressed), path + " key travel");
-        } finally {
-          await page.mouse.up();
+          assert.equal(
+            await caps.count(),
+            expected,
+            path + " mapped key count",
+          );
+          for (let i = 0; i < expected; i++) {
+            const cap = caps.nth(i);
+            const name = await cap.textContent();
+            const box = await cap.boundingBox();
+            const x = box.x + box.width / 2,
+              y = box.y + box.height / 2;
+            assert.ok(
+              await cap.evaluate(
+                (button, point) =>
+                  document.elementFromPoint(...point) === button,
+                [x, y],
+              ),
+              path + " hit target " + name,
+            );
+            await page.mouse.move(x, y);
+            const raised = await cap.screenshot();
+            await page.mouse.down();
+            try {
+              assert.ok(
+                !raised.equals(await cap.screenshot()),
+                path + " press " + name + " in " + root,
+              );
+            } finally {
+              await page.mouse.up();
+            }
+          }
+          if (floating) await page.locator("#hideKeys").click();
+          console.log(path, root, expected, "keys passed");
         }
         const dial = page
           .locator("#dials [data-motion=turn],#dials [data-motion=slide]")
