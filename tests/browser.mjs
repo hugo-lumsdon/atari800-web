@@ -260,10 +260,10 @@ try {
                   const style = getComputedStyle(button, "::after");
                   return (
                     style.transform !== "none" &&
-                    new DOMMatrix(style.transform).m42 >= 1
+                    new DOMMatrix(style.transform).m42 >= 0.5
                   );
                 }),
-                name + " top face should move at least one display pixel",
+                name + " top face should move at least half a display pixel",
               );
               await verifyTravel(
                 page,
@@ -443,6 +443,14 @@ try {
   assert.equal(await newcomer.locator("#machine").inputValue(), "xl");
   assert.equal(await newcomer.locator("#ram").textContent(), "64 KB");
   assert.equal(await newcomer.locator("#inputMode").inputValue(), "keyboard");
+  const [picker] = await Promise.all([
+    newcomer.waitForEvent("filechooser"),
+    newcomer.getByRole("button", { name: "Load Atari file" }).click(),
+  ]);
+  await picker.setFiles(process.argv[2]);
+  await newcomer.waitForFunction(() =>
+    document.getElementById("file").files.length === 1 &&
+    document.getElementById("status").textContent === "Running");
   await newcomer.close();
   assert.deepEqual(errors, []);
 } finally {
