@@ -46,8 +46,29 @@ export function prepareFeedback() {
     cell.height = Math.ceil(h);
     const ctx = cell.getContext("2d");
 
-    if (button.dataset.surface)
+    if (button.dataset.surface) {
+      // Build the exposed well and compressed front skirt from this photo.
+      // Each column follows its own rim so sloping console keys retain their bevel.
+      const points = JSON.parse(button.dataset.surface);
+      const [tl, tr, br, bl] = points;
+      const travel = parseFloat(button.style.getPropertyValue("--travel-y")) / 100;
+      for (let column = 0; column < cell.width; column++) {
+        const u = (column + 0.5) / cell.width;
+        const rim = bl[1] + (br[1] - bl[1]) *
+          Math.max(0, Math.min(1, (u - bl[0]) / (br[0] - bl[0])));
+        const top = tl[1] + (tr[1] - tl[1]) *
+          Math.max(0, Math.min(1, (u - tl[0]) / (tr[0] - tl[0])));
+        const bottom = Math.min(1, rim + travel * 1.45);
+        const sx = x + u * w;
+        ctx.fillStyle = "#201b18";
+        ctx.fillRect(column, top * cell.height, 1, (rim + travel - top) * cell.height);
+        ctx.drawImage(photo, sx, y + rim * h, w / cell.width, (bottom - rim) * h,
+          column, (rim + travel) * cell.height, 1, (bottom - rim - travel) * cell.height);
+      }
+      button.style.setProperty("--pressed-well", "url(" + cell.toDataURL() + ")");
+      ctx.clearRect(0, 0, cell.width, cell.height);
       clipKeyFace(ctx, button, cell.width, cell.height);
+    }
     ctx.drawImage(photo, x, y, w, h, 0, 0, cell.width, cell.height);
     button.style.setProperty("--feedback", "url(" + cell.toDataURL() + ")");
   }

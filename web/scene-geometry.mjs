@@ -193,14 +193,14 @@ export function placeKeyCap(button, points) {
     top = Math.min(...ys);
   const width = Math.max(...xs) - left,
     faceHeight = Math.max(...ys) - top;
-  const travel = faceHeight * 0.21;
-  const height = faceHeight + travel;
+  const travel = faceHeight * 0.36;
+  const height = faceHeight + travel * 1.45;
   const [tl, tr, br, bl] = points;
   const shifted = ([x, y]) => [x, y + travel];
   const outline = [tl, tr];
   if (tr[0] > br[0]) outline.push(shifted(tr));
   else outline.push(br);
-  outline.push(shifted(br), shifted(bl));
+  outline.push([br[0], br[1] + travel * 1.45], [bl[0], bl[1] + travel * 1.45]);
   if (bl[0] < tl[0]) outline.push(bl);
   else outline.push(shifted(tl));
   placeOutline(button, outline);

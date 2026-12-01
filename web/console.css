@@ -420,8 +420,7 @@ main:has(#panel[open]) #tube::after {
   opacity: 0;
 }
 :is(#keyboard, #consoleKeys) button::before {
-  background: #28221c;
-  mask: var(--feedback) center / 100% 100% no-repeat;
+  background: var(--pressed-well) center / 100% 100% no-repeat;
 }
 :is(#keyboard, #consoleKeys) button::after {
   background: var(--feedback) center / 100% 100% no-repeat;
@@ -441,13 +440,13 @@ main:has(#panel[open]) #tube::after {
 
 :is(#keyboard, #consoleKeys)
   button:is(.pressedPhoto, .down, :active, [aria-pressed="true"])::before {
-  opacity: 0.94;
+  opacity: 1;
 }
 :is(#keyboard, #consoleKeys)
   button:is(.pressedPhoto, .down, :active, [aria-pressed="true"])::after {
   opacity: 1;
   filter: brightness(0.9);
-  transform: translateY(var(--travel-y)) scale(0.98, 0.97);
+  transform: translateY(var(--travel-y)) scale(1, 0.99);
 }
 .dial::after {
   content: "";
