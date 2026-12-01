@@ -444,7 +444,7 @@ main:has(#panel[open]) #tube::after {
 :is(#keyboard, #consoleKeys)
   button:is(.pressedPhoto, .down, :active, [aria-pressed="true"])::after {
   opacity: 1;
-  background-image: var(--pressed-cap);
+  background-image: var(--pressed-cap, var(--feedback));
   filter: brightness(0.97);
   transform: translate(var(--travel-x), var(--travel-y));
 }

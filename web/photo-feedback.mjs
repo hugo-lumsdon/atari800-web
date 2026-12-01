@@ -93,7 +93,7 @@ export function prepareFeedback() {
     const ctx = cell.getContext("2d");
 
     if (button.dataset.surface) {
-      preparePressedCap(photo, button, [x, y, w, h], [cell.width, cell.height]);
+      if (button.dataset.stroke) preparePressedCap(photo, button, [x, y, w, h], [cell.width, cell.height]);
       clipKeyFace(ctx, button, cell.width, cell.height);
     }
     ctx.drawImage(photo, x, y, w, h, 0, 0, cell.width, cell.height);

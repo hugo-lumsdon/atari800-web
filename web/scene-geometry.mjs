@@ -193,6 +193,17 @@ export function placeKeyCap(button, points, clearance) {
     top = Math.min(...ys);
   const width = Math.max(...xs) - left,
     faceHeight = Math.max(...ys) - top;
+  // A stepped Return spans two rows. Clip its full concave silhouette so
+  // the neighbouring punctuation key remains visible in the inset corner.
+  if (points.length > 4) {
+    placeOutline(button, points);
+    button.dataset.surface = JSON.stringify(
+      points.map(([x, y]) => [(x - left) / width, (y - top) / faceHeight]),
+    );
+    button.style.setProperty("--travel-x", "0%");
+    button.style.setProperty("--travel-y", "5%");
+    return;
+  }
   const depth = Math.min(faceHeight * 0.85, Math.max(faceHeight * 0.36, clearance - 0.18));
   const isXL = document.getElementById("stage").dataset.scene.startsWith("800xl-");
   const space = button.textContent === "Space";
