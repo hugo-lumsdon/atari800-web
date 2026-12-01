@@ -1,5 +1,7 @@
 # Atari800 Web
 
+**[Launch the Atari800 emulator](https://hugo-lumsdon.github.io/atari800-web/)**
+
 Build a static Atari 800XL / 130XE player from Atari800 source. Run the following from the checkout with Bash, Docker and network access. Linux, macOS and Windows with WSL2 can use the same build command.
 
     bash build.sh
