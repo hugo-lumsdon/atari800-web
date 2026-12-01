@@ -8,7 +8,28 @@ try {
     errors.push(e.message);
     console.error(e.stack);
   });
-  await page.goto(process.env.PLAYER_URL || "http://127.0.0.1:8080/");
+  if (process.env.PLAYER_URL && process.env.GITHUB_SHA) {
+    // Pages may acknowledge deployment while an edge still serves the previous HTML.
+    const url = new URL(process.env.PLAYER_URL);
+    let revision;
+    for (let attempt = 0; attempt < 12; attempt++) {
+      url.searchParams.set("revision", process.env.GITHUB_SHA);
+      url.searchParams.set("attempt", String(attempt));
+      await page.goto(url.href);
+      revision = await page
+        .locator('meta[name="player-revision"]')
+        .evaluateAll((tags) => tags[0]?.content);
+      if (revision === process.env.GITHUB_SHA) break;
+      await new Promise((resolve) => setTimeout(resolve, 5000));
+    }
+    assert.equal(
+      revision,
+      process.env.GITHUB_SHA,
+      "Pages served a different release",
+    );
+  } else {
+    await page.goto(process.env.PLAYER_URL || "http://127.0.0.1:8080/");
+  }
   await page.waitForFunction(
     () => document.getElementById("status").textContent === "Running",
   );
