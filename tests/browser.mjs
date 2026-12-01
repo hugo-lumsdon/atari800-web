@@ -1,3 +1,4 @@
+import { checkBasicBreak } from "./basic-break.mjs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 // Compare a padded screenshot against the swept polygon. A slanted key can
@@ -93,6 +94,7 @@ try {
   await page.waitForFunction(
     () => document.getElementById("status").textContent === "Running",
   );
+  await checkBasicBreak(page);
   await page.locator("#tube").click({ button: "right" });
   await page.locator("#viewSettings").click();
   for (const [model, prefix] of [
@@ -134,11 +136,18 @@ try {
         assert.equal(await page.locator("#keyPhoto").getAttribute("src"), path);
         await page.locator("#panel form button").click();
         const expected = await page.evaluate(async (path) => {
-          const maps = await (await fetch("controls.json")).json();
+          const maps = await (
+            await fetch(
+              "controls.json?revision=" +
+                document.querySelector('meta[name="player-revision"]').content,
+            )
+          ).json();
           return maps[path.split("/").pop().replace(".webp", "")].keys.length;
         }, path);
         for (const floating of [false, true]) {
           if (floating) {
+            await page.locator("#tube").click({ button: "right" });
+            await page.locator("#displayMenu [data-view=receiver]").click();
             await page.locator("#tube").click({ button: "right" });
             await page.locator("#drawer").click();
           }
@@ -244,7 +253,12 @@ try {
               );
             }
           }
-          if (floating) await page.locator("#hideKeys").click();
+          if (floating) {
+            await page.locator("#tube").click({ button: "right" });
+            await page.locator("#displayMenu [data-view=room]").click();
+            assert.equal(await page.locator("#keyWindow").isVisible(), false);
+            assert.equal(await page.locator("#stage #keyboard").count(), 1);
+          }
           console.log(path, root, expected, "keys passed");
         }
         const dial = page
