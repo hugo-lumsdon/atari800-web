@@ -514,6 +514,17 @@ main:has(#panel[open]) #tube::after {
 }
 #settingsFlyout[hidden] { display: none; }
 
+/* Small CRTs can still scroll through every setting with wheel, touch or focus. */
+#panel,
+#settingsFlyout {
+  scrollbar-width: none;
+}
+
+#panel::-webkit-scrollbar,
+#settingsFlyout::-webkit-scrollbar {
+  display: none;
+}
+
 #panel .settingsHeader {
   position: sticky;
   top: 0;
