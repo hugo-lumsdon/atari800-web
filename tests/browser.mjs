@@ -200,6 +200,31 @@ try {
                     ],
               );
             }, clip);
+            // Hover has its own face highlight. Sample a stable baseline after nearby
+            // released keys have risen and the current hover has finished fading in.
+            await page.waitForFunction(
+              (rect) =>
+                !Array.from(document.querySelectorAll(".pressedPhoto")).some(
+                  (key) => {
+                    const r = key.getBoundingClientRect();
+                    return (
+                      r.right > rect.x &&
+                      r.left < rect.x + rect.width &&
+                      r.bottom > rect.y &&
+                      r.top < rect.y + rect.height
+                    );
+                  },
+                ),
+              clip,
+            );
+            await cap.evaluate(async (button) => {
+              const layers = button.parentElement.parentElement;
+              await Promise.allSettled(
+                layers
+                  .getAnimations({ subtree: true })
+                  .map((animation) => animation.finished),
+              );
+            });
             const raised = await page.screenshot({ clip });
             await page.mouse.down();
             try {
