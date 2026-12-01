@@ -32,7 +32,7 @@ emcc -O2 --no-entry -I"$work/src" src/player.c "$work/src/libatari800.a" \
   -sEXPORTED_RUNTIME_METHODS=FS,HEAPU8,HEAP32 \
   -sEXPORTED_FUNCTIONS=_boot,_step,_palette,_libatari800_get_screen_ptr,_libatari800_get_fps,_libatari800_get_sound_buffer,_libatari800_get_sound_buffer_len,_libatari800_get_sound_frequency,_libatari800_get_num_sound_channels,_libatari800_get_sound_sample_size \
   -o "$work/out/atari800.mjs"
-cp web/* "$work/out/"
+cp -R web/. "$work/out/"
 # Version the browser module graph together so cached releases cannot mix ABIs.
 (
   cd "$work/out"
@@ -47,4 +47,4 @@ cp web/* "$work/out/"
 )
 cp "$work/COPYING" "$work/out/Atari800-LICENSE"
 cp "$work/emuos/LICENSE" "$work/out/Altirra-LICENSE"
-cp "$work/out/"* dist/
+cp -R "$work/out/." dist/
