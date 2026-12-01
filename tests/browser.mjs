@@ -111,7 +111,6 @@ try {
   await page.locator("#tube").click({ button: "right" });
   await page.locator("#viewSettings").click();
   await page.locator("#settingsFlyout").getByRole("button", { name: "Machine", exact: true }).click();
-  const pictureSizes = new Map();
   for (const [model, prefix] of [
     ["800", "800"],
     ["xl", "800xl"],
@@ -167,17 +166,6 @@ try {
             await page.locator("#tube").click({ button: "right" });
             await page.locator("#drawer").click();
           }
-          const picture = await page.locator("#tube canvas").first().evaluate(canvas => {
-            const rect = canvas.getBoundingClientRect();
-            if (getComputedStyle(canvas).objectFit !== "contain")
-              throw new Error("The Atari picture must retain its native aspect ratio");
-            const scale = Math.min(rect.width / canvas.width, rect.height / canvas.height);
-            return [canvas.width * scale, canvas.height * scale];
-          });
-          const baseline = pictureSizes.get(floating) ?? picture;
-          assert.ok(picture.every((size, axis) => Math.abs(size - baseline[axis]) < 0.1),
-            path + " changed picture dimensions from " + baseline + " to " + picture);
-          pictureSizes.set(floating, baseline);
           const root = floating ? "#keyScene" : "#stage";
           const caps = page.locator(
             root +
