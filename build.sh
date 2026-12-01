@@ -23,7 +23,7 @@ trap 'rm -rf "$work"' EXIT
 tar xzf "$cache/$archive" --strip-components=1 -C "$work"
 (
   cd "$work"
-  CONFIG_SHELL=/bin/bash emconfigure bash ./configure --host=wasm32-unknown-emscripten --target=libatari800 --disable-unalignedwords --disable-netsio
+  CONFIG_SHELL=/bin/bash emconfigure bash ./configure --host=wasm32-unknown-emscripten --target=libatari800 --disable-unalignedwords --disable-netsio --disable-riodevice
   emmake make CFLAGS="-O2" -C src -j"$(nproc)" libatari800.a
 )
 mkdir "$work/out"
