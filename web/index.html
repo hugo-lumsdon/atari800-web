@@ -1,8 +1,18 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Atari800</title><style>
-:root{color-scheme:dark;font:16px system-ui;background:#151819;color:#f3f2ed}
-main{max-width:768px;margin:5vh auto;padding:1rem}canvas{display:block;width:100%;background:black;image-rendering:pixelated}
-button,input{font:inherit;margin:.65rem .4rem .3rem 0}button{padding:.4rem 1rem}
-</style><main><h1>Atari800</h1><canvas width="336" height="240" aria-label="Atari display"></canvas>
-<label>Boot disk <input type="file" accept=".atr"></label><button>Play</button>
-<p role="status">Arrow keys move · Space fires</p></main><script type="module" src="player.mjs"></script></html>
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atari800 · Emulator</title><link rel="stylesheet" href="console.css">
+<main><header><div class="brand"><i aria-hidden="true"></i> Atari800</div><span>WebAssembly emulator</span></header>
+<div class="layout"><section class="monitor"><div class="monitorbar"><h1>Display</h1><output id="status" role="status">Power off</output></div>
+<div id="tube" class="scan"><canvas width="336" height="240" tabindex="0" aria-label="Atari display and keyboard input"></canvas><div class="idle" aria-hidden="true"><b>ATARI<span>800</span></b></div></div>
+<div class="transport"><button id="power" disabled>Power on</button><button id="pause" disabled>Pause</button><button id="full">Full screen</button></div>
+<div class="meters"><div>Frame rate<strong id="fps">—</strong></div><div>Target<strong id="target">—</strong></div><div>Memory<strong id="ram">128 KB</strong></div></div></section>
+<aside><h2>Machine</h2><label>Model<select id="machine"><option value="xe">Atari 130XE</option><option value="xl">Atari 800XL</option><option value="800">Atari 800</option></select></label>
+<label>Memory<select id="memory"></select></label><label>Video standard<select id="video"><option value="pal">PAL</option><option value="ntsc">NTSC</option></select></label>
+<label>BASIC<select id="basic"><option value="auto">Auto · on without disk</option><option value="on">Enabled</option><option value="off">Disabled</option></select></label>
+<h2>Drive 1</h2><label class="disk">Boot disk · ATR<input id="file" type="file" accept=".atr"></label>
+<h2>Controls</h2><label>Input<select id="inputMode"><option value="keyboard">Atari keyboard</option><option value="joystick">Keyboard joystick · port 1</option></select></label>
+<p id="mapping" hidden>Arrows · directions &nbsp; Space · trigger</p>
+<label>Scanlines<input id="scan" type="checkbox" role="switch" checked></label>
+<label>Volume<input id="volume" type="range" min="0" max="100" value="75"></label></aside></div>
+<footer>Atari800 <span>•</span> Browser edition<a href="https://github.com/hugo-lumsdon/atari800-web">Source code ↗</a></footer></main>
+<script type="module" src="player.mjs"></script></html>
