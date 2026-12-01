@@ -1,0 +1,1 @@
+AI-generated concept scenes, not exact hardware photographs. Keyboard legends and controls may be inaccurate. Screen masks and interaction maps are not included. Native resolution varies; 800-ntsc-monitor is a low-resolution contact-sheet crop. No native 4K assets. Select filename using model-standard-display.webp.
