@@ -178,6 +178,15 @@ try {
             expected,
             path + " mapped key count",
           );
+          if (path.endsWith("130xe-ntsc-monitor.webp")) {
+            const enter = caps.filter({ hasText: /^Return$/ });
+            assert.equal(await enter.count(), 1, "Single stepped XE Return");
+            assert.ok(await enter.evaluate(button => {
+              const r = button.getBoundingClientRect();
+              const at = (x, y) => document.elementFromPoint(r.left + x*r.width, r.top + y*r.height);
+              return at(0.1, 0.2) === button && at(0.7, 0.8) === button && at(0.06, 0.8) !== button;
+            }), "Return covers both lobes and excludes the neighbouring key");
+          }
           for (let i = 0; i < expected; i++) {
             // Alternate keyboard halves so the last released key is outside this crop.
             const index = Math.floor(i / 2) + (i % 2) * Math.ceil(expected / 2);
