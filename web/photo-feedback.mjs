@@ -1,9 +1,34 @@
 import { el } from "./elements.mjs";
 
-// Reuse the exact pixels under each key. A pressed cap travels down into its
-// original well while the surrounding case and neighbouring keys stay still.
-
-// Crop feedback from the active photograph so both keyboard views share the same key face.
+// Bend the photographed top surface down by at most two source pixels.
+// Travel goes to zero at the bevel, so the legend moves once and the case stays still.
+function pressFace(context, width, height) {
+  const original = context.getImageData(0, 0, width, height);
+  const pressed = context.createImageData(width, height);
+  for (let y = 0; y < height; y++) {
+    const vertical = (y + 0.5) / height;
+    const depth = Math.max(0, Math.sin(Math.PI * Math.min(1, vertical / 0.62)));
+    for (let x = 0; x < width; x++) {
+      const horizontal = (x + 0.5) / width;
+      const edge = Math.min(horizontal, 1 - horizontal);
+      const weight = depth * Math.max(0, Math.min(1, (edge - 0.06) / 0.12));
+      if (weight < 0.02 || vertical > 0.62) continue;
+      const sourceY = Math.max(0, y - Math.min(2, height * 0.085) * weight);
+      const row = Math.floor(sourceY);
+      const blend = sourceY - row;
+      const offset = (y * width + x) * 4;
+      const first = (row * width + x) * 4;
+      const next = (Math.min(height - 1, row + 1) * width + x) * 4;
+      for (let channel = 0; channel < 3; channel++) {
+        pressed.data[offset + channel] =
+          original.data[first + channel] * (1 - blend) +
+          original.data[next + channel] * blend;
+      }
+      pressed.data[offset + 3] = Math.round(255 * Math.min(1, weight * 2));
+    }
+  }
+  context.putImageData(pressed, 0, 0);
+}
 
 export function prepareFeedback() {
   const photo = el("scene");
@@ -21,27 +46,8 @@ export function prepareFeedback() {
     cell.height = Math.ceil(h);
     const ctx = cell.getContext("2d");
 
-    // Fill only the central top face. Transparent edge pixels preserve the photographed bevel.
-    if (!button.dataset.control) {
-      const vertices = button.style.clipPath.match(/[-.\d]+/g).map(Number);
-      ctx.beginPath();
-      for (let i = 0; i < vertices.length; i += 2) {
-        const px = w * (0.07 + (0.86 * vertices[i]) / 100);
-        const py = h * (0.07 + (0.74 * vertices[i + 1]) / 100);
-        if (!i) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
-      }
-      ctx.closePath();
-      ctx.clip();
-    }
     ctx.drawImage(photo, x, y, w, h, 0, 0, cell.width, cell.height);
-    if (!button.dataset.control) {
-      const travel = Math.max(1, Math.round(h * 0.13));
-      ctx.fillStyle = "rgba(15,11,9,.70)";
-      ctx.fillRect(0, 0, w, h);
-      ctx.filter = "brightness(.85)";
-      ctx.drawImage(photo, x, y, w, h, 0, travel, w, h - travel);
-    }
+    if (!button.dataset.control) pressFace(ctx, cell.width, cell.height);
     button.style.setProperty("--feedback", "url(" + cell.toDataURL() + ")");
   }
 }
