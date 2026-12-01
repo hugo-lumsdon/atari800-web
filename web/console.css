@@ -44,3 +44,13 @@ main.drawerOpen #keyboard button::after{display:none}
 :is(#keyboard,#consoleKeys) button:is(:hover,:focus-visible){background-color:#ffdca629}
 
 #tube.standby{background:#111}#tube.standby canvas,#tube.standby::after{visibility:hidden}
+
+#displayMenu,#panel{color:#e6f1ff;background:#183879;font-family:"Courier New",monospace;font-weight:bold;box-shadow:0 3px 12px #0008}
+#displayMenu{position:fixed;z-index:10;border:1px solid #92c8ff;padding:3px;width:126px}
+#displayMenu button{display:block;width:100%;border:0;background:transparent;text-align:left;color:inherit;padding:4px;font:inherit;font-size:12px}
+#displayMenu [aria-pressed=true],#displayMenu button:is(:hover,:focus-visible){background:#a4cfff;color:#132859}
+#panel{position:fixed;margin:0;max-width:none;border:0;border-radius:0;padding:10px 16px;transform-origin:center;font-size:14px}
+#panel::backdrop{background:transparent}
+main:has(#panel[open]) #tube{background:#183879}
+main:has(#panel[open]) #tube canvas,main:has(#panel[open]) #tube::after{visibility:hidden}
+#panel h2{color:#a4d5ff}#panel button,#panel select{font:inherit;border:1px solid #93bded;border-radius:0;background:#233f79;color:#fff}

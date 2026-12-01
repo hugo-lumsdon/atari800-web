@@ -133,6 +133,7 @@ function layoutView() {
   const parent=floating?el('keyScene'):stage;
   if(consoleKeys.parentNode!==parent) parent.append(el('keyboard'),consoleKeys);
   if(floating) clampKeyboard();
+  alignPanel();
 
 }
 function clampKeyboard(x,y) {
@@ -157,9 +158,44 @@ function cycleView() {
   if(playing) canvas.focus();
 }
 el('view').onchange=layoutView;
-el('cycleView').onclick=cycleView;
-el('viewSettings').onclick=()=>panel.showModal();
-el('drawer').onclick=()=>{const k=el('drawer');k.setAttribute('aria-expanded',String(k.getAttribute('aria-expanded')!=='true'));layoutView();};
+const menu=el('displayMenu');
+function closeMenu() {
+  menu.hidden=true;
+  el('cycleView').setAttribute('aria-expanded','false');
+}
+function openMenu(x,y) {
+  menu.hidden=false;
+  el('cycleView').setAttribute('aria-expanded','true');
+  const rect=tube.getBoundingClientRect();
+  const left=Math.max(0,Math.min(x??rect.right-menu.offsetWidth,innerWidth-menu.offsetWidth));
+  const top=Math.max(0,Math.min(y??rect.bottom-menu.offsetHeight,innerHeight-menu.offsetHeight));
+  Object.assign(menu.style,{left:left+'px',top:top+'px'});
+  for(const item of menu.querySelectorAll('[data-view]'))item.setAttribute('aria-pressed',String(item.dataset.view===el('view').value));
+  menu.querySelector('[aria-pressed="true"]').focus();
+}
+function alignPanel() {
+  const glass=tube.getBoundingClientRect();
+  // Scale the OSD with the receiver so controls fit inside its glass.
+  const scale=Math.min(1,glass.width/345,glass.height/240);
+  Object.assign(panel.style,{left:(glass.left+glass.width/2)+'px',top:(glass.top+glass.height/2)+'px',width:(glass.width/scale*.93)+'px',maxHeight:(glass.height/scale*.89)+'px',transform:'translate(-50%,-50%) scale('+scale+')'});
+}
+function openSettings(){
+  closeMenu();alignPanel();panel.showModal();
+}
+el('cycleView').onclick=()=>menu.hidden?openMenu():closeMenu();
+for(const item of menu.querySelectorAll('[data-view]'))item.onclick=()=>{
+  el('view').value=item.dataset.view;closeMenu();layoutView();canvas.focus();
+};
+document.addEventListener('contextmenu',e=>{
+  const rect=tube.getBoundingClientRect();
+  if(e.target.closest('#keyWindow,dialog') || e.clientX<rect.left-rect.width*.13 || e.clientX>rect.right+rect.width*.35 || e.clientY<rect.top-rect.height*.14 || e.clientY>rect.bottom+rect.height*.23)return;
+  e.preventDefault();openMenu(e.clientX,e.clientY);
+});
+document.addEventListener('pointerdown',e=>{if(!menu.contains(e.target)&&!dock.contains(e.target))closeMenu();});
+menu.onkeydown=e=>{if(e.key==='Escape'){closeMenu();el('cycleView').focus();}};
+
+el('viewSettings').onclick=openSettings;
+el('drawer').onclick=()=>{closeMenu();const k=el('drawer');k.setAttribute('aria-expanded',String(k.getAttribute('aria-expanded')!=='true'));layoutView();};
 canvas.ondblclick=cycleView;
 window.addEventListener('resize',layoutView);
 const hostConsole={F2:4,F3:2,F4:1,F5:8,F6:16};
@@ -178,7 +214,7 @@ function receiver(style) {
   displayBounds=[gx-9,Math.max(0,gy-12),right-gx+9,bottom-Math.max(0,gy-12)];
   place(tube,glass);place(el('keyboard'),keyboard);place(consoleKeys,switches);
   place(el('about'),badge);place(el('drive'),drive);
-  place(el('settings'),[badge[0]+badge[2],badge[1],model==='xe'?50:40,badge[3]]);
+
   consoleKeys.style.setProperty('--switch-image','url("'+photo.src+'")');
   consoleKeys.style.setProperty('--switch-size',(330/switches[2]*100)+'% '+(305/switches[3]*100)+'%');
   consoleKeys.style.setProperty('--switch-position',(switches[0]/(330-switches[2])*100)+'% '+(switches[1]/(305-switches[3])*100)+'%');
@@ -200,7 +236,7 @@ function receiver(style) {
     dial.style.borderRadius='0';
     dial.onclick=()=>{
       if(target==='standby') {tube.classList.toggle('standby');dial.setAttribute('aria-pressed',String(tube.classList.contains('standby')));}
-      else {panel.showModal();el(target).focus();}
+      else {openSettings();el(target).focus();}
     };
     wireDial(dial,target);
     return dial;
@@ -217,7 +253,7 @@ function displayStyle() {
   receiver(scan ? 'tv' : 'monitor');
 }
 el('video').onchange = displayStyle;
-el('settings').onclick = () => panel.showModal();
+
 panel.addEventListener('close', () => { if (playing && !paused) canvas.focus(); });
 let captureAudio, recorder, booting = false;
 const notice = message => {
