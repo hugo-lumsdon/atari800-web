@@ -5,6 +5,11 @@ on:
     branches: [main]
     tags: ['v*']
   workflow_dispatch:
+# A slower, older build must never replace the newer emulator on Pages.
+concurrency:
+  group: emulator-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 jobs:
