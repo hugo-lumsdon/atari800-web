@@ -2,10 +2,11 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 source versions.env
+revision=${PLAYER_REVISION:-$(git rev-parse HEAD 2>/dev/null || true)}
 
 # Use the same compiler locally and in GitHub Actions.
 if [[ ${1:-} != --inside ]]; then
-  exec docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/project" -w /project \
+  exec docker run --rm -e PLAYER_REVISION="$revision" --user "$(id -u):$(id -g)" -v "$PWD:/project" -w /project \
     "emscripten/emsdk:$EMSDK_VERSION" bash ./build.sh --inside
 fi
 
@@ -42,6 +43,7 @@ cp -R web/. "$work/out/"
 (
   cd "$work/out"
   # Every ES module must resolve siblings from the same release, including cached loads.
+  sed -i "s/BUILD_REVISION/$revision/g" index.html
   modules=(*.mjs)
   stamp=$(sha256sum atari800.wasm console.css "${modules[@]}" | sha256sum | cut -c1-16)
   for module in "${modules[@]}"; do
