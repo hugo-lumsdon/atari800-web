@@ -2,10 +2,13 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 source versions.env
+
+# Use the same compiler locally and in GitHub Actions.
 if [[ ${1:-} != --inside ]]; then
   exec docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/project" -w /project \
     "emscripten/emsdk:$EMSDK_VERSION" bash ./build.sh --inside
 fi
+
 cache=.cache
 mkdir -p "$cache" dist
 archive="atari800-$ATARI800_VERSION-src.tgz"
@@ -18,6 +21,8 @@ if [[ ! -f "$cache/$archive" ]]; then
   mv "$tmp" "$cache/$archive"
 fi
 echo "$ATARI800_SHA256  $cache/$archive" | sha256sum -c -
+
+# Build upstream in a temporary tree and keep the verified download for later runs.
 work=$(mktemp -d "$cache/build.XXXXXX")
 trap 'rm -rf "$work"' EXIT
 tar xzf "$cache/$archive" --strip-components=1 -C "$work"
@@ -36,14 +41,20 @@ cp -R web/. "$work/out/"
 # Version the browser module graph together so cached releases cannot mix ABIs.
 (
   cd "$work/out"
-  stamp=$(sha256sum atari800.wasm atari800.mjs player.mjs console.css | sha256sum | cut -c1-16)
+  # Every ES module must resolve siblings from the same release, including cached loads.
+  modules=(*.mjs)
+  stamp=$(sha256sum atari800.wasm console.css "${modules[@]}" | sha256sum | cut -c1-16)
+  for module in "${modules[@]}"; do
+    for dependency in "${modules[@]}" atari800.wasm; do
+      stem=${dependency%.*}
+      extension=${dependency##*.}
+      sed -i "s/${stem}\.${extension}/${stem}-$stamp.${extension}/g" "$module"
+    done
+    mv "$module" "${module%.mjs}-$stamp.mjs"
+  done
   mv atari800.wasm "atari800-$stamp.wasm"
-  sed -i "s/atari800\\.wasm/atari800-$stamp.wasm/g" atari800.mjs
-  mv atari800.mjs "atari800-$stamp.mjs"
-  sed -i "s/atari800\\.mjs/atari800-$stamp.mjs/g" player.mjs
-  mv player.mjs "player-$stamp.mjs"
   mv console.css "console-$stamp.css"
-  sed -i "s/player\\.mjs/player-$stamp.mjs/g;s/console\\.css/console-$stamp.css/g" index.html
+  sed -i "s/player\.mjs/player-$stamp.mjs/g;s/console\.css/console-$stamp.css/g" index.html
 )
 cp "$work/COPYING" "$work/out/Atari800-LICENSE"
 cp "$work/emuos/LICENSE" "$work/out/Altirra-LICENSE"
