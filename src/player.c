@@ -12,11 +12,15 @@ int boot(int machine, int pal, int disk, int basic) {
     return libatari800_init(-1, args);
 }
 
-void step(int joystick, int fire, int character, int code, int control) {
+void step(int joystick, int fire, int character, int code, int control, int panel) {
     input.joy0 = joystick;
     input.trig0 = fire;
-    input.keychar = character;
-    input.keycode = code;
+    input.start = !!(panel & 1);
+    input.select = !!(panel & 2);
+    input.option = !!(panel & 4);
+    input.special = (panel & 8) ? 2 : (panel & 32) ? 5 : 0; /* libatari800 warm start */
+    input.keychar = (panel & 56) ? 0 : character;
+    input.keycode = (panel & 40) ? 0 : (panel & 16) ? AKEY_HELP : code;
     input.control = control;
     libatari800_next_frame(&input);
 }
