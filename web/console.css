@@ -543,7 +543,18 @@ main:has(#panel[open]) #tube::after {
 #panel .settingsHeader form { position: static; float: none; margin: 0; justify-self: end; }
 #panel .settingsHeader button { position: static; float: none; margin: 0; padding: 3px 6px; }
 
-/* Preserve Atari pixel proportions inside the different photographed tubes. */
-#tube > canvas:first-child {
-  object-fit: contain;
+/* Saved model and view determine the photograph's final framing. */
+#stage:not([data-scene]) {
+  visibility: hidden;
+}
+
+/* XL key tops keep the room lighting as they move. Darken only the slim
+   strip of keyboard well revealed above the descending cap. */
+main:has(#stage[data-scene^="800xl-"]) :is(#keyboard, #consoleKeys) button::before {
+  background: linear-gradient(to bottom, #201c18 0%, #342d26 var(--travel-y), transparent var(--travel-y));
+}
+
+main:has(#stage[data-scene^="800xl-"]) :is(#keyboard, #consoleKeys) button::after {
+  filter: none;
+  transition: transform 35ms ease-out;
 }
