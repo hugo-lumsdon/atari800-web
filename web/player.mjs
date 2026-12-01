@@ -98,8 +98,8 @@ function wireDial(dial,target) {
     if(Math.abs(delta)>2)dragged=true;
     if(dragged)update(start+delta);
   };
-  const open=dial.onclick;
-  dial.onclick=e=>{if(!dragged || !e.detail)open(e);dragged=false;};
+  
+  dial.onclick=e=>{if(!dragged || !e.detail)update(Number(input.value)>=Number(input.max)?Number(input.min):Number(input.value)+5);dragged=false;};
   dial.onkeydown=e=>{
     if(['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'].includes(e.key)){
       e.preventDefault();update(Number(input.value)+(['ArrowUp','ArrowRight'].includes(e.key)?1:-1));
@@ -108,12 +108,11 @@ function wireDial(dial,target) {
 }
 
 let displayBounds, controls;
-const stage = el('stage'), dock = el('dock');
+const stage = el('stage');
 function layoutView() {
   if (!displayBounds) return;
   const mode = el('view').value;
   document.querySelector('main').dataset.view = mode;
-  dock.hidden = false;
   const [x,y,w,h] = displayBounds;
   const aspect = Number(stage.style.getPropertyValue('--ratio'));
   const available = Math.max(80, innerHeight - 4);
@@ -123,11 +122,6 @@ function layoutView() {
   } else {
     for (const prop of ['width','left','top','transform']) stage.style.removeProperty(prop);
   }
-  dock.hidden=false;
-  const glass=tube.getBoundingClientRect();
-  const left=Math.min(innerWidth-dock.offsetWidth, Math.max(0,glass.right-dock.offsetWidth));
-  const top=mode==='screen'?glass.top:Math.min(innerHeight-dock.offsetHeight,glass.bottom);
-  Object.assign(dock.style,{left:left+'px',top:top+'px'});
   const floating=el('drawer').getAttribute('aria-expanded')==='true';
   el('keyWindow').hidden=!floating;
   const parent=floating?el('keyScene'):stage;
@@ -161,11 +155,9 @@ el('view').onchange=layoutView;
 const menu=el('displayMenu');
 function closeMenu() {
   menu.hidden=true;
-  el('cycleView').setAttribute('aria-expanded','false');
 }
 function openMenu(x,y) {
   menu.hidden=false;
-  el('cycleView').setAttribute('aria-expanded','true');
   const rect=tube.getBoundingClientRect();
   const left=Math.max(0,Math.min(x??rect.right-menu.offsetWidth,innerWidth-menu.offsetWidth));
   const top=Math.max(0,Math.min(y??rect.bottom-menu.offsetHeight,innerHeight-menu.offsetHeight));
@@ -182,21 +174,30 @@ function alignPanel() {
 function openSettings(){
   closeMenu();alignPanel();panel.showModal();
 }
-el('cycleView').onclick=()=>menu.hidden?openMenu():closeMenu();
 for(const item of menu.querySelectorAll('[data-view]'))item.onclick=()=>{
   el('view').value=item.dataset.view;closeMenu();layoutView();canvas.focus();
 };
-document.addEventListener('contextmenu',e=>{
-  const rect=tube.getBoundingClientRect();
-  if(e.target.closest('#keyWindow,dialog') || e.clientX<rect.left-rect.width*.13 || e.clientX>rect.right+rect.width*.35 || e.clientY<rect.top-rect.height*.14 || e.clientY>rect.bottom+rect.height*.23)return;
-  e.preventDefault();openMenu(e.clientX,e.clientY);
-});
-document.addEventListener('pointerdown',e=>{if(!menu.contains(e.target)&&!dock.contains(e.target))closeMenu();});
-menu.onkeydown=e=>{if(e.key==='Escape'){closeMenu();el('cycleView').focus();}};
+tube.addEventListener('contextmenu',e=>{e.preventDefault();openMenu(e.clientX,e.clientY);});
+canvas.addEventListener('keydown',e=>{
+  if(e.key==='ContextMenu'||(e.shiftKey&&e.key==='F10')){
+    e.preventDefault();e.stopImmediatePropagation();openMenu();
+  }
+},true);
+document.addEventListener('pointerdown',e=>{if(!menu.contains(e.target))closeMenu();});
+menu.onkeydown=e=>{if(e.key==='Escape'){closeMenu();canvas.focus();}};
 
 el('viewSettings').onclick=openSettings;
 el('drawer').onclick=()=>{closeMenu();const k=el('drawer');k.setAttribute('aria-expanded',String(k.getAttribute('aria-expanded')!=='true'));layoutView();};
-canvas.ondblclick=cycleView;
+const aids=el('accessibility');
+function highlight(on){
+  document.documentElement.classList.toggle('controlHints',on);
+  aids.setAttribute('aria-pressed',String(on));
+}
+highlight(localStorage.getItem('controlHints')==='true');
+aids.onclick=()=>{
+  const on=aids.getAttribute('aria-pressed')!=='true';
+  highlight(on);localStorage.setItem('controlHints',String(on));
+};
 window.addEventListener('resize',layoutView);
 const hostConsole={F2:4,F3:2,F4:1,F5:8,F6:16};
 function receiver(style) {
@@ -238,9 +239,12 @@ function receiver(style) {
       if(target==='standby') {tube.classList.toggle('standby');dial.setAttribute('aria-pressed',String(tube.classList.contains('standby')));}
       else {openSettings();el(target).focus();}
     };
+    dial.dataset.control=target;
     wireDial(dial,target);
     return dial;
   }));
+  prepareFeedback();
+  for(const dial of el('dials').children){const input=el(dial.dataset.control);if(input?.type==='range')knobAngle(input);}
   layoutView();
 }
 for(const name of ['brightness','contrast','colour','tint'])
@@ -628,22 +632,40 @@ try {
 
 // Reuse the exact pixels under each key. A pressed cap travels down into its
 // original well while the surrounding case and neighbouring keys stay still.
-function pressPhoto(event) {
-  const key=event.target.closest('#keyboard button,#consoleKeys button');
-  if(!key || (event.type==='keydown' && !key.classList.contains('down'))) return;
-  setCapPhoto(key);
+// Crop feedback from the active photograph so both keyboard views share the same key face.
+function prepareFeedback(){
+  const photo=el('scene');
+  if(!photo.complete||!photo.naturalWidth)return;
+  for(const button of document.querySelectorAll('#keyboard button,#consoleKeys button:not([hidden]),#dials button')){
+    const x=parseFloat(button.style.left)*photo.naturalWidth/100;
+    const y=parseFloat(button.style.top)*photo.naturalHeight/100;
+    const w=parseFloat(button.style.width)*photo.naturalWidth/100;
+    const h=parseFloat(button.style.height)*photo.naturalHeight/100;
+    if(!(w>0&&h>0))continue;
+    const cell=document.createElement('canvas');
+    cell.width=Math.ceil(w);cell.height=Math.ceil(h);
+    const ctx=cell.getContext('2d');
+    ctx.drawImage(photo,x,y,w,h,0,0,cell.width,cell.height);
+    if(!button.dataset.control){
+      const travel=Math.max(1,Math.round(h*.13));
+      ctx.fillStyle='rgba(15,11,9,.70)';ctx.fillRect(0,0,w,h);
+      ctx.filter='brightness(.85)';
+      ctx.drawImage(photo,x,y,w,h,0,travel,w,h-travel);
+    }
+    button.style.setProperty('--feedback','url('+cell.toDataURL()+')');
+  }
 }
-function setCapPhoto(key) {
-  const face=key.getBoundingClientRect(), photo=(el('keyScene').contains(key)?el('keyPhoto'):el('scene')).getBoundingClientRect();
-  if(!face.width || !photo.width) return;
-  key.style.setProperty('--cap-photo','url("'+el('scene').src+'")');
-  key.style.setProperty('--cap-size',photo.width+'px '+photo.height+'px');
-  key.style.setProperty('--cap-position',(photo.left-face.left)+'px '+(photo.top-face.top)+'px');
+el('scene').addEventListener('load',prepareFeedback);
+document.addEventListener('pointerdown',e=>{
+  const key=e.target.closest('#keyboard button,#consoleKeys button');
+  if(key){key.classList.add('pressedPhoto');clearTimeout(key.releaseTimer);
+    key.releaseTimer=setTimeout(()=>key.classList.remove('pressedPhoto'),120);}
+});
+function knobAngle(input){
+  for(const dial of el('dials').children)if(dial.dataset.control===input.id)
+    dial.style.setProperty('--angle',((input.value-input.defaultValue)/(input.max-input.min)*240)+'deg');
 }
-document.addEventListener('pointerover',pressPhoto);
-document.addEventListener('pointerdown',pressPhoto,true);
-canvas.addEventListener('keydown',()=>{for(const key of document.querySelectorAll('button.down'))setCapPhoto(key);});
-
+document.addEventListener('input',e=>{if(e.target.type==='range')knobAngle(e.target);});
 function unlockAudio(){if(audio?.state==='suspended' && !paused)void audio.resume();}
 window.addEventListener('pointerdown',unlockAudio,true);
 window.addEventListener('keydown',unlockAudio,true);

@@ -3,7 +3,7 @@
 #scene{display:block;width:100%;height:100%}#drive{position:absolute;border:0;background:transparent;cursor:pointer}
 button{cursor:pointer}button:disabled{cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #ffbf72}
 .spot,#consoleKeys button,.keyrow button{position:absolute;border:0;margin:0;padding:0;background:transparent;color:transparent;touch-action:manipulation;border-radius:3px}
-.spot:hover,#drive:hover{outline:1px solid #ffe3a45c}.keyrow button:active,.keyrow button.down,.keyrow button[aria-pressed=true],#consoleKeys button:active{background:#0004;box-shadow:inset 1px 3px 3px #0009;transform:translateY(1px)}
+.controlHints .spot:hover,.controlHints #drive:hover{outline:1px solid #ffe3a45c}.keyrow button:active,.keyrow button.down,.keyrow button[aria-pressed=true],#consoleKeys button:active{background:#0004;box-shadow:inset 1px 3px 3px #0009;transform:translateY(1px)}
 #keyboard,#consoleKeys{position:absolute;transform-origin:0 0}#consoleKeys{border:0;padding:0;margin:0;min-width:0}#consoleKeys button{inset:0 auto 0 0;height:100%}.keyrow{position:relative;display:flex;height:20%}.keyrow button{position:relative;flex:1}.keyrow:last-child{justify-content:center}.keyrow:last-child button{flex:0 0 55%}
 #tube{position:absolute;transform-origin:0 0;overflow:hidden;border-radius:8% / 12%;background:#111}canvas,.idle{width:100%;height:100%;display:block}.idle{position:absolute;inset:0;background:transparent;pointer-events:none}#tube:has(.idle:not([hidden])){background:transparent}#tube:has(.idle:not([hidden])) canvas:first-child{opacity:0}.scan:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,#0003 2px 3px)}[hidden]{display:none!important}#tube.drop,#drive.drop{outline:3px solid #ffc181}
 dialog{border:1px solid #68625a;border-radius:12px;background:#252421;color:#eee9df;padding:22px;width:min(390px,94vw);max-height:88dvh;overflow:auto}dialog::backdrop{background:#1119}dialog form{text-align:right}dialog h2{font-size:1rem;color:#ffc997}dialog label,.meters,.transport{display:flex;justify-content:space-between;align-items:center;margin:10px 0;gap:8px}.meters{font-size:.8rem}.meters strong{display:block}.transport{flex-wrap:wrap}dialog button,select{font:inherit;background:#393732;border:1px solid #625e56;color:inherit;border-radius:4px;padding:5px 8px}dialog input{max-width:65%}dialog a{color:#ffca93}#notice{position:absolute;bottom:0;left:50%;transform:translateX(-50%);padding:5px 12px;background:#171715eb;color:white;border-radius:6px}
@@ -41,7 +41,7 @@ main.drawerOpen #keyboard button::after{display:none}
 :is(#keyboard,#consoleKeys) button{position:absolute;pointer-events:auto;overflow:hidden;border:0;padding:0;margin:0;background:transparent;color:transparent;touch-action:manipulation}
 #keyScene #keyboard{display:block}
 :is(#keyboard,#consoleKeys) button:is(.down,:active)::after{content:"";position:absolute;inset:0;background-image:var(--cap-photo);background-size:var(--cap-size);background-position:var(--cap-position);transform:translateY(7%) scale(.98,.94);filter:brightness(.86);pointer-events:none}
-:is(#keyboard,#consoleKeys) button:is(:hover,:focus-visible){background-color:#ffdca629}
+.controlHints :is(#keyboard,#consoleKeys) button:hover,:is(#keyboard,#consoleKeys) button:focus-visible{background-color:#ffdca629}
 
 #tube.standby{background:#111}#tube.standby canvas,#tube.standby::after{visibility:hidden}
 
@@ -58,3 +58,7 @@ main:has(#panel[open]) #tube canvas,main:has(#panel[open]) #tube::after{visibili
 #displayMenu,#panel{font-family:AtariClassic,monospace;font-weight:normal}
 #displayMenu{width:162px}#displayMenu button{font-size:12px;line-height:1.45}
 #panel{font-size:12px;line-height:1.5}#panel h2{font-size:14px}
+
+:is(#stage,#keyScene) :is(#keyboard,#consoleKeys) button:is(.pressedPhoto,.down,:active,[aria-pressed=true])::after,.dial::after{content:"";position:absolute;inset:0;background-image:var(--feedback);background-size:100% 100%;background-position:center;filter:none;transform:none;pointer-events:none}
+.dial:not([data-control=standby])::after{transform:rotate(var(--angle,0deg));border-radius:50%}
+.dial[data-control=standby][aria-pressed=true]::after{filter:brightness(.32);transform:translateY(5%) scaleY(.88)}
