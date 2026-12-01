@@ -33,6 +33,18 @@ emcc -O2 --no-entry -I"$work/src" src/player.c "$work/src/libatari800.a" \
   -sEXPORTED_FUNCTIONS=_boot,_step,_palette,_libatari800_get_screen_ptr,_libatari800_get_fps,_libatari800_get_sound_buffer,_libatari800_get_sound_buffer_len,_libatari800_get_sound_frequency,_libatari800_get_num_sound_channels,_libatari800_get_sound_sample_size \
   -o "$work/out/atari800.mjs"
 cp web/* "$work/out/"
+# Version the browser module graph together so cached releases cannot mix ABIs.
+(
+  cd "$work/out"
+  stamp=$(sha256sum atari800.wasm atari800.mjs player.mjs console.css | sha256sum | cut -c1-16)
+  mv atari800.wasm "atari800-$stamp.wasm"
+  sed -i "s/atari800\\.wasm/atari800-$stamp.wasm/g" atari800.mjs
+  mv atari800.mjs "atari800-$stamp.mjs"
+  sed -i "s/atari800\\.mjs/atari800-$stamp.mjs/g" player.mjs
+  mv player.mjs "player-$stamp.mjs"
+  mv console.css "console-$stamp.css"
+  sed -i "s/player\\.mjs/player-$stamp.mjs/g;s/console\\.css/console-$stamp.css/g" index.html
+)
 cp "$work/COPYING" "$work/out/Atari800-LICENSE"
 cp "$work/emuos/LICENSE" "$work/out/Altirra-LICENSE"
 cp "$work/out/"* dist/
