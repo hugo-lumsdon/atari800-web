@@ -54,3 +54,7 @@ main.drawerOpen #keyboard button::after{display:none}
 main:has(#panel[open]) #tube{background:#183879}
 main:has(#panel[open]) #tube canvas,main:has(#panel[open]) #tube::after{visibility:hidden}
 #panel h2{color:#a4d5ff}#panel button,#panel select{font:inherit;border:1px solid #93bded;border-radius:0;background:#233f79;color:#fff}
+@font-face{font-family:AtariClassic;src:url("./AtariClassic-Regular.ttf") format("truetype");font-display:swap}
+#displayMenu,#panel{font-family:AtariClassic,monospace;font-weight:normal}
+#displayMenu{width:162px}#displayMenu button{font-size:12px;line-height:1.45}
+#panel{font-size:12px;line-height:1.5}#panel h2{font-size:14px}
