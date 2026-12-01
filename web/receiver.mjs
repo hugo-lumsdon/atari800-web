@@ -4,6 +4,22 @@ import { prepareFeedback, knobAngle } from "./photo-feedback.mjs";
 
 // Bind the photographed hardware once. Changing machine swaps the image and its interaction map together.
 
+// Measure every scene in units of one photograph width. Uniform scaling keeps
+// key and dial hit targets registered to the hardware in each photograph.
+function measureScene(id, [glass, keyboard, switches, badge, drive, dials], mode) {
+  const aspect = id === "130xe-pal-tv" ? 1.5 :
+    id === "800-ntsc-monitor" ? 434 / 286 : 1672 / 941;
+  const [, , w, h] = glass;
+  const picture = Math.min(w / 330, h / (305 * aspect) * 336 / 240);
+  const boxes = [glass, ...dials.map(([dx, dy]) => [dx - 6, dy - 6, 12, 12])];
+  if (mode === "room") boxes.push(keyboard, switches, badge, drive);
+  const left = Math.max(0, Math.min(...boxes.map(b => b[0])) - 12);
+  const top = Math.max(0, Math.min(...boxes.map(b => b[1])) - 16);
+  const right = Math.min(330, Math.max(...boxes.map(b => b[0] + b[2])) + 12);
+  const bottom = Math.min(305, Math.max(...boxes.map(b => b[1] + b[3])) + 16);
+  return { aspect, picture, left, top, right, bottom };
+}
+
 export function createReceiver(mapPhotoKeys) {
   let snowTimer = 0,
     snowFrame = 0,
@@ -133,26 +149,28 @@ export function createReceiver(mapPhotoKeys) {
     };
   }
 
-  let displayBounds;
+  const layouts = Object.fromEntries(["room", "receiver"].map(mode => [mode,
+    Object.fromEntries(Object.entries(sceneMaps).map(([id, map]) => [id, measureScene(id, map, mode)])),
+  ]));
   const stage = el("stage");
   el("scene").addEventListener("load", prepareFeedback);
 
   function layoutView() {
-    if (!displayBounds) return;
+    if (!stage.dataset.scene) return;
     const mode = el("view").value;
     document.querySelector("main").dataset.view = mode;
-    const [x, y, w, h] = displayBounds;
-    const aspect = Number(stage.style.getPropertyValue("--ratio"));
-    const available = Math.max(80, innerHeight - 4);
-    if (mode === "receiver") {
-      const width = Math.min(
-        (innerWidth * 330) / w,
-        (available * aspect * 305) / h,
-      );
+    if (layouts[mode]) {
+      const scenes = layouts[mode];
+      // Use the largest common picture that leaves every scene's controls visible.
+      const pictureWidth = Math.min(...Object.values(scenes).map(scene =>
+        scene.picture * Math.min(innerWidth * 330 / (scene.right - scene.left),
+          innerHeight * 305 * scene.aspect / (scene.bottom - scene.top))));
+      const scene = scenes[stage.dataset.scene];
+      const width = pictureWidth / scene.picture;
       Object.assign(stage.style, {
         width: width + "px",
-        left: innerWidth / 2 - (width * (x + w / 2)) / 330 + "px",
-        top: available / 2 - ((width / aspect) * (y + h / 2)) / 305 + "px",
+        left: (innerWidth - width * (scene.left + scene.right) / 330) / 2 + "px",
+        top: (innerHeight - width * (scene.top + scene.bottom) / (305 * scene.aspect)) / 2 + "px",
         transform: "none",
       });
     } else {
@@ -396,22 +414,8 @@ export function createReceiver(mapPhotoKeys) {
       standard.toUpperCase() +
       " " +
       style;
-    const ratio =
-      id === "130xe-pal-tv"
-        ? 1.5
-        : id === "800-ntsc-monitor"
-          ? 434 / 286
-          : 1672 / 941;
+    const ratio = layouts.room[id].aspect;
     stage.style.setProperty("--ratio", ratio);
-    const [gx, gy, gw, gh] = glass;
-    const right = Math.max(gx + gw + 8, ...dials.map(([x]) => x + 8));
-    const bottom = Math.max(gy + gh + 8, ...dials.map(([, y]) => y + 8));
-    displayBounds = [
-      gx - 9,
-      Math.max(0, gy - 12),
-      right - gx + 9,
-      bottom - Math.max(0, gy - 12),
-    ];
     place(tube, glass);
     place(el("keyboard"), keyboard);
     place(consoleKeys, switches);

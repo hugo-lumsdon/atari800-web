@@ -532,3 +532,8 @@ main:has(#panel[open]) #tube::after {
 #panel .settingsHeader > button { justify-self: start; }
 #panel .settingsHeader form { position: static; float: none; margin: 0; justify-self: end; }
 #panel .settingsHeader button { position: static; float: none; margin: 0; padding: 3px 6px; }
+
+/* Preserve Atari pixel proportions inside the different photographed tubes. */
+#tube > canvas:first-child {
+  object-fit: contain;
+}
