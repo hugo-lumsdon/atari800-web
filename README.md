@@ -2,7 +2,7 @@
 
 Build a static Atari 800XL / 130XE player from Atari800 source. Run the following from the checkout with Bash, Docker and network access. Linux, macOS and Windows with WSL2 can use the same build command.
 
-    ./build.sh
+    bash build.sh
 
 Docker downloads the versioned Emscripten SDK image. The script downloads and verifies the Atari800 release archive, builds the library and browser wrapper, and writes the player into dist/. Serve that folder over HTTP. For example, with BusyBox installed:
 
