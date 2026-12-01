@@ -60,5 +60,10 @@ main:has(#panel[open]) #tube canvas,main:has(#panel[open]) #tube::after{visibili
 #panel{font-size:12px;line-height:1.5}#panel h2{font-size:14px}
 
 :is(#stage,#keyScene) :is(#keyboard,#consoleKeys) button:is(.pressedPhoto,.down,:active,[aria-pressed=true])::after,.dial::after{content:"";position:absolute;inset:0;background-image:var(--feedback);background-size:100% 100%;background-position:center;filter:none;transform:none;pointer-events:none}
-.dial:not([data-control=standby])::after{transform:rotate(var(--angle,0deg));border-radius:50%}
+.dial[data-motion=turn]::after{transform:rotate(var(--angle,0deg));border-radius:50%}
 .dial[data-control=standby][aria-pressed=true]::after{filter:brightness(.32);transform:translateY(5%) scaleY(.88)}
+
+#standbyLamp{position:absolute;pointer-events:none;z-index:4;border-radius:50%;background:radial-gradient(ellipse,#2c2420 22%,#231e1bf5 50%,#27221db0 75%,transparent)}
+.dial[data-motion=slide]::after{transform:translateX(var(--travel,0%))}
+.dial[data-motion=push]:is(:active,.touching)::after{transform:translateY(9%) scale(.97);filter:brightness(.68)}
+.dial[data-motion=rock][aria-pressed=true]::after{transform:perspective(45px) rotateX(-22deg) translateY(5%);box-shadow:inset 0 3px 3px #0009}

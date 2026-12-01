@@ -75,7 +75,16 @@ function tuneReceiver() {
 }
 function wireDial(dial,target) {
   const input=el(target);
-  if(target==='tune'){dial.onclick=tuneReceiver;return;}
+  if(target==='tune'){
+    dial.onclick=()=>{
+      if(dial.dataset.motion==='turn'){
+        dial.dataset.angle=String((Number(dial.dataset.angle||0)+30)%360);
+        dial.style.setProperty('--angle',dial.dataset.angle+'deg');
+      }
+      tuneReceiver();
+    };
+    return;
+  }
   if(input?.type!=='range') return;
   const label=dial.title;
   const update=value=>{
@@ -200,11 +209,37 @@ aids.onclick=()=>{
 };
 window.addEventListener('resize',layoutView);
 const hostConsole={F2:4,F3:2,F4:1,F5:8,F6:16};
+// Position and extent of the actual luminous lens, in scene coordinates.
+const lamps={
+  '130xe-ntsc-monitor':[210.25,156.6,3.1,4.1],
+  '130xe-pal-monitor':[204.5,163.4,2.8,4],
+  '130xe-pal-tv':[237.3,152.4,2.7,3.3],
+  '800-pal-monitor':[203.8,147.8,2.8,4],
+  '800-pal-tv':[224.4,148.4,2,3],
+  '800xl-ntsc-tv':[223.5,159.8,3,3.8],
+  '800xl-pal-monitor':[225.8,145.7,2.8,4],
+  '800xl-pal-tv':[216.7,136.6,2.9,4.3]
+};
+function syncStandby(){
+  const off=tube.classList.contains('standby');
+  const lamp=el('standbyLamp');
+  lamp.hidden=!off||!lamps[stage.dataset.scene];
+  el('screenPower').setAttribute('aria-pressed',String(off));
+  for(const button of el('dials').querySelectorAll('[data-control=standby]'))
+    button.setAttribute('aria-pressed',String(off));
+}
+function switchReceiver(){
+  tube.classList.toggle('standby');
+  syncStandby();
+}
+el('screenPower').onclick=()=>{switchReceiver();closeMenu();canvas.focus();};
 function receiver(style) {
   const model=el('machine').value, standard=el('video').value;
   const id=[{xe:'130xe',xl:'800xl','800':'800'}[model],standard,style].join('-');
   const [glass,keyboard,switches,badge,drive,dials]=sceneMaps[id];
   const stage=el('stage'), photo=el('scene');
+  stage.dataset.scene=id;
+  if(lamps[id])place(el('standbyLamp'),lamps[id]);
   photo.src='backgrounds/'+id+'.webp';
   photo.alt=el('machine').selectedOptions[0].textContent+' · '+standard.toUpperCase()+' '+style;
   const ratio=id==='130xe-pal-tv'?1.5:id==='800-ntsc-monitor'?434/286:1672/941;
@@ -236,13 +271,21 @@ function receiver(style) {
     placeOutline(dial,points);
     dial.style.borderRadius='0';
     dial.onclick=()=>{
-      if(target==='standby') {tube.classList.toggle('standby');dial.setAttribute('aria-pressed',String(tube.classList.contains('standby')));}
+      if(target==='standby') switchReceiver();
       else {openSettings();el(target).focus();}
     };
     dial.dataset.control=target;
+    dial.dataset.motion=target==='standby'?'rock':id==='800xl-pal-tv'?'slide':
+      id==='800-pal-tv'&&target==='tune'&&points[0][1]<85?'push':'turn';
+    dial.addEventListener('pointerdown',()=>{
+      dial.classList.add('touching');
+      clearTimeout(dial.touchTimer);
+      dial.touchTimer=setTimeout(()=>dial.classList.remove('touching'),160);
+    });
     wireDial(dial,target);
     return dial;
   }));
+  syncStandby();
   prepareFeedback();
   for(const dial of el('dials').children){const input=el(dial.dataset.control);if(input?.type==='range')knobAngle(input);}
   layoutView();
@@ -663,7 +706,11 @@ document.addEventListener('pointerdown',e=>{
 });
 function knobAngle(input){
   for(const dial of el('dials').children)if(dial.dataset.control===input.id)
-    dial.style.setProperty('--angle',((input.value-input.defaultValue)/(input.max-input.min)*240)+'deg');
+    {
+      const fraction=(input.value-input.defaultValue)/(input.max-input.min);
+      dial.style.setProperty('--angle',fraction*240+'deg');
+      dial.style.setProperty('--travel',fraction*35+'%');
+    }
 }
 document.addEventListener('input',e=>{if(e.target.type==='range')knobAngle(e.target);});
 function unlockAudio(){if(audio?.state==='suspended' && !paused)void audio.resume();}
