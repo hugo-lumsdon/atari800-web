@@ -1,5 +1,48 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
+// Check the rendered pixels inside each cap and its unpainted corners.
+async function verifyTravel(page, raised, pressed, label) {
+  const difference = await page.evaluate(
+    async (images) => {
+      const samples = await Promise.all(
+        images.map(async (encoded) => {
+          const img = new Image();
+          img.src = "data:image/png;base64," + encoded;
+          await img.decode();
+          const canvas = document.createElement("canvas");
+          canvas.width = img.width;
+          canvas.height = img.height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0);
+          return ctx.getImageData(0, 0, img.width, img.height);
+        }),
+      );
+      const [a, b] = samples;
+      let visible = 0,
+        corner = 0;
+      for (let y = 0; y < a.height; y++)
+        for (let x = 0; x < a.width; x++) {
+          const o = 4 * (y * a.width + x);
+          const delta = Math.max(
+            ...[0, 1, 2].map((c) => Math.abs(a.data[o + c] - b.data[o + c])),
+          );
+          if (delta < 5) continue;
+          visible++;
+          if ((x === 0 || x === a.width - 1) && (y === 0 || y === a.height - 1))
+            corner++;
+        }
+      return { visible, corner };
+    },
+    [raised.toString("base64"), pressed.toString("base64")],
+  );
+  assert.ok(difference.visible >= 2, label + " needs visible movement");
+  assert.equal(
+    difference.corner,
+    0,
+    label + " changed a corner outside the top",
+  );
+}
+
 const browser = await chromium.launch({
   channel: process.env.PLAYWRIGHT_CHANNEL,
 });
@@ -114,12 +157,36 @@ try {
             const raised = await cap.screenshot();
             await page.mouse.down();
             try {
-              assert.ok(
-                !raised.equals(await cap.screenshot()),
-                path + " press " + name + " in " + root,
+              await verifyTravel(
+                page,
+                raised,
+                await cap.screenshot(),
+                path + " " + name + " " + root,
               );
             } finally {
               await page.mouse.up();
+            }
+          }
+          if (prefix === "130xe") {
+            const consoleInputs = { F2: 4, F3: 2, F4: 1, F5: 8, F6: 16 };
+            for (const [hostKey, bit] of Object.entries(consoleInputs)) {
+              const cap = page
+                .locator(root + ' #consoleKeys [data-bit="' + bit + '"]')
+                .first();
+              await page.locator("canvas").first().focus();
+              await page.keyboard.down(hostKey);
+              assert.ok(
+                await cap.evaluate((button) =>
+                  button.classList.contains("down"),
+                ),
+                path + " " + hostKey,
+              );
+              await page.keyboard.up(hostKey);
+              assert.ok(
+                !(await cap.evaluate((button) =>
+                  button.classList.contains("down"),
+                )),
+              );
             }
           }
           if (floating) await page.locator("#hideKeys").click();
