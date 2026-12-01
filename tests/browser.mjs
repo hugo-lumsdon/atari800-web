@@ -170,8 +170,13 @@ try {
             const cap = caps.nth(index);
             const name = await cap.textContent();
             const box = await cap.boundingBox();
-            const x = box.x + box.width / 2,
-              y = box.y + box.height / 2;
+            // Press the centre of the photographed top. A tall skirt can
+            // extend behind the next row and is not the key's typing surface.
+            const [u, v] = await cap.evaluate((node) => {
+              const points = JSON.parse(node.dataset.surface);
+              return [0, 1].map(axis => points.reduce((sum, pt) => sum + pt[axis], 0) / points.length);
+            });
+            const x = box.x + box.width * u, y = box.y + box.height * v;
             assert.ok(
               await cap.evaluate(
                 (button, point) =>
