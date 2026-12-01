@@ -502,6 +502,15 @@ main:has(#panel[open]) #tube::after {
   border-radius: 50%;
   background: transparent;
 }
-#settingsSections { display: flex; gap: 4px; flex-wrap: wrap; }
-#settingsSections [aria-pressed="true"] { color: #132859; background: #a4cfff; }
 #panel [hidden] { display: none; }
+
+#settingsFlyout {
+  position: fixed;
+  width: 140px;
+  max-height: 100dvh;
+  overflow: auto;
+  padding: 5px;
+  background: #152655;
+  border: 1px solid #93bded;
+}
+#settingsFlyout[hidden] { display: none; }

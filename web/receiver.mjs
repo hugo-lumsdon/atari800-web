@@ -198,6 +198,8 @@ export function createReceiver(mapPhotoKeys) {
   const menu = el("displayMenu");
 
   function closeMenu() {
+    el("settingsFlyout").hidden = true;
+    el("viewSettings").setAttribute("aria-expanded", "false");
     menu.hidden = true;
   }
 
@@ -244,11 +246,7 @@ export function createReceiver(mapPhotoKeys) {
   function settingsSection(name) {
     for (const section of panel.querySelectorAll("[data-settings]"))
       section.hidden = section.dataset.settings !== name;
-    for (const button of panel.querySelectorAll("[data-section]"))
-      button.setAttribute("aria-pressed", String(button.dataset.section === name));
   }
-  for (const button of panel.querySelectorAll("[data-section]"))
-    button.onclick = () => settingsSection(button.dataset.section);
   panel.addEventListener("settings-media", () => openSettings("Media"));
 
   function openSettings(section = "Machine") {
@@ -291,7 +289,50 @@ export function createReceiver(mapPhotoKeys) {
     }
   };
 
-  el("viewSettings").onclick = () => openSettings();
+  const flyout = el("settingsFlyout");
+  for (const section of panel.querySelectorAll("[data-settings]")) {
+    const choice = document.createElement("button");
+    choice.textContent = section.dataset.settings;
+    choice.onclick = () => openSettings(section.dataset.settings);
+    flyout.append(choice);
+  }
+  function showSections() {
+    flyout.hidden = false;
+    el("viewSettings").setAttribute("aria-expanded", "true");
+    const anchor = el("viewSettings").getBoundingClientRect();
+    const width = flyout.offsetWidth, height = flyout.offsetHeight;
+    const right = anchor.right + 3;
+    const left = right + width <= innerWidth ? right : anchor.left - width - 3;
+    flyout.style.left = Math.max(0, left) + "px";
+    flyout.style.top = Math.max(0, Math.min(anchor.top, innerHeight - height)) + "px";
+    flyout.firstElementChild.focus();
+  }
+  el("settingsBack").onclick = () => {
+    panel.close();
+    openMenu();
+    showSections();
+  };
+  el("viewSettings").onclick = showSections;
+  el("viewSettings").onkeydown = (event) => {
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      showSections();
+    }
+  };
+  flyout.onkeydown = (event) => {
+    if (event.key === "ArrowLeft" || event.key === "Escape") {
+      event.preventDefault();
+      event.stopPropagation();
+      flyout.hidden = true;
+      el("viewSettings").setAttribute("aria-expanded", "false");
+      el("viewSettings").focus();
+    } else if (["ArrowUp", "ArrowDown"].includes(event.key)) {
+      event.preventDefault();
+      const choices = [...flyout.children];
+      const offset = event.key === "ArrowUp" ? -1 : 1;
+      choices[(choices.indexOf(document.activeElement) + choices.length + offset) % choices.length].focus();
+    }
+  };
   el("drawer").onclick = () => {
     closeMenu();
     const k = el("drawer");

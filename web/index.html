@@ -50,7 +50,8 @@
         <button data-view="receiver">TV / monitor</button>
         <button data-view="screen">Screen only</button>
         <button id="drawer" aria-expanded="false">Keyboard</button>
-        <button id="viewSettings">Settings</button>
+        <button id="viewSettings" aria-expanded="false" aria-controls="settingsFlyout">Settings ▸</button>
+        <div id="settingsFlyout" hidden aria-label="Settings sections"></div>
       </nav>
       <aside id="keyWindow" hidden aria-label="Photographed Atari keyboard">
         <header id="grip">
@@ -65,14 +66,7 @@
       <p id="notice" role="alert" hidden></p>
       <dialog id="panel" aria-label="Emulator settings">
         <form method="dialog"><button autofocus>Close</button></form>
-<nav id="settingsSections" aria-label="Settings sections">
-          <button data-section="Machine">Machine</button>
-          <button data-section="Display">Display</button>
-          <button data-section="Input">Input</button>
-          <button data-section="Media">Media</button>
-          <button data-section="Sound">Sound</button>
-          <button data-section="Capture">Capture</button>
-</nav>
+<button id="settingsBack">‹ Back</button>
         <section data-settings="Machine" hidden>
           <h2>Machine</h2>
           <label>
