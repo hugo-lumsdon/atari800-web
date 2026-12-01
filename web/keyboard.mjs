@@ -17,7 +17,7 @@ const hostConsole = { F2: 4, F3: 2, F4: 1, F5: 8, F6: 16 };
 export function createKeyboard(acceptsInput) {
   let heldPanel = 0,
     pendingPanel = 0;
-  for (const key of consoleKeys.querySelectorAll("button")) {
+  function bindConsoleKey(key) {
     const bit = Number(key.dataset.bit);
     key.onpointerdown = (event) => {
       event.preventDefault();
@@ -35,6 +35,8 @@ export function createKeyboard(acceptsInput) {
       canvas.focus();
     };
   }
+  for (const key of consoleKeys.children) bindConsoleKey(key);
+
   const keyRows = [
     "Esc 1 2 3 4 5 6 7 8 9 0 < > Backspace Break",
     "Tab Q W E R T Y U I O P - = Return",
@@ -50,7 +52,7 @@ export function createKeyboard(acceptsInput) {
     for (const key of el("keyboard").querySelectorAll("[aria-pressed]"))
       key.setAttribute(
         "aria-pressed",
-        key.textContent === "Shift" ? virtualShift : virtualCtrl,
+        key === virtualShift || key === virtualCtrl,
       );
   }
   for (const row of keyRows) {
@@ -62,10 +64,12 @@ export function createKeyboard(acceptsInput) {
       if (label.length > 1) key.className = "wide";
       if (label === "Shift" || label === "Ctrl")
         key.setAttribute("aria-pressed", "false");
-      key.onclick = () => {
+      key.onclick = (event) => {
         if (!acceptsInput()) return;
-        if (label === "Shift") virtualShift = !virtualShift;
-        else if (label === "Ctrl") virtualCtrl = !virtualCtrl;
+        if (label === "Shift")
+          virtualShift = virtualShift ? false : event.currentTarget;
+        else if (label === "Ctrl")
+          virtualCtrl = virtualCtrl ? false : event.currentTarget;
         else {
           const plain = {
             Esc: 27,
@@ -107,7 +111,7 @@ export function createKeyboard(acceptsInput) {
               [
                 plain[label] || (c.length === 1 ? c.charCodeAt(0) : 0),
                 code,
-                Number(virtualCtrl),
+                Number(Boolean(virtualCtrl)),
               ],
               [0, 0, 0],
             );
@@ -127,12 +131,22 @@ export function createKeyboard(acceptsInput) {
   function mapPhotoKeys(outlines) {
     const keyboard = el("keyboard");
     keyboard.replaceChildren();
+    virtualShift = virtualCtrl = false;
+    for (const duplicate of consoleKeys.querySelectorAll("[data-duplicate]"))
+      duplicate.remove();
     for (const key of consoleKeys.children) key.hidden = true;
     for (const [name, points] of outlines) {
       let key = Array.from(consoleKeys.children).find(
         (k) => k.textContent === name,
       );
       if (key) {
+        // Two XE photos show an extra Option cap. Both operate the same switch.
+        if (!key.hidden) {
+          key = key.cloneNode(true);
+          key.dataset.duplicate = "";
+          consoleKeys.append(key);
+          bindConsoleKey(key);
+        }
         key.hidden = false;
         const shortcut = Object.keys(hostConsole).find(
           (k) => hostConsole[k] === Number(key.dataset.bit),
@@ -183,11 +197,14 @@ export function createKeyboard(acceptsInput) {
       { Enter: "Return", Escape: "Esc", Control: "Ctrl", " ": "Space" }[
         e.key
       ] || (e.key.length === 1 ? e.key.toUpperCase() : e.key);
-    for (const key of el("keyboard").querySelectorAll("button"))
-      if (key.textContent === legend) {
-        key.classList.add("down");
-        key.dataset.host = e.code;
-      }
+    const matches = Array.from(
+      el("keyboard").querySelectorAll("button"),
+    ).filter((key) => key.textContent === legend);
+    const pressed = e.code === "ShiftRight" ? matches.at(-1) : matches[0];
+    if (pressed) {
+      pressed.classList.add("down");
+      pressed.dataset.host = e.code;
+    }
     if (
       el("inputMode").value === "joystick" &&
       (e.code in directions || e.code === "Space")
