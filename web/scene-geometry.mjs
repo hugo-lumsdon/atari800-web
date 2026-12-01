@@ -193,7 +193,7 @@ export function placeKeyCap(button, points, clearance) {
     top = Math.min(...ys);
   const width = Math.max(...xs) - left,
     faceHeight = Math.max(...ys) - top;
-  const depth = Math.min(faceHeight * 0.85, Math.max(0.3, clearance - 0.18));
+  const depth = Math.min(faceHeight * 0.85, Math.max(faceHeight * 0.36, clearance - 0.18));
   const travel = depth * 0.72;
   const height = faceHeight + depth;
   // Console keys follow the slanted seam into their recessed front lip.
