@@ -99,6 +99,7 @@ try {
     await page.locator("#settingsFlyout").getByRole("button", { name, exact: true }).click();
     assert.equal(await page.locator("#panel [data-settings]:visible").count(), 1);
   }
+  assert.equal(await page.locator("#machine").inputValue(), "xl");
   await checkBasicBreak(page);
   await page.locator("#tube").click({ button: "right" });
   await page.locator("#viewSettings").click();
@@ -423,6 +424,19 @@ try {
       .getImageData(5, 110, 1, 1).data;
     return r > 200 && g > 200 && b > 200;
   });
+  // The test visitor chose the XE and joystick earlier in the real UI.
+  await page.reload();
+  await page.waitForFunction(() => document.getElementById("status").textContent === "Running");
+  assert.equal(await page.locator("#machine").inputValue(), "xe");
+  assert.equal(await page.locator("#inputMode").inputValue(), "joystick");
+  assert.equal(await page.locator("#view").inputValue(), "receiver");
+  const newcomer = await browser.newPage();
+  await newcomer.goto(page.url());
+  await newcomer.waitForFunction(() => document.getElementById("status").textContent === "Running");
+  assert.equal(await newcomer.locator("#machine").inputValue(), "xl");
+  assert.equal(await newcomer.locator("#ram").textContent(), "64 KB");
+  assert.equal(await newcomer.locator("#inputMode").inputValue(), "keyboard");
+  await newcomer.close();
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();
