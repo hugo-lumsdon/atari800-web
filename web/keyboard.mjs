@@ -1,0 +1,234 @@
+import { el, canvas, consoleKeys } from "./elements.mjs";
+import { place, placeOutline } from "./scene-geometry.mjs";
+const keys = new Set(),
+  typed = [];
+const directions = { ArrowUp: 1, ArrowDown: 2, ArrowLeft: 4, ArrowRight: 8 };
+const special = {
+  ArrowUp: 0x8e,
+  ArrowDown: 0x8f,
+  ArrowLeft: 0x86,
+  ArrowRight: 0x87,
+};
+const ascii = { Enter: 10, Backspace: 8, Tab: 9, Escape: 27, Delete: 127 };
+const hostConsole = { F2: 4, F3: 2, F4: 1, F5: 8, F6: 16 };
+
+// Latch console presses until the next emulated frame, even for a quick tap.
+
+export function createKeyboard(acceptsInput) {
+  let heldPanel = 0,
+    pendingPanel = 0;
+  for (const key of consoleKeys.querySelectorAll("button")) {
+    const bit = Number(key.dataset.bit);
+    key.onpointerdown = (event) => {
+      event.preventDefault();
+      key.setPointerCapture(event.pointerId);
+      key.classList.add("down");
+      heldPanel |= bit;
+      pendingPanel |= bit;
+    };
+    key.onlostpointercapture = () => {
+      heldPanel &= ~bit;
+      key.classList.remove("down");
+    };
+    key.onclick = (event) => {
+      if (!event.detail) pendingPanel |= bit;
+      canvas.focus();
+    };
+  }
+  const keyRows = [
+    "Esc 1 2 3 4 5 6 7 8 9 0 < > Backspace Break",
+    "Tab Q W E R T Y U I O P - = Return",
+    "Ctrl A S D F G H J K L ; + * Caps",
+    "Shift Z X C V B N M , . / Shift Inverse",
+    "Space",
+  ];
+  const rawKey = { Caps: 0x3c, Inverse: 0x27 };
+  let virtualShift = false,
+    virtualCtrl = false;
+
+  function paintModifiers() {
+    for (const key of el("keyboard").querySelectorAll("[aria-pressed]"))
+      key.setAttribute(
+        "aria-pressed",
+        key.textContent === "Shift" ? virtualShift : virtualCtrl,
+      );
+  }
+  for (const row of keyRows) {
+    const line = document.createElement("div");
+    line.className = "keyrow";
+    for (const label of row.split(" ")) {
+      const key = document.createElement("button");
+      key.textContent = label;
+      if (label.length > 1) key.className = "wide";
+      if (label === "Shift" || label === "Ctrl")
+        key.setAttribute("aria-pressed", "false");
+      key.onclick = () => {
+        if (!acceptsInput()) return;
+        if (label === "Shift") virtualShift = !virtualShift;
+        else if (label === "Ctrl") virtualCtrl = !virtualCtrl;
+        else {
+          const plain = {
+            Esc: 27,
+            Return: 10,
+            Tab: 9,
+            Backspace: 8,
+            Space: 32,
+          };
+          const shifted = {
+            1: "!",
+            2: '"',
+            3: "#",
+            4: "$",
+            5: "%",
+            6: "&",
+            7: "'",
+            8: "@",
+            9: "(",
+            0: ")",
+            ",": "[",
+            ".": "]",
+            "/": "?",
+            ";": ":",
+            "+": "\\",
+            "*": "^",
+            "-": "_",
+            "=": "|",
+            "<": "Clear",
+            ">": "Insert",
+          };
+          const c = virtualShift
+            ? shifted[label] || label
+            : label.toLowerCase();
+          const code =
+            c === "Clear" ? 0x76 : c === "Insert" ? 0x77 : rawKey[label] || 0;
+          if (label === "Break") pendingPanel |= 32;
+          else
+            typed.push(
+              [
+                plain[label] || (c.length === 1 ? c.charCodeAt(0) : 0),
+                code,
+                Number(virtualCtrl),
+              ],
+              [0, 0, 0],
+            );
+          virtualCtrl = virtualShift = false;
+        }
+        paintModifiers();
+        canvas.focus();
+      };
+      line.append(key);
+    }
+    el("keyboard").append(line);
+  }
+  const keyTemplates = new Map();
+  for (const key of el("keyboard").querySelectorAll("button"))
+    keyTemplates.set(key.textContent, key);
+
+  function mapPhotoKeys(outlines) {
+    const keyboard = el("keyboard");
+    keyboard.replaceChildren();
+    for (const key of consoleKeys.children) key.hidden = true;
+    for (const [name, points] of outlines) {
+      let key = Array.from(consoleKeys.children).find(
+        (k) => k.textContent === name,
+      );
+      if (key) {
+        key.hidden = false;
+        const shortcut = Object.keys(hostConsole).find(
+          (k) => hostConsole[k] === Number(key.dataset.bit),
+        );
+        key.setAttribute("aria-label", name + " (" + shortcut + ")");
+      } else {
+        const template = keyTemplates.get(name);
+        if (!template) continue;
+        key = template.cloneNode(false);
+        key.textContent = name;
+        key.onclick = template.onclick;
+        keyboard.append(key);
+      }
+      placeOutline(key, points);
+    }
+    for (const layer of [keyboard, consoleKeys]) place(layer, [0, 0, 330, 305]);
+  }
+
+  function clearInput() {
+    for (const key of consoleKeys.children) key.classList.remove("down");
+    for (const key of el("keyboard").querySelectorAll(".down"))
+      key.classList.remove("down");
+    keys.clear();
+    typed.length = 0;
+    heldPanel = pendingPanel = 0;
+  }
+  el("inputMode").onchange = () => {
+    clearInput();
+    el("mapping").hidden = el("inputMode").value !== "joystick";
+    if (acceptsInput()) canvas.focus();
+  };
+  canvas.onkeydown = (e) => {
+    if (!acceptsInput() || e.metaKey || e.altKey) return;
+    const bit = hostConsole[e.code];
+    if (bit) {
+      const key = consoleKeys.querySelector('[data-bit="' + bit + '"]');
+      if (!key.hidden) {
+        e.preventDefault();
+        if (!e.repeat) {
+          heldPanel |= bit;
+          pendingPanel |= bit;
+          key.classList.add("down");
+        }
+      }
+      return;
+    }
+    const legend =
+      { Enter: "Return", Escape: "Esc", Control: "Ctrl", " ": "Space" }[
+        e.key
+      ] || (e.key.length === 1 ? e.key.toUpperCase() : e.key);
+    for (const key of el("keyboard").querySelectorAll("button"))
+      if (key.textContent === legend) {
+        key.classList.add("down");
+        key.dataset.host = e.code;
+      }
+    if (
+      el("inputMode").value === "joystick" &&
+      (e.code in directions || e.code === "Space")
+    ) {
+      keys.add(e.code);
+    } else {
+      const ch =
+        ascii[e.key] ||
+        (e.key.length === 1 && e.key.charCodeAt(0) < 128
+          ? e.key.charCodeAt(0)
+          : 0);
+      if (!ch && !special[e.key]) return;
+      typed.push([ch, special[e.key] || 0, Number(e.ctrlKey)], [0, 0, 0]);
+    }
+    e.preventDefault();
+  };
+  canvas.onkeyup = (e) => {
+    keys.delete(e.code);
+    if (hostConsole[e.code]) {
+      heldPanel &= ~hostConsole[e.code];
+      consoleKeys
+        .querySelector('[data-bit="' + hostConsole[e.code] + '"]')
+        .classList.remove("down");
+    }
+    for (const key of el("keyboard").querySelectorAll(".down"))
+      if (key.dataset.host === e.code) key.classList.remove("down");
+  };
+  canvas.onblur = clearInput;
+
+  window.addEventListener("blur", clearInput);
+
+  function step(emu) {
+    let stick = 0;
+    for (const key of keys) stick |= directions[key] || 0;
+    emu._step(
+      stick,
+      keys.has("Space"),
+      ...(typed.shift() || [0, 0, 0]),
+      pendingPanel | (heldPanel & ~8),
+    );
+    pendingPanel = 0;
+  }
+  return { mapPhotoKeys, clearInput, step };
+}
