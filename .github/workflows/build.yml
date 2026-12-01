@@ -1,0 +1,54 @@
+name: Build and test Atari800
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash build.sh
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --package-lock=false playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - name: Boot a real ATR and check joystick fire in Chromium
+        run: |
+          node tests/boot-disk.mjs /tmp/test.atr
+          python3 -m http.server 8080 --bind 127.0.0.1 --directory dist >/tmp/player-http.log 2>&1 &
+          trap 'kill $!' EXIT
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8080/ >/dev/null
+          node tests/browser.mjs /tmp/test.atr
+      - name: Package player and corresponding source
+        run: |
+          tar czf atari800-web.tgz -C dist .
+          mkdir -p /tmp/web-source
+          git archive HEAD | tar x -C /tmp/web-source
+          cp .cache/*-src.tgz /tmp/web-source/
+          tar czf atari800-web-source.tgz -C /tmp/web-source .
+          sha256sum atari800-web*.tgz > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atari800-web
+          path: |
+            atari800-web*.tgz
+            SHA256SUMS
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: atari800-web
+      - run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes atari800-web*.tgz SHA256SUMS
+        env:
+          GH_TOKEN: ${{ github.token }}
