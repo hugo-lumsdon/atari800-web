@@ -22,6 +22,37 @@ export async function checkBasicBreak(page) {
 
   // Allow the replacement OS to finish its cold start before typing.
   await delay(3500);
+  await page.locator("#tube").click({ button: "right" });
+  await page.locator("#displayMenu [data-view=receiver]").click();
+  await page.locator("#tube").click({ button: "right" });
+  await page.locator("#drawer").click();
+  assert.ok(await screen.evaluate((node) => document.activeElement === node));
+  const cap = (name) => page.locator("#keyScene #keyboard").getByRole("button", { name, exact: true });
+  await page.keyboard.down("u");
+  assert.ok(await cap("U").evaluate((node) => node.classList.contains("down")));
+  await page.keyboard.up("u");
+  await page.keyboard.press("Backspace");
+  await page.keyboard.type("poke 712,190", { delay: 60 });
+  for (const [arrow, legend] of [
+    ["ArrowUp", "-"], ["ArrowDown", "="], ["ArrowLeft", "+"], ["ArrowRight", "*"], ["ArrowLeft", "+"],
+  ]) {
+    await page.keyboard.down(arrow);
+    assert.ok(await cap(legend).evaluate((node) => node.classList.contains("down")));
+    assert.ok(await cap("Ctrl").evaluate((node) => node.classList.contains("down")));
+    await page.keyboard.up(arrow);
+    await delay(80);
+  }
+  // The last Left positions the editor on the zero. Replace it with eight.
+  await page.keyboard.type("8");
+  await page.keyboard.press("Enter");
+  await delay(350);
+  const edited = await page.evaluate(border);
+  await line("poke 712,70");
+  assert.notEqual(await page.evaluate(border), edited);
+  await line("poke 712,198");
+  assert.equal(await page.evaluate(border), edited);
+  await page.locator("#tube").click({ button: "right" });
+  await page.locator("#displayMenu [data-view=room]").click();
   await line("10 poke 712,70:goto 10");
   await line("run");
   await page.waitForFunction(() => {
