@@ -181,11 +181,17 @@ try {
           if (path.endsWith("130xe-ntsc-monitor.webp")) {
             const enter = caps.filter({ hasText: /^Return$/ });
             assert.equal(await enter.count(), 1, "Single-row XE Return");
-            const box = await enter.boundingBox();
-            assert.ok(box.width > 4 * box.height, "Return fits the photographed single-row cap");
-            const above = await page.evaluate(({x,y}) => document.elementFromPoint(x,y)?.textContent,
-              {x: box.x + box.width / 2, y: box.y - box.height / 2});
-            assert.equal(above, "Backspace", "The cap above Return is independent");
+            const landmarks = await enter.evaluate(button => {
+              const photo = button.closest("#keyScene, #stage").querySelector("img");
+              const image = photo.getBoundingClientRect();
+              const keyAt = (x, y) => document.elementFromPoint(
+                image.left + x * image.width / photo.naturalWidth,
+                image.top + y * image.height / photo.naturalHeight,
+              )?.textContent;
+              return [keyAt(1148, 732), keyAt(1145, 707)];
+            });
+            assert.deepEqual(landmarks, ["Return", "Backspace"],
+              "The two photographed legends have independent key targets");
           }
           for (let i = 0; i < expected; i++) {
             // Alternate keyboard halves so the last released key is outside this crop.
