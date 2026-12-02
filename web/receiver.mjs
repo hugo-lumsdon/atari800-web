@@ -354,6 +354,7 @@ export function createReceiver(mapPhotoKeys) {
 
   // Position and extent of the actual luminous lens, in scene coordinates.
   const lamps = {
+    "800-ntsc-monitor": [220.263, 151.69, 4.145, 6.158],
     "130xe-ntsc-monitor": [210.25, 156.6, 3.1, 4.1],
     "130xe-pal-monitor": [204.5, 163.4, 2.8, 4],
     "130xe-pal-tv": [237.3, 152.4, 2.7, 3.3],
@@ -396,12 +397,7 @@ export function createReceiver(mapPhotoKeys) {
       standard.toUpperCase() +
       " " +
       style;
-    const ratio =
-      id === "130xe-pal-tv"
-        ? 1.5
-        : id === "800-ntsc-monitor"
-          ? 434 / 286
-          : 1672 / 941;
+    const ratio = id === "130xe-pal-tv" ? 1.5 : 1672 / 941;
     stage.style.setProperty("--ratio", ratio);
     const [gx, gy, gw, gh] = glass;
     const right = Math.max(gx + gw + 8, ...dials.map(([x]) => x + 8));
