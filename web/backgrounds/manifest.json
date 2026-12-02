@@ -78,8 +78,8 @@
   },
   "800-ntsc-monitor": {
     "native_size": [
-      434,
-      286
+      1672,
+      941
     ],
     "file": "800-ntsc-monitor.webp",
     "draft_contact_sheet_crop": true
