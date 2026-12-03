@@ -61,7 +61,6 @@ async function verifyTravel(page, raised, pressed, polygon, label) {
 
 const browser = await chromium.launch({
   channel: process.env.PLAYWRIGHT_CHANNEL,
-  executablePath: process.env.PLAYWRIGHT_EXECUTABLE,
 });
 try {
   const page = await browser.newPage();
@@ -97,35 +96,21 @@ try {
   );
   async function changeSettings(name) {
     await page.locator("#settingsBack").click();
-    await page
-      .locator("#settingsFlyout")
-      .getByRole("button", { name, exact: true })
-      .click();
-    assert.equal(
-      await page.locator("#panel [data-settings]:visible").count(),
-      1,
-    );
+    await page.locator("#settingsFlyout").getByRole("button", { name, exact: true }).click();
+    assert.equal(await page.locator("#panel [data-settings]:visible").count(), 1);
   }
   assert.equal(await page.locator("#machine").inputValue(), "xl");
   // This XE photograph includes a physical Break key for the pointer test.
   await page.locator("#tube").click({ button: "right" });
   await page.locator("#viewSettings").click();
-  await page
-    .locator("#settingsFlyout")
-    .getByRole("button", { name: "Machine", exact: true })
-    .click();
+  await page.locator("#settingsFlyout").getByRole("button", { name: "Machine", exact: true }).click();
   await page.getByLabel("Model", { exact: true }).selectOption("xe");
   await page.getByRole("button", { name: "Restart with settings" }).click();
-  await page.waitForFunction(
-    () => document.getElementById("status").textContent === "Running",
-  );
+  await page.waitForFunction(() => document.getElementById("status").textContent === "Running");
   await checkBasicBreak(page);
   await page.locator("#tube").click({ button: "right" });
   await page.locator("#viewSettings").click();
-  await page
-    .locator("#settingsFlyout")
-    .getByRole("button", { name: "Machine", exact: true })
-    .click();
+  await page.locator("#settingsFlyout").getByRole("button", { name: "Machine", exact: true }).click();
   for (const [model, prefix] of [
     ["800", "800"],
     ["xl", "800xl"],
@@ -139,17 +124,24 @@ try {
         await page
           .getByRole("switch", { name: "Scanlines" })
           .setChecked(television);
-        const path = [prefix, standard, television ? "tv" : "monitor"].join(
-          "-",
-        );
-        const rcaScene = path === "130xe-ntsc-tv";
-        await page.waitForFunction(
-          (id) => document.getElementById("stage").dataset.scene === id,
-          path,
-        );
-        const photoPath = await page
-          .locator('#hardware img[data-role="computer"]')
-          .getAttribute("src");
+        const path =
+          "backgrounds/" +
+          prefix +
+          "-" +
+          standard +
+          "-" +
+          (television ? "tv" : "monitor") +
+          ".webp";
+        const rcaScene = path.endsWith("/130xe-ntsc-tv.webp");
+        const photoPath = rcaScene ? path + "?v=2" : path;
+        await page.waitForFunction((path) => {
+          const image = document.getElementById("scene");
+          return (
+            image.getAttribute("src") === path &&
+            image.complete &&
+            image.naturalWidth > 0
+          );
+        }, photoPath);
         const mapped = await page
           .locator("#keyboard button")
           .evaluateAll(
@@ -158,12 +150,17 @@ try {
                 .length,
           );
         assert.ok(mapped > 45);
-        assert.equal(
-          await page.locator("#keyPhoto").getAttribute("src"),
-          photoPath,
-        );
+        assert.equal(await page.locator("#keyPhoto").getAttribute("src"), photoPath);
         await page.locator("#panel form button").click();
-        const expected = prefix === "800" ? 61 : 62;
+        const expected = await page.evaluate(async (path) => {
+          const maps = await (
+            await fetch(
+              "controls.json?revision=" +
+                document.querySelector('meta[name="player-revision"]').content,
+            )
+          ).json();
+          return maps[path.split("/").pop().replace(".webp", "")].keys.length;
+        }, path);
         for (const floating of [false, true]) {
           if (floating) {
             await page.locator("#tube").click({ button: "right" });
@@ -190,30 +187,22 @@ try {
               "Tab Q W E R T Y U I O P - = Return Ctrl A S D F G H J K L ; + * Caps " +
               "Shift Z X C V B N M , . / Shift Inverse Space Help Start Select Option Reset"
             ).split(" ");
-            assert.deepEqual(
-              labels.sort(),
-              physical.sort(),
-              root + " 130XE key inventory",
-            );
+            assert.deepEqual(labels.sort(), physical.sort(), root + " 130XE key inventory");
           }
-          if (path === "130xe-ntsc-monitor") {
+          if (path.endsWith("130xe-ntsc-monitor.webp")) {
             const enter = caps.filter({ hasText: /^Return$/ });
             assert.equal(await enter.count(), 1, "Single-row XE Return");
-            const landmarks = await enter.evaluate((button) => {
-              const board = button.closest("#keyScene, #stage");
-              const image = board.getBoundingClientRect();
-              const keyAt = (x, y) =>
-                document.elementFromPoint(
-                  image.left + (x * image.width) / 1672,
-                  image.top + (y * image.height) / 941,
-                )?.textContent;
-              return [keyAt(1007, 772), keyAt(994, 747)];
+            const landmarks = await enter.evaluate(button => {
+              const photo = button.closest("#keyScene, #stage").querySelector("img");
+              const image = photo.getBoundingClientRect();
+              const keyAt = (x, y) => document.elementFromPoint(
+                image.left + x * image.width / photo.naturalWidth,
+                image.top + y * image.height / photo.naturalHeight,
+              )?.textContent;
+              return [keyAt(1148, 732), keyAt(1145, 707)];
             });
-            assert.deepEqual(
-              landmarks,
-              ["Return", "Backspace"],
-              "The two photographed legends have independent key targets",
-            );
+            assert.deepEqual(landmarks, ["Return", "Backspace"],
+              "The two photographed legends have independent key targets");
           }
           for (let i = 0; i < expected; i++) {
             // Alternate keyboard halves so the last released key is outside this crop.
@@ -225,13 +214,9 @@ try {
             // extend behind the next row and is not the key's typing surface.
             const [u, v] = await cap.evaluate((node) => {
               const points = JSON.parse(node.dataset.surface);
-              return [0, 1].map(
-                (axis) =>
-                  points.reduce((sum, pt) => sum + pt[axis], 0) / points.length,
-              );
+              return [0, 1].map(axis => points.reduce((sum, pt) => sum + pt[axis], 0) / points.length);
             });
-            const x = box.x + box.width * u,
-              y = box.y + box.height * v;
+            const x = box.x + box.width * u, y = box.y + box.height * v;
             assert.ok(
               await cap.evaluate(
                 (button, point) =>
@@ -347,10 +332,7 @@ try {
           }
           console.log(path, root, expected, "keys passed");
         }
-        const hasPullPower = await page
-          .locator("#dials [data-pull-power]")
-          .count();
-        if (hasPullPower) {
+        if (rcaScene) {
           const volume = page.locator("#dials [data-pull-power]");
           await volume.click();
           assert.ok(await page.locator("#tube.standby").count());
@@ -358,17 +340,10 @@ try {
           const previous = Number(await page.locator("#volume").inputValue());
           await volume.hover();
           await page.mouse.wheel(0, previous > 0 ? 100 : -100);
-          await page.waitForFunction(
-            (old) => Number(document.getElementById("volume").value) !== old,
-            previous,
-          );
-          for (const tuner of await page
-            .locator('#dials [data-control="tune"]')
-            .all()) {
+          await page.waitForFunction(old => Number(document.getElementById("volume").value) !== old, previous);
+          for (const tuner of await page.locator('#dials [data-control="tune"]').all()) {
             await tuner.click();
-            if ((await tuner.getAttribute("data-motion")) === "turn") {
-              assert.equal(await tuner.getAttribute("data-angle"), "30");
-            }
+            assert.equal(await tuner.getAttribute("data-angle"), "30");
           }
           const chooser = page.waitForEvent("filechooser");
           await page.locator("#drive").click();
@@ -377,7 +352,7 @@ try {
         const dial = page
           .locator("#dials [data-motion=turn],#dials [data-motion=slide]")
           .first();
-        if (!hasPullPower && (await dial.count())) {
+        if (!rcaScene && await dial.count()) {
           const before = await dial.screenshot();
           await dial.click();
           assert.ok(
@@ -405,10 +380,7 @@ try {
         console.log("Verified", path);
         await page.locator("#tube").click({ button: "right" });
         await page.locator("#viewSettings").click();
-        await page
-          .locator("#settingsFlyout")
-          .getByRole("button", { name: "Machine", exact: true })
-          .click();
+  await page.locator("#settingsFlyout").getByRole("button", { name: "Machine", exact: true }).click();
       }
     }
   }
@@ -504,17 +476,13 @@ try {
   });
   // The test visitor chose the XE and joystick earlier in the real UI.
   await page.reload();
-  await page.waitForFunction(
-    () => document.getElementById("status").textContent === "Running",
-  );
+  await page.waitForFunction(() => document.getElementById("status").textContent === "Running");
   assert.equal(await page.locator("#machine").inputValue(), "xe");
   assert.equal(await page.locator("#inputMode").inputValue(), "joystick");
   assert.equal(await page.locator("#view").inputValue(), "receiver");
   const newcomer = await browser.newPage();
   await newcomer.goto(page.url());
-  await newcomer.waitForFunction(
-    () => document.getElementById("status").textContent === "Running",
-  );
+  await newcomer.waitForFunction(() => document.getElementById("status").textContent === "Running");
   assert.equal(await newcomer.locator("#machine").inputValue(), "xl");
   assert.equal(await newcomer.locator("#ram").textContent(), "64 KB");
   assert.equal(await newcomer.locator("#inputMode").inputValue(), "keyboard");
@@ -523,11 +491,9 @@ try {
     newcomer.getByRole("button", { name: "Load Atari file" }).click(),
   ]);
   await picker.setFiles(process.argv[2]);
-  await newcomer.waitForFunction(
-    () =>
-      document.getElementById("file").files.length === 1 &&
-      document.getElementById("status").textContent === "Running",
-  );
+  await newcomer.waitForFunction(() =>
+    document.getElementById("file").files.length === 1 &&
+    document.getElementById("status").textContent === "Running");
   await newcomer.close();
   assert.deepEqual(errors, []);
 } finally {

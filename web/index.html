@@ -10,13 +10,11 @@
   <body>
     <main>
       <section id="stage" aria-label="Atari workstation">
-        <img id="scene" alt="Atari 800XL PAL television" />
-        <div id="hardware" aria-label="Photographed equipment"></div>
-        <div
-          id="placementEditor"
-          aria-label="Equipment placement handles"
-          hidden
-        ></div>
+        <img
+          id="scene"
+          
+          alt="Atari 800XL PAL television"
+        />
         <div id="tube" class="scan">
           <canvas
             width="336"
@@ -44,57 +42,15 @@
           <button data-bit="2">Select</button>
           <button data-bit="1">Start</button>
         </fieldset>
-        <button
-          id="robotLamp"
-          title="Launch Atari Robot Demo"
-          aria-label="Launch Atari Robot Demo"
-        ></button>
+        <button id="robotLamp" title="Launch Atari Robot Demo" aria-label="Launch Atari Robot Demo"></button>
         <button id="drive" aria-label="Load Atari file"></button>
-        <button
-          id="drivePower"
-          class="spot dial"
-          data-control="drivepower"
-          data-motion="rock"
-          aria-label="Disk drive power"
-          aria-pressed="true"
-        ></button>
-        <span id="drivePowerLamp" aria-hidden="true"></span>
-        <button
-          id="consolePower"
-          class="spot dial"
-          data-motion="rock"
-          aria-label="Console power"
-          aria-pressed="true"
-          hidden
-        ></button>
-        <button
-          id="cartridgeSlot"
-          class="spot"
-          aria-label="Load 5200 cartridge"
-          hidden
-        ></button>
       </section>
-      <aside id="layoutToolbar" aria-label="Arrange equipment" hidden>
-        <label
-          >Equipment
-          <select id="equipmentChoice"></select
-        ></label>
-        <span>Drag to move · corner to resize · arrows to nudge</span>
-        <button id="restoreEquipment">Restore selected</button>
-        <button id="finishLayout">Done</button>
-      </aside>
       <nav id="displayMenu" hidden aria-label="Monitor menu">
         <button data-view="room">Whole setup</button>
         <button data-view="receiver">TV / monitor</button>
         <button data-view="screen">Screen only</button>
         <button id="drawer" aria-expanded="false">Keyboard</button>
-        <button
-          id="viewSettings"
-          aria-expanded="false"
-          aria-controls="settingsFlyout"
-        >
-          Settings ▸
-        </button>
+        <button id="viewSettings" aria-expanded="false" aria-controls="settingsFlyout">Settings ▸</button>
         <div id="settingsFlyout" hidden aria-label="Settings sections"></div>
       </nav>
       <aside id="keyWindow" hidden aria-label="Photographed Atari keyboard">
@@ -110,183 +66,120 @@
       <p id="notice" role="alert" hidden></p>
       <dialog id="panel" aria-label="Emulator settings">
         <header class="settingsHeader">
-          <button id="settingsBack" aria-label="Back to categories">
-            ‹ Back
-          </button>
+          <button id="settingsBack" aria-label="Back to categories">‹ Back</button>
           <h2 id="sectionTitle">Machine</h2>
-          <form method="dialog">
-            <button aria-label="Close settings">×</button>
-          </form>
+          <form method="dialog"><button aria-label="Close settings">×</button></form>
         </header>
         <section data-settings="Machine" hidden>
           <label>
-            Model
-            <select aria-label="Model" id="machine">
-              <option value="xe">Atari 130XE</option>
-              <option value="xl" selected>Atari 800XL</option>
-              <option value="800">Atari 800</option>
-              <option value="5200">Atari 5200</option>
-            </select>
-          </label>
+          Model
+          <select aria-label="Model" id="machine">
+            <option value="xe">Atari 130XE</option>
+            <option value="xl" selected>Atari 800XL</option>
+            <option value="800">Atari 800</option>
+          </select>
+        </label>
           <label>
-            Memory
-            <select id="memory"></select>
-          </label>
+          Memory
+          <select id="memory"></select>
+        </label>
           <label>
-            Video standard
-            <select aria-label="Video standard" id="video">
-              <option value="pal">PAL</option>
-              <option value="ntsc">NTSC</option>
-            </select>
-          </label>
+          Video standard
+          <select aria-label="Video standard" id="video">
+            <option value="pal">PAL</option>
+            <option value="ntsc">NTSC</option>
+          </select>
+        </label>
           <label>
-            BASIC
-            <select id="basic">
-              <option value="auto">Auto · on without disk</option>
-              <option value="on">Enabled</option>
-              <option value="off">Disabled</option>
-            </select>
-          </label>
-          <output id="status" role="status">Power off</output>
-          <div class="meters">
-            <div>
-              Frame rate
-              <strong id="fps">—</strong>
-            </div>
-            <div>
-              Target
-              <strong id="target">—</strong>
-            </div>
-            <div>
-              Memory
-              <strong id="ram">64 KB</strong>
-            </div>
+          BASIC
+          <select id="basic">
+            <option value="auto">Auto · on without disk</option>
+            <option value="on">Enabled</option>
+            <option value="off">Disabled</option>
+          </select>
+        </label>
+        <output id="status" role="status">Power off</output>
+        <div class="meters">
+          <div>
+            Frame rate
+            <strong id="fps">—</strong>
           </div>
-          <button id="power" disabled>Restart with settings</button
-          ><button id="pause" disabled>Pause</button>
+          <div>
+            Target
+            <strong id="target">—</strong>
+          </div>
+          <div>
+            Memory
+            <strong id="ram">64 KB</strong>
+          </div>
+        </div>
+<button id="power" disabled>Restart with settings</button><button id="pause" disabled>Pause</button>
         </section>
         <section data-settings="Display" hidden>
           <label>
-            View
-            <select id="view">
-              <option value="room">Whole setup</option>
-              <option value="receiver">TV / monitor</option>
-              <option value="screen">Screen only</option>
-            </select>
-          </label>
+          View
+          <select id="view">
+            <option value="room">Whole setup</option>
+            <option value="receiver">TV / monitor</option>
+            <option value="screen">Screen only</option>
+          </select>
+        </label>
           <label>
-            Scanlines
-            <input id="scan" type="checkbox" role="switch" checked />
-          </label>
+          Scanlines
+          <input id="scan" type="checkbox" role="switch" checked />
+        </label>
           <label>
-            Brightness
-            <input
-              id="brightness"
-              type="range"
-              min="50"
-              max="150"
-              value="100"
-            />
-          </label>
+          Brightness
+          <input id="brightness" type="range" min="50" max="150" value="100" />
+        </label>
           <label>
-            Contrast
-            <input id="contrast" type="range" min="50" max="150" value="100" />
-          </label>
+          Contrast
+          <input id="contrast" type="range" min="50" max="150" value="100" />
+        </label>
           <label>
-            Colour
-            <input id="colour" type="range" min="50" max="150" value="100" />
-          </label>
+          Colour
+          <input id="colour" type="range" min="50" max="150" value="100" />
+        </label>
           <label>
-            Tint
-            <input id="tint" type="range" min="-45" max="45" value="0" />
-          </label>
+          Tint
+          <input id="tint" type="range" min="-45" max="45" value="0" />
+        </label>
           <label>
-            Horizontal hold
-            <input id="hhold" type="range" min="-10" max="10" value="0" />
-          </label>
+          Horizontal hold
+          <input id="hhold" type="range" min="-10" max="10" value="0" />
+        </label>
           <label>
-            Vertical hold
-            <input
-              id="vhold"
-              type="range"
-              min="-10"
-              max="10"
-              value="0"
-            /> </label
-          ><button id="full">Full screen</button>
+          Vertical hold
+          <input id="vhold" type="range" min="-10" max="10" value="0" />
+        </label><button id="full">Full screen</button>
         </section>
         <section data-settings="Input" hidden>
           <label>
-            Input
-            <select aria-label="Input" id="inputMode">
-              <option value="keyboard">Atari keyboard</option>
-              <option value="joystick">Keyboard joystick · port 1</option>
-            </select>
-          </label>
-          <p id="inputHelp">
-            PC arrows move the Atari cursor. Pause/Break or F7 interrupts BASIC.
-          </p>
-          <p id="mapping" hidden>
-            Joystick mode uses the arrows for direction and Space to fire.
-          </p>
-          <button id="controllerStart" hidden>Start 5200 cartridge</button>
+          Input
+          <select aria-label="Input" id="inputMode">
+            <option value="keyboard">Atari keyboard</option>
+            <option value="joystick">Keyboard joystick · port 1</option>
+          </select>
+        </label><p>PC arrows move the Atari cursor. Pause/Break or F7 interrupts BASIC.</p><p id="mapping" hidden>Joystick mode uses the arrows for direction and Space to fire.</p>
         </section>
         <section data-settings="Media" hidden>
           <label class="disk">
-            Boot media · disk, executable or cartridge
-            <input
-              id="file"
-              type="file"
-              accept=".atr,.xex,.exe,.com,.car,.a52,.bin,.rom"
-            /> </label
-          ><button id="robotSetup">Choose Robot Demo…</button>
-        </section>
-        <section data-settings="Room" hidden>
-          <label
-            >Your background
-            <input
-              id="roomPhoto"
-              type="file"
-              accept="image/png,image/jpeg,image/webp,image/avif,image/gif"
-          /></label>
-          <label
-            >Photo fit
-            <select id="roomFit">
-              <option value="cover">Fill scene</option>
-              <option value="contain">Entire photo</option>
-            </select></label
-          >
-          <button id="arrangeRoom">Arrange equipment…</button>
-          <p>
-            Drag and resize the real equipment. Shared models keep the same
-            placement across their scene variations.
-          </p>
-          <button id="exportRoom">Export setup</button>
-          <label
-            >Import setup
-            <input id="importRoom" type="file" accept=".json,application/json"
-          /></label>
-          <button id="resetRoom">Restore default room and positions</button>
-          <p>
-            Saved locally in this browser. Export a copy to back up or share
-            your room.
-          </p>
+          Boot media · ATR or XEX
+          <input id="file" type="file" accept=".atr,.xex,.exe,.com" />
+        </label><button id="robotSetup">Choose Robot Demo…</button>
         </section>
         <section data-settings="Sound" hidden>
           <label>
-            Volume
-            <input id="volume" type="range" min="0" max="100" value="75" />
-          </label>
+          Volume
+          <input id="volume" type="range" min="0" max="100" value="75" />
+        </label>
         </section>
         <section data-settings="Capture" hidden>
-          <button id="shot" disabled>Screenshot</button>
-          <button id="record" disabled>Record video</button>
+<button id="shot" disabled>Screenshot</button> <button id="record" disabled>Record video</button>
         </section>
       </dialog>
       <dialog id="credits" aria-labelledby="creditTitle">
-        <form method="dialog">
-          <button autofocus aria-label="Close credits">×</button>
-        </form>
+        <form method="dialog"><button autofocus aria-label="Close credits">×</button></form>
         <h2 id="creditTitle">About Atari800</h2>
         <p>Emulation by the Atari800 team.</p>
         <p>Altirra replacement operating system by Avery Lee.</p>
@@ -297,18 +190,7 @@
             Font credits and distribution terms
           </a>
         </p>
-        <p>
-          Scene composition by Hugo Lumsdon, using credited hardware
-          photographs.
-        </p>
-        <p>
-          Photographs: Evan-Amos, Multicherry, Raimond Spekking, MOS6502,
-          Digital Game Museum, Bilby/Ubcule, Don Christie, Bmuscotty88, Carbon
-          Arc, and © The Board of Trustees of the Science Museum.
-          <a href="./EQUIPMENT-CREDITS.md"
-            >Sources, modifications and image licences</a
-          >. Sony and Barco images: noncommercial, share-alike terms.
-        </p>
+        <p>Scene artwork supplied by Hugo Lumsdon.</p>
       </dialog>
     </main>
     <script type="module" src="player.mjs"></script>

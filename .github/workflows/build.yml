@@ -21,10 +21,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - run: node tests/scene-packages.mjs
-      - run: node tests/media.mjs
       - run: bash build.sh
-      - run: node tests/keyboard-actions.mjs
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -32,14 +29,10 @@ jobs:
       - name: Boot a real ATR and check joystick fire in Chromium
         run: |
           node tests/boot-disk.mjs /tmp/test.atr
-          node tests/boot-cartridge.mjs /tmp/test.car
           python3 -m http.server 8080 --bind 127.0.0.1 --directory dist >/tmp/player-http.log 2>&1 &
           trap 'kill $!' EXIT
           curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8080/ >/dev/null
           node tests/browser.mjs /tmp/test.atr
-          node tests/machine-boot.mjs
-          node tests/room-editor.mjs
-          node tests/controller.mjs /tmp/test.car
       - name: Package player and corresponding source
         run: |
           tar czf atari800-web.tgz -C dist .
@@ -83,16 +76,12 @@ jobs:
         with:
           node-version: 22
       - run: npm install --no-save --package-lock=false playwright@1.56.1
-      - name: Check hosted computer scenes, custom rooms, and 5200 controller input
+      - name: Check all twelve hosted scenes, then boot real ATR and XEX media
         env:
           PLAYER_URL: ${{ needs.pages.outputs.url }}
         run: |
           node tests/boot-disk.mjs /tmp/test.atr
-          node tests/boot-cartridge.mjs /tmp/test.car
           node tests/browser.mjs /tmp/test.atr
-          node tests/machine-boot.mjs
-          node tests/room-editor.mjs
-          node tests/controller.mjs /tmp/test.car
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')

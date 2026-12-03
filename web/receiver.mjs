@@ -1,24 +1,10 @@
 import { el, tube, canvas, panel, consoleKeys } from "./elements.mjs";
-import { place, placeOutline } from "./scene-geometry.mjs";
-import { prepareScene, mountScene, previewPlacements } from "./photo-scene.mjs";
+import { place, placeOutline, sceneMaps } from "./scene-geometry.mjs";
 import { prepareFeedback, knobAngle } from "./photo-feedback.mjs";
 
 // Bind the photographed hardware once. Changing machine swaps the image and its interaction map together.
 
-export function createReceiver(mapPhotoKeys, customRoom = () => ({})) {
-  const drivePower = el("drivePower");
-  let driveOn = true;
-  let connectedInput;
-  let selectedInput;
-
-  drivePower.onclick = () => {
-    driveOn = !driveOn;
-    drivePower.setAttribute("aria-pressed", String(driveOn));
-    el("drivePowerLamp").classList.toggle("off", !driveOn);
-    el("drive").disabled = !driveOn;
-    document.dispatchEvent(new CustomEvent("drivepower", { detail: driveOn }));
-  };
-
+export function createReceiver(mapPhotoKeys) {
   let snowTimer = 0,
     snowFrame = 0,
     receiverAudio,
@@ -87,33 +73,6 @@ export function createReceiver(mapPhotoKeys, customRoom = () => ({})) {
 
   function wireDial(dial, target) {
     const input = el(target);
-    if (target.startsWith("input-")) {
-      dial.onclick = () => {
-        selectedInput = target;
-        tube.classList.toggle("signal-off", selectedInput !== connectedInput);
-        for (const selector of el("dials").querySelectorAll(
-          '[data-control^="input-"]',
-        )) {
-          selector.setAttribute(
-            "aria-pressed",
-            String(selector.dataset.control === target),
-          );
-        }
-        if (target === "input-tv") tuneReceiver();
-        syncStandby();
-      };
-      return;
-    }
-    if (target === "aft") {
-      dial.onclick = () => {
-        dial.setAttribute(
-          "aria-pressed",
-          String(dial.getAttribute("aria-pressed") !== "true"),
-        );
-        if (selectedInput === "input-tv") tuneReceiver();
-      };
-      return;
-    }
     if (target === "tune") {
       dial.onclick = () => {
         if (dial.dataset.motion === "turn") {
@@ -177,59 +136,7 @@ export function createReceiver(mapPhotoKeys, customRoom = () => ({})) {
 
   let displayBounds;
   const stage = el("stage");
-  let sceneRequest = 0;
-  let committedMap;
-
-  // Project the live display into the photographed CRT plane. The same mapping
-  // is recalculated after room/receiver zoom and window resizing.
-  function projectGlass(mode) {
-    if (mode === "screen" || !tube.dataset.quad) {
-      tube.style.transform = "none";
-      return;
-    }
-    const width = tube.clientWidth;
-    const height = tube.clientHeight;
-    if (!width || !height) return;
-    const corners = JSON.parse(tube.dataset.quad).map(([x, y]) => [
-      x * width,
-      y * height,
-    ]);
-    const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = corners;
-    // Map the rectangular emulator image onto the photographed glass plane.
-    // The cabinet and its controls keep their original photographic perspective.
-    const dx1 = x1 - x2,
-      dx2 = x3 - x2,
-      dx3 = x0 - x1 + x2 - x3;
-    const dy1 = y1 - y2,
-      dy2 = y3 - y2,
-      dy3 = y0 - y1 + y2 - y3;
-    const determinant = dx1 * dy2 - dx2 * dy1;
-    const g = (dx3 * dy2 - dx2 * dy3) / determinant;
-    const h = (dx1 * dy3 - dx3 * dy1) / determinant;
-    const a = x1 - x0 + g * x1,
-      b = x3 - x0 + h * x3;
-    const d = y1 - y0 + g * y1,
-      e = y3 - y0 + h * y3;
-    const matrix = [
-      a / width,
-      d / width,
-      0,
-      g / width,
-      b / height,
-      e / height,
-      0,
-      h / height,
-      0,
-      0,
-      1,
-      0,
-      x0,
-      y0,
-      0,
-      1,
-    ];
-    tube.style.transform = `matrix3d(${matrix.join(",")})`;
-  }
+  el("scene").addEventListener("load", prepareFeedback);
 
   function layoutView() {
     if (!displayBounds) return;
@@ -253,7 +160,6 @@ export function createReceiver(mapPhotoKeys, customRoom = () => ({})) {
       for (const prop of ["width", "left", "top", "transform"])
         stage.style.removeProperty(prop);
     }
-    projectGlass(mode);
     const drawer = el("drawer");
     drawer.hidden = mode === "room";
     if (drawer.hidden) drawer.setAttribute("aria-expanded", "false");
@@ -398,15 +304,12 @@ export function createReceiver(mapPhotoKeys, customRoom = () => ({})) {
     flyout.hidden = false;
     el("viewSettings").setAttribute("aria-expanded", "true");
     const anchor = el("viewSettings").getBoundingClientRect();
-    const width = flyout.offsetWidth,
-      height = flyout.offsetHeight;
+    const width = flyout.offsetWidth, height = flyout.offsetHeight;
     const right = anchor.right + 3;
     const left = right + width <= innerWidth ? right : anchor.left - width - 3;
     flyout.style.left = Math.max(0, left) + "px";
-    flyout.style.top =
-      Math.max(0, Math.min(anchor.top, innerHeight - height)) + "px";
-    if (document.activeElement === el("viewSettings"))
-      flyout.firstElementChild.focus();
+    flyout.style.top = Math.max(0, Math.min(anchor.top, innerHeight - height)) + "px";
+    if (document.activeElement === el("viewSettings")) flyout.firstElementChild.focus();
   }
   el("settingsBack").onclick = () => {
     panel.close();
@@ -434,10 +337,7 @@ export function createReceiver(mapPhotoKeys, customRoom = () => ({})) {
       event.preventDefault();
       const choices = [...flyout.children];
       const offset = event.key === "ArrowUp" ? -1 : 1;
-      choices[
-        (choices.indexOf(document.activeElement) + choices.length + offset) %
-          choices.length
-      ].focus();
+      choices[(choices.indexOf(document.activeElement) + choices.length + offset) % choices.length].focus();
     }
   };
   el("drawer").onclick = () => {
@@ -454,110 +354,90 @@ export function createReceiver(mapPhotoKeys, customRoom = () => ({})) {
   window.addEventListener("resize", layoutView);
 
   // Position and extent of the actual luminous lens, in scene coordinates.
-  const lamps = {};
+  const lamps = {
+    "800-ntsc-monitor": [220.263, 151.69, 4.145, 6.158],
+    "130xe-ntsc-monitor": [210.25, 156.6, 3.1, 4.1],
+    "130xe-pal-monitor": [204.5, 163.4, 2.8, 4],
+    "130xe-pal-tv": [237.3, 152.4, 2.7, 3.3],
+    "800-pal-monitor": [203.8, 147.8, 2.8, 4],
+    "800-pal-tv": [224.4, 148.4, 2, 3],
+    "800xl-ntsc-tv": [223.5, 159.8, 3, 3.8],
+    "800xl-pal-monitor": [225.8, 145.7, 2.8, 4],
+    "800xl-pal-tv": [216.7, 136.6, 2.9, 4.3],
+  };
 
   function syncStandby() {
     const off = tube.classList.contains("standby");
     const lamp = el("standbyLamp");
     lamp.hidden = !off || !lamps[stage.dataset.scene];
-    for (const button of el("dials").querySelectorAll(
-      "[data-control=standby], [data-pull-power]",
-    ))
+    for (const button of el("dials").querySelectorAll("[data-control=standby], [data-pull-power]"))
       button.setAttribute("aria-pressed", String(off));
-    document.dispatchEvent(
-      new CustomEvent("receiversignal", {
-        detail: !off && selectedInput === connectedInput,
-      }),
-    );
   }
 
   function switchReceiver() {
     tube.classList.toggle("standby");
     syncStandby();
   }
-  async function receiver(style, scenes) {
+  function receiver(style, controls) {
     const model = el("machine").value,
       standard = el("video").value;
     const id = [
-      { xe: "130xe", xl: "800xl", 800: "800", 5200: "5200" }[model],
+      { xe: "130xe", xl: "800xl", 800: "800" }[model],
       standard,
       style,
     ].join("-");
-    const request = ++sceneRequest;
-    const map = scenes.resolve(id, customRoom());
-    if (!map) throw new Error("Photographic scene unavailable: " + id);
-    const prepared = await prepareScene(map);
-    if (request !== sceneRequest) return;
-    mountScene(map, prepared, place);
-    committedMap = map;
+    const [glass, keyboard, switches, badge, drive, dials] = sceneMaps[id];
+    const stage = el("stage"),
+      photo = el("scene");
     stage.dataset.scene = id;
-    const glass = map.glass;
-    const ratio = map.canvas[0] / map.canvas[1];
+    if (lamps[id]) place(el("standbyLamp"), lamps[id]);
+    const url = "backgrounds/" + id + ".webp";
+    photo.src = controls[id].photoVersion ? url + "?v=" + controls[id].photoVersion : url;
+    photo.alt =
+      el("machine").selectedOptions[0].textContent +
+      " · " +
+      standard.toUpperCase() +
+      " " +
+      style;
+    const ratio = id === "130xe-pal-tv" ? 1.5 : 1672 / 941;
     stage.style.setProperty("--ratio", ratio);
-    // Receiver zoom includes the actual cabinet and all of its controls.
-    const [x, y, width, height] = map.hardware.display.bounds;
-    displayBounds = [x - 4, y - 4, width + 8, height + 8];
+    const [gx, gy, gw, gh] = glass;
+    const right = Math.max(gx + gw + 8, ...dials.map(([x]) => x + 8));
+    const bottom = Math.max(gy + gh + 8, ...dials.map(([, y]) => y + 8));
+    displayBounds = [
+      gx - 9,
+      Math.max(0, gy - 12),
+      right - gx + 9,
+      bottom - Math.max(0, gy - 12),
+    ];
     place(tube, glass);
-    tube.dataset.quad = JSON.stringify(map.glassQuad);
-    place(el("keyboard"), [0, 0, 330, 305]);
-    place(consoleKeys, [0, 0, 330, 305]);
-    place(el("dials"), [0, 0, 330, 305]);
-    el("about").hidden = !map.badge;
-    if (map.badge) place(el("about"), map.badge);
-    for (const name of ["drive", "drivePower", "drivePowerLamp", "robotLamp"])
-      el(name).hidden = !map.driveOutline;
-    if (map.driveOutline) {
-      place(el("robotLamp"), map.driveLamp);
-      placeOutline(el("drive"), map.driveOutline);
-      placeOutline(drivePower, map.drivePower);
-      place(el("drivePowerLamp"), map.drivePowerLamp);
-    }
-    el("consolePower").hidden = !map.consolePower;
-    el("cartridgeSlot").hidden = !map.cartridgeSlot;
-    if (map.consolePower) {
-      placeOutline(el("consolePower"), map.consolePower);
-      placeOutline(el("cartridgeSlot"), map.cartridgeSlot);
-    }
-    connectedInput = selectedInput = map.signalInput;
-    tube.classList.remove("signal-off");
-    if (
-      !map.pullPower &&
-      !map.dials.some(([control]) => control === "standby")
-    ) {
+    place(el("keyboard"), keyboard);
+    place(consoleKeys, switches);
+    place(el("about"), badge);
+    place(el("drive"), drive);
+    place(el("robotLamp"), controls[id].driveLamp);
+
+    consoleKeys.style.setProperty("--switch-image", 'url("' + photo.src + '")');
+    consoleKeys.style.setProperty(
+      "--switch-size",
+      (330 / switches[2]) * 100 + "% " + (305 / switches[3]) * 100 + "%",
+    );
+    consoleKeys.style.setProperty(
+      "--switch-position",
+      (switches[0] / (330 - switches[2])) * 100 +
+        "% " +
+        (switches[1] / (305 - switches[3])) * 100 +
+        "%",
+    );
+    const map = controls[id];
+    if (!map.pullPower && !map.dials.some(([control]) => control === "standby")) {
       tube.classList.remove("standby");
     }
-    mapPhotoKeys(map.keys, map.bindings);
-    el("grip").firstChild.textContent =
-      map.keyRole === "controller" ? "5200 controller" : "Atari keyboard";
-    el("keyWindow").style.width =
-      map.keyRole === "controller" ? "min(340px, 90vw, 65dvh)" : "";
-    el("drawer").textContent =
-      map.keyRole === "controller" ? "Controller" : "Keyboard";
-    el("keyboard").setAttribute(
-      "aria-label",
-      map.keyRole === "controller" ? "5200 controller" : "Atari keyboard",
-    );
-    el("keyWindow").setAttribute(
-      "aria-label",
-      map.keyRole === "controller"
-        ? "Photographed 5200 controller"
-        : "Photographed Atari keyboard",
-    );
+    mapPhotoKeys(map.keys);
     const crop = el("keyCrop"),
       detail = el("keyScene");
     // Use the traced caps as the source of truth, including extra photographed switches.
-    const points =
-      map.keyRole === "controller"
-        ? (() => {
-            const input = map.hardware.controller;
-            const [x, y, w, h] = input.bounds;
-            const [u, v, cw, ch] = input.inputCrop || [0, 0, 1, 1];
-            return [
-              [x + u * w, y + v * h],
-              [x + (u + cw) * w, y + (v + ch) * h],
-            ];
-          })()
-        : map.keys.flatMap(([, outline]) => outline);
+    const points = map.keys.flatMap(([, outline]) => outline);
     const xs = points.map(([x]) => x),
       ys = points.map(([, y]) => y);
     const cx = Math.min(...xs) - 5,
@@ -571,8 +451,9 @@ export function createReceiver(mapPhotoKeys, customRoom = () => ({})) {
       left: (-cx / cw) * 100 + "%",
       top: (-cy / ch) * 100 + "%",
     });
+    el("keyPhoto").src = photo.getAttribute("src");
     el("dials").replaceChildren(
-      ...map.dials.map(([target, points, options = {}]) => {
+      ...map.dials.map(([target, points]) => {
         const dial = document.createElement("button");
         dial.className = "spot dial";
         const label = {
@@ -588,15 +469,9 @@ export function createReceiver(mapPhotoKeys, customRoom = () => ({})) {
         }[target];
         if (map.pullPower && target === "volume") {
           dial.dataset.pullPower = "true";
-          dial.setAttribute(
-            "aria-label",
-            "Power (press) and volume (drag or scroll)",
-          );
+          dial.setAttribute("aria-label", "Power (press) and volume (drag or scroll)");
         } else {
-          dial.setAttribute(
-            "aria-label",
-            options.label || label || "Display calibration settings",
-          );
+          dial.setAttribute("aria-label", label);
         }
         placeOutline(dial, points);
         dial.style.borderRadius = "0";
@@ -604,19 +479,18 @@ export function createReceiver(mapPhotoKeys, customRoom = () => ({})) {
           if (target === "standby") switchReceiver();
           else {
             openSettings(target === "volume" ? "Sound" : "Display");
-            if (target !== "settings") el(target)?.focus();
+            el(target).focus();
           }
         };
         dial.dataset.control = target;
         dial.dataset.motion =
-          options.motion || (target === "standby" ? "rock" : "turn");
-        if (options.latch) {
-          dial.dataset.latch = "true";
-          dial.setAttribute("aria-pressed", "true");
-        }
-        if (target.startsWith("input-")) {
-          dial.setAttribute("aria-pressed", String(target === selectedInput));
-        }
+          target === "standby"
+            ? "rock"
+            : id === "800xl-pal-tv"
+              ? "slide"
+              : id === "800-pal-tv" && target === "tune" && points[0][1] < 85
+                ? "push"
+                : "turn";
         dial.addEventListener("pointerdown", () => {
           dial.classList.add("touching");
           clearTimeout(dial.touchTimer);
@@ -636,7 +510,6 @@ export function createReceiver(mapPhotoKeys, customRoom = () => ({})) {
       if (input?.type === "range") knobAngle(input);
     }
     layoutView();
-    document.dispatchEvent(new CustomEvent("scenechange", { detail: map }));
   }
   for (const name of ["brightness", "contrast", "colour", "tint"])
     el(name).oninput = () =>
@@ -657,48 +530,11 @@ export function createReceiver(mapPhotoKeys, customRoom = () => ({})) {
         "translate(" + el("hhold").value + "%," + el("vhold").value + "%)";
     };
 
-  function displayStyle(scenes) {
+  function displayStyle(controls) {
     const scan = el("scan").checked;
     tube.classList.toggle("scan", scan);
-    return receiver(scan ? "tv" : "monitor", scenes);
+    receiver(scan ? "tv" : "monitor", controls);
   }
-
-  // During a drag, transform the existing input groups with their photograph.
-  // Commit through the normal resolver on release; do not regenerate dozens of
-  // key cutouts on each pointer event.
-  displayStyle.preview = (map) => {
-    if (!committedMap || committedMap.id !== map.id) return;
-    previewPlacements(map, place);
-    const moveGroup = (node, role) => {
-      const before = committedMap.hardware[role].bounds;
-      const after = map.hardware[role].bounds;
-      const sx = after[2] / before[2],
-        sy = after[3] / before[3];
-      place(node, [
-        after[0] - sx * before[0],
-        after[1] - sy * before[1],
-        330 * sx,
-        305 * sy,
-      ]);
-    };
-    moveGroup(el("keyboard"), map.keyRole);
-    moveGroup(consoleKeys, map.keyRole);
-    moveGroup(el("dials"), "display");
-    place(tube, map.glass);
-    tube.dataset.quad = JSON.stringify(map.glassQuad);
-    if (map.badge) place(el("about"), map.badge);
-    if (map.driveOutline) {
-      placeOutline(el("drive"), map.driveOutline);
-      placeOutline(drivePower, map.drivePower);
-      place(el("robotLamp"), map.driveLamp);
-      place(el("drivePowerLamp"), map.drivePowerLamp);
-    }
-    if (map.consolePower) {
-      placeOutline(el("consolePower"), map.consolePower);
-      placeOutline(el("cartridgeSlot"), map.cartridgeSlot);
-    }
-    projectGlass("room");
-  };
 
   return displayStyle;
 }

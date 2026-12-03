@@ -1,5 +1,4 @@
 import { el } from "./elements.mjs";
-import { feedbackPhoto } from "./photo-scene.mjs";
 
 // Extract the entire photographed cap, including its rim and legend. The two
 // keyboard views move this transparent cutout over the same stationary well.
@@ -55,10 +54,10 @@ function preparePressedCap(photo, button, source, size) {
     const v = (row + 0.5) / height;
     for (let column = 0; column < width; column++) {
       const u = (column + 0.5) / width;
-      const across = Math.max(0, Math.min(1, (u - bl[0]) / (br[0] - bl[0])));
+      const across = Math.max(0, Math.min(1, (u-bl[0]) / (br[0]-bl[0])));
       const top = lerp(tl[1], tr[1], across);
       const edge = lerp(bl[1], br[1], across);
-      const ridge = edge + depth * (0.06 + 0.1 * Math.sin(Math.PI * across));
+      const ridge = edge + depth * (0.06 + 0.10 * Math.sin(Math.PI * across));
       const base = edge + depth;
       if (v < top || v >= base - dy) continue;
       const front = Math.max(0, (v - ridge) / (base - dy - ridge));
@@ -66,10 +65,7 @@ function preparePressedCap(photo, button, source, size) {
       const left = lerp(tl[0], bl[0], fraction) + front * (dx / stroke - dx);
       const right = lerp(tr[0], br[0], fraction) + front * (dx / stroke - dx);
       if (u < left || u > right) continue;
-      const sx = Math.max(
-        0,
-        Math.min(width - 1, Math.floor((u + dx * front) * width)),
-      );
+      const sx = Math.max(0, Math.min(width - 1, Math.floor((u + dx * front) * width)));
       const sy = Math.min(height - 1, Math.floor((v + dy * front) * height));
       const src = (sy * width + sx) * 4;
       const dst = (row * width + column) * 4;
@@ -81,25 +77,15 @@ function preparePressedCap(photo, button, source, size) {
 }
 
 export function prepareFeedback() {
+  const photo = el("scene");
+  if (!photo.complete || !photo.naturalWidth) return;
   for (const button of document.querySelectorAll(
-    "#keyboard button,#consoleKeys button:not([hidden]),#dials button,#drivePower:not([hidden]),#consolePower:not([hidden])",
+    "#keyboard button,#consoleKeys button:not([hidden]),#dials button",
   )) {
-    const layer = feedbackPhoto(button);
-    if (!layer) continue;
-    const photo = layer.image;
-    const [left, top, width, height] = layer.bounds;
-    const x =
-      (((parseFloat(button.style.left) * 330) / 100 - left) / width) *
-      photo.naturalWidth;
-    const y =
-      (((parseFloat(button.style.top) * 305) / 100 - top) / height) *
-      photo.naturalHeight;
-    const w =
-      ((parseFloat(button.style.width) * 330) / 100 / width) *
-      photo.naturalWidth;
-    const h =
-      ((parseFloat(button.style.height) * 305) / 100 / height) *
-      photo.naturalHeight;
+    const x = (parseFloat(button.style.left) * photo.naturalWidth) / 100;
+    const y = (parseFloat(button.style.top) * photo.naturalHeight) / 100;
+    const w = (parseFloat(button.style.width) * photo.naturalWidth) / 100;
+    const h = (parseFloat(button.style.height) * photo.naturalHeight) / 100;
     if (!(w > 0 && h > 0)) continue;
     const cell = document.createElement("canvas");
     cell.width = Math.ceil(w);
@@ -107,13 +93,7 @@ export function prepareFeedback() {
     const ctx = cell.getContext("2d");
 
     if (button.dataset.surface) {
-      if (button.dataset.stroke)
-        preparePressedCap(
-          photo,
-          button,
-          [x, y, w, h],
-          [cell.width, cell.height],
-        );
+      if (button.dataset.stroke) preparePressedCap(photo, button, [x, y, w, h], [cell.width, cell.height]);
       clipKeyFace(ctx, button, cell.width, cell.height);
     }
     ctx.drawImage(photo, x, y, w, h, 0, 0, cell.width, cell.height);
@@ -122,9 +102,12 @@ export function prepareFeedback() {
 }
 
 export function showKeyTravel(key) {
-  key.classList.add("pressedPhoto");
-  clearTimeout(key.releaseTimer);
-  key.releaseTimer = setTimeout(() => key.classList.remove("pressedPhoto"), 50);
+    key.classList.add("pressedPhoto");
+    clearTimeout(key.releaseTimer);
+    key.releaseTimer = setTimeout(
+      () => key.classList.remove("pressedPhoto"),
+      50,
+    );
 }
 
 document.addEventListener("pointerdown", (event) => {

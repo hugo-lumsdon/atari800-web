@@ -1,10 +1,6 @@
 // Each hosted player keeps its own preferences on a shared GitHub Pages origin.
-const storageKey =
-  "atari800.preferences.v1:" + new URL(".", location.href).pathname;
-const fields =
-  "machine memory video basic view inputMode scan brightness contrast colour tint hhold vhold volume".split(
-    " ",
-  );
+const storageKey = "atari800.preferences.v1:" + new URL(".", location.href).pathname;
+const fields = "machine memory video basic view inputMode scan brightness contrast colour tint hhold vhold volume".split(" ");
 const field = (id) => document.getElementById(id);
 
 export function restorePreferences(refreshMemory) {
@@ -15,13 +11,7 @@ export function restorePreferences(refreshMemory) {
     saved = {};
   }
   if (new URL(location.href).searchParams.get("scene") === "130xe-ntsc-tv") {
-    Object.assign(saved, {
-      machine: "xe",
-      video: "ntsc",
-      scan: true,
-      view: "room",
-      keyboardOpen: false,
-    });
+    Object.assign(saved, { machine: "xe", video: "ntsc", scan: true, view: "room", keyboardOpen: false });
   }
   for (const id of fields) {
     const control = field(id);
@@ -29,22 +19,15 @@ export function restorePreferences(refreshMemory) {
     if (control.type === "checkbox") {
       if (typeof value === "boolean") control.checked = value;
     } else if (control.type === "range") {
-      if (
-        typeof value === "string" &&
-        value.trim() &&
-        Number.isFinite(Number(value))
-      )
+      if (typeof value === "string" && value.trim() && Number.isFinite(Number(value)))
         control.value = value;
-    } else if (
-      Array.from(control.options).some((option) => option.value === value)
-    ) {
+    } else if (Array.from(control.options).some(option => option.value === value)) {
       control.value = value;
     }
     // Rebuild the model-specific RAM choices before restoring the saved size.
     if (id === "machine") refreshMemory();
   }
-  for (const id of ["brightness", "hhold"])
-    field(id).dispatchEvent(new Event("input"));
+  for (const id of ["brightness", "hhold"]) field(id).dispatchEvent(new Event("input"));
   field("inputMode").dispatchEvent(new Event("change"));
   field("memory").dispatchEvent(new Event("change"));
   field("scan").dispatchEvent(new Event("change"));
@@ -54,27 +37,17 @@ export function restorePreferences(refreshMemory) {
   if (saved.keyboardOpen === true && !drawer.hidden) {
     drawer.click();
     if (Number.isFinite(saved.keyboardX) && Number.isFinite(saved.keyboardY)) {
-      win.style.left =
-        Math.max(0, Math.min(saved.keyboardX, innerWidth - win.offsetWidth)) +
-        "px";
-      win.style.top =
-        Math.max(0, Math.min(saved.keyboardY, innerHeight - win.offsetHeight)) +
-        "px";
+      win.style.left = Math.max(0, Math.min(saved.keyboardX, innerWidth - win.offsetWidth)) + "px";
+      win.style.top = Math.max(0, Math.min(saved.keyboardY, innerHeight - win.offsetHeight)) + "px";
     }
   }
 
   function save(event) {
-    if (event.type !== "keyboardlayout" && !fields.includes(event.target.id))
-      return;
-    const values = Object.fromEntries(
-      fields.map((id) => {
-        const control = field(id);
-        return [
-          id,
-          control.type === "checkbox" ? control.checked : control.value,
-        ];
-      }),
-    );
+    if (event.type !== "keyboardlayout" && !fields.includes(event.target.id)) return;
+    const values = Object.fromEntries(fields.map(id => {
+      const control = field(id);
+      return [id, control.type === "checkbox" ? control.checked : control.value];
+    }));
     values.keyboardOpen = !win.hidden;
     values.keyboardX = parseFloat(win.style.left) || 0;
     values.keyboardY = parseFloat(win.style.top) || 0;

@@ -36,104 +36,6 @@ main {
   width: 100%;
   height: 100%;
 }
-
-/* Equipment is shared independently of the room. Each photograph keeps its
-   original alpha and one canonical model placement across scene variations. */
-#hardware {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-#hardware img {
-  position: absolute;
-  filter: drop-shadow(4px 7px 7px #0004);
-  user-select: none;
-}
-
-#dials {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-#dials button {
-  pointer-events: auto;
-}
-
-#placementEditor {
-  position: absolute;
-  inset: 0;
-  z-index: 12;
-  pointer-events: none;
-}
-
-.equipmentHandle {
-  position: absolute;
-  background: transparent;
-  border: 1px dashed #fff8;
-  pointer-events: auto;
-  cursor: move;
-  touch-action: none;
-}
-
-.equipmentHandle[aria-pressed="true"] {
-  border: 2px solid #ffc181;
-  background: #ffc1810c;
-}
-
-.resizeCorner {
-  position: absolute;
-  bottom: -6px;
-  right: -6px;
-  width: 15px;
-  height: 15px;
-  border: 2px solid #fff;
-  border-radius: 3px;
-  background: #9e612b;
-  cursor: nwse-resize;
-}
-
-#layoutToolbar {
-  position: fixed;
-  z-index: 15;
-  top: 10px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  width: max-content;
-  max-width: calc(100vw - 20px);
-  padding: 10px 14px;
-  border: 1px solid #8c7863;
-  border-radius: 9px;
-  background: #252321f5;
-  box-shadow: 0 4px 20px #0008;
-  color: #f1e9de;
-  font:
-    12px system-ui,
-    sans-serif;
-}
-
-#layoutToolbar button {
-  padding: 6px 10px;
-  border: 1px solid #8c7863;
-  border-radius: 4px;
-  background: #3c342b;
-  color: inherit;
-}
-
-#layoutToolbar label {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
-.editingLayout #tube {
-  pointer-events: none;
-}
 #drive {
   position: absolute;
   border: 0;
@@ -162,6 +64,10 @@ select:focus-visible {
   color: transparent;
   touch-action: manipulation;
   border-radius: 3px;
+}
+.spot:hover,
+#drive:hover {
+  outline: 1px solid #ffe3a45c;
 }
 #keyboard,
 #consoleKeys {
@@ -384,7 +290,9 @@ main:not([data-view="room"]) #keyboard {
   position: absolute;
 }
 #keyPhoto {
-  pointer-events: none;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 #keyboard,
 #consoleKeys {
@@ -404,6 +312,7 @@ main:not([data-view="room"]) #keyboard {
 #keyScene #keyboard {
   display: block;
 }
+
 
 #tube.standby {
   background: #111;
@@ -579,56 +488,6 @@ main:has(#panel[open]) #tube::after {
   transform: translateY(9%) scale(0.97);
   filter: brightness(0.68);
 }
-
-#drivePower[aria-pressed="false"]::after {
-  transform: translateY(6%) scaleY(0.9);
-  filter: brightness(0.62);
-}
-
-#drivePowerLamp {
-  position: absolute;
-  pointer-events: none;
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse,
-    #ff9b63 10%,
-    #e52b16b0 38%,
-    transparent 72%
-  );
-}
-
-#drivePowerLamp.off {
-  background: radial-gradient(
-    ellipse,
-    #211915 20%,
-    #261a15d9 58%,
-    transparent 76%
-  );
-}
-
-#tube.signal-off canvas:first-child,
-#tube.signal-off .idle {
-  opacity: 0;
-}
-
-#tube.machine-off {
-  background: #111;
-}
-
-#tube.machine-off canvas,
-#tube.machine-off .idle {
-  visibility: hidden;
-}
-
-.dial[data-latch="true"][aria-pressed="false"]::after {
-  transform: translateY(6%) scaleY(0.9);
-  filter: brightness(0.6);
-}
-
-.dial[data-control^="input-"][aria-pressed="true"]::after {
-  transform: translateY(9%) scaleY(0.94);
-  filter: brightness(0.84);
-}
 .dial[data-motion="rock"][aria-pressed="true"]::after {
   transform: perspective(45px) rotateX(-22deg) translateY(5%);
   box-shadow: inset 0 3px 3px #0009;
@@ -642,9 +501,7 @@ main:has(#panel[open]) #tube::after {
   border-radius: 50%;
   background: transparent;
 }
-#panel [hidden] {
-  display: none;
-}
+#panel [hidden] { display: none; }
 
 #settingsFlyout {
   position: fixed;
@@ -655,9 +512,7 @@ main:has(#panel[open]) #tube::after {
   background: #152655;
   border: 1px solid #93bded;
 }
-#settingsFlyout[hidden] {
-  display: none;
-}
+#settingsFlyout[hidden] { display: none; }
 
 /* Small CRTs can still scroll through every setting with wheel, touch or focus. */
 #panel,
@@ -683,25 +538,10 @@ main:has(#panel[open]) #tube::after {
   background: #182b56;
   border-bottom: 1px solid #7895be;
 }
-#panel .settingsHeader h2 {
-  margin: 0;
-  text-align: center;
-}
-#panel .settingsHeader > button {
-  justify-self: start;
-}
-#panel .settingsHeader form {
-  position: static;
-  float: none;
-  margin: 0;
-  justify-self: end;
-}
-#panel .settingsHeader button {
-  position: static;
-  float: none;
-  margin: 0;
-  padding: 3px 6px;
-}
+#panel .settingsHeader h2 { margin: 0; text-align: center; }
+#panel .settingsHeader > button { justify-self: start; }
+#panel .settingsHeader form { position: static; float: none; margin: 0; justify-self: end; }
+#panel .settingsHeader button { position: static; float: none; margin: 0; padding: 3px 6px; }
 
 /* Saved model and view determine the photograph's final framing. */
 #stage:not([data-scene]) {
@@ -711,12 +551,7 @@ main:has(#panel[open]) #tube::after {
 /* Photographed key tops keep the room lighting as they move. Darken only the slim
    strip of keyboard well revealed above the descending cap. */
 main :is(#keyboard, #consoleKeys) button::before {
-  background: linear-gradient(
-    to bottom,
-    #201c18 0%,
-    #342d26 var(--travel-y),
-    transparent var(--travel-y)
-  );
+  background: linear-gradient(to bottom, #201c18 0%, #342d26 var(--travel-y), transparent var(--travel-y));
 }
 
 main :is(#keyboard, #consoleKeys) button::after {
@@ -731,7 +566,7 @@ main:has(#stage[data-scene^="130xe-"]) #keyboard {
 }
 
 /* Keep the stationary XE photograph on its own layer while a slanted cap moves. */
-#hardware img,
-#keyPhoto {
+#stage[data-scene="130xe-ntsc-tv"] #scene,
+main:has(#stage[data-scene="130xe-ntsc-tv"]) #keyPhoto {
   transform: translateZ(0);
 }
