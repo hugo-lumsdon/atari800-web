@@ -73,6 +73,16 @@ export function createReceiver(mapPhotoKeys) {
 
   function wireDial(dial, target) {
     const input = el(target);
+    if (target === "aft") {
+      dial.setAttribute("aria-pressed", "true");
+      dial.onclick = () => {
+        const active = dial.getAttribute("aria-pressed") !== "true";
+        dial.setAttribute("aria-pressed", String(active));
+        dial.style.setProperty("--angle", active ? "0deg" : "45deg");
+        tuneReceiver();
+      };
+      return;
+    }
     if (target === "tune") {
       dial.onclick = () => {
         if (dial.dataset.motion === "turn") {
@@ -114,7 +124,9 @@ export function createReceiver(mapPhotoKeys) {
     };
 
     dial.onclick = (e) => {
-      if (!dragged || !e.detail)
+      if ((!dragged || !e.detail) && target === "volume") {
+        switchReceiver();
+      } else if (!dragged || !e.detail)
         update(
           Number(input.value) >= Number(input.max)
             ? Number(input.min)
@@ -352,26 +364,16 @@ export function createReceiver(mapPhotoKeys) {
   };
   window.addEventListener("resize", layoutView);
 
-  // Position and extent of the actual luminous lens, in scene coordinates.
-  const lamps = {
-    "800-ntsc-monitor": [220.263, 151.69, 4.145, 6.158],
-    "130xe-ntsc-monitor": [210.25, 156.6, 3.1, 4.1],
-    "130xe-pal-monitor": [204.5, 163.4, 2.8, 4],
-    "130xe-pal-tv": [237.3, 152.4, 2.7, 3.3],
-    "800-pal-monitor": [203.8, 147.8, 2.8, 4],
-    "800-pal-tv": [224.4, 148.4, 2, 3],
-    "800xl-ntsc-tv": [223.5, 159.8, 3, 3.8],
-    "800xl-pal-monitor": [225.8, 145.7, 2.8, 4],
-    "800xl-pal-tv": [216.7, 136.6, 2.9, 4.3],
-  };
-
   function syncStandby() {
     const off = tube.classList.contains("standby");
     const lamp = el("standbyLamp");
-    lamp.hidden = !off || !lamps[stage.dataset.scene];
-    for (const button of el("dials").querySelectorAll("[data-control=standby]"))
-      button.setAttribute("aria-pressed", String(off));
+    lamp.hidden = !off || !stage.dataset.scene.endsWith("pal-monitor");
+    el("cubPower").setAttribute("aria-pressed", String(!off));
+    for (const button of el("dials").querySelectorAll('[data-control="volume"]'))
+      button.setAttribute("aria-pressed", String(!off));
   }
+
+  el("cubPower").onclick = () => switchReceiver();
 
   function switchReceiver() {
     tube.classList.toggle("standby");
@@ -389,7 +391,9 @@ export function createReceiver(mapPhotoKeys) {
     const stage = el("stage"),
       photo = el("scene");
     stage.dataset.scene = id;
-    if (lamps[id]) place(el("standbyLamp"), lamps[id]);
+    const cub = id.endsWith("pal-monitor");
+    el("cubPower").hidden = !cub;
+    if (cub) place(el("standbyLamp"), controls[id].displayLamp);
     photo.src = "backgrounds/" + id + ".webp";
     photo.alt =
       el("machine").selectedOptions[0].textContent +
@@ -428,7 +432,7 @@ export function createReceiver(mapPhotoKeys) {
         "%",
     );
     const map = controls[id];
-    if (!map.dials.some(([control]) => control === "standby")) {
+    if (!cub && !map.dials.some(([control]) => control === "volume")) {
       tube.classList.remove("standby");
     }
     mapPhotoKeys(map.keys);
@@ -460,12 +464,14 @@ export function createReceiver(mapPhotoKeys) {
           hhold: "Horizontal hold",
           vhold: "Vertical hold",
           tint: "Tint",
-          volume: "Volume",
+          volume: "Power (press) / volume (drag or scroll)",
+          aft: "Automatic fine tuning",
           brightness: "Brightness",
           contrast: "Contrast",
           colour: "Colour",
         }[target];
         dial.setAttribute("aria-label", label);
+        dial.title = label;
         placeOutline(dial, points);
         dial.style.borderRadius = "0";
         dial.onclick = () => {
@@ -476,14 +482,7 @@ export function createReceiver(mapPhotoKeys) {
           }
         };
         dial.dataset.control = target;
-        dial.dataset.motion =
-          target === "standby"
-            ? "rock"
-            : id === "800xl-pal-tv"
-              ? "slide"
-              : id === "800-pal-tv" && target === "tune" && points[0][1] < 85
-                ? "push"
-                : "turn";
+        dial.dataset.motion = "turn";
         dial.addEventListener("pointerdown", () => {
           dial.classList.add("touching");
           clearTimeout(dial.touchTimer);

@@ -1,6 +1,6 @@
-Hardware review build
+Hardware photography
 
-The computer top panels in all twelve scenes are perspective adaptations of these photographs. The room, display and remaining case surfaces are from the existing concept scenes. The proportions between those devices have not been calibrated.
+The computer top panels in all twelve scenes are perspective adaptations of these photographs. The room and remaining case surfaces are from the existing concept scenes. The proportions between those devices have not been calibrated.
 
 Atari 800 computer photo by Evan-Amos, public domain
 https://commons.wikimedia.org/wiki/File:Atari-800-Computer-FL.jpg
@@ -23,3 +23,29 @@ https://creativecommons.org/licenses/by-sa/4.0/
 Atari 1050 photo by Bilby, retouched by MagentaGreen, CC BY 3.0.
 https://commons.wikimedia.org/wiki/File:Atari_1050_disk_drive_A.jpg
 https://creativecommons.org/licenses/by/3.0/
+
+Regional display photographs
+
+UK television: Sony KV-1320UB Trinitron, Science Museum Group, CC BY 4.0.
+https://commons.wikimedia.org/wiki/File:Trinitron_KV-1320UB_front.jpg
+https://collection.sciencemuseumgroup.org.uk/objects/co8246729/
+https://creativecommons.org/licenses/by/4.0/
+
+UK monitor: Microvitec Cub 1451, manufactured 1987. This particular unit has the PAL composite option. The power switch and adjustments are on the back. Photograph by electromechanic812291, CC BY 2.0.
+https://www.flickr.com/photos/156722025@N07/40402994983
+https://www.flickr.com/photos/156722025@N07/40394768153
+https://creativecommons.org/licenses/by/2.0/
+
+US television: RCA XL-100, EMR350E, 1987. Photograph by Bmuscotty88, CC BY-SA 3.0. Adapted RCA artwork is licensed CC BY-SA 3.0 or later.
+https://commons.wikimedia.org/wiki/File:RCA_XL-100_20110627.jpg
+https://creativecommons.org/licenses/by-sa/3.0/
+
+US monitor: Amdek Color-I, photographed by Will Scullin, CC BY 2.0.
+https://www.flickr.com/photos/93278581@N00/5701370626
+https://creativecommons.org/licenses/by/2.0/
+
+Display photographs are cropped, perspective-corrected and composited. Active source programmes are removed for the emulator raster. The Color-I fascia is neutralised to reduce the cast of the room lighting. Each set's photographed front controls determine the hotspots. The combined pull-on/volume control uses click for power and drag or scroll for volume.
+
+Drive sizing references
+https://www.digitalgamemuseum.org/collection/items/show/1875
+https://www.atarimania.com/documents/Atari_DOS_XE_XF551_Disk_Drive_Owners_Manual.pdf#page=130

@@ -188,7 +188,7 @@ try {
                 image.left + x * image.width / photo.naturalWidth,
                 image.top + y * image.height / photo.naturalHeight,
               )?.textContent;
-              return [keyAt(1142, 717), keyAt(1102, 690)];
+              return [keyAt(2284, 1434), keyAt(2204, 1380)];
             });
             assert.deepEqual(landmarks, ["Return", "Backspace"],
               "The two photographed legends have independent key targets");
@@ -325,12 +325,18 @@ try {
           .locator("#dials [data-motion=turn],#dials [data-motion=slide]")
           .first();
         if (await dial.count()) {
+          const isPower = await dial.getAttribute("data-control") === "volume";
           const before = await dial.screenshot();
           await dial.click();
           assert.ok(
             !before.equals(await dial.screenshot()),
             path + " dial motion",
           );
+          if (isPower) {
+            assert.ok(await page.locator("#tube.standby").count());
+            await dial.click();
+            assert.equal(await page.locator("#tube.standby").count(), 0);
+          }
         }
         const power = page.locator("#dials [data-control=standby]");
         if (await power.count()) {

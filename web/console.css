@@ -564,3 +564,9 @@ main :is(#keyboard, #consoleKeys) button::after {
 main:has(#stage[data-scene^="130xe-"]) #keyboard {
   z-index: 1;
 }
+
+/* Pull switches and tuning retain their photographed face in both positions. */
+.dial[data-control="volume"][aria-pressed="false"]::after {
+  filter: brightness(.65);
+  transform: scale(.89);
+}

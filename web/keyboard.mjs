@@ -118,13 +118,14 @@ export function createKeyboard(acceptsInput) {
           const c = virtualShift
             ? shifted[label] || label
             : label.toLowerCase();
-          const code =
-            c === "Clear" ? 0x76 : c === "Insert" ? 0x77 : rawKey[label] || 0;
+          const editing = virtualShift ? { Backspace: 0x74, Tab: 0x6c, Caps: 0x7c } : {};
+          const code = editing[label] || (
+            c === "Clear" ? 0x76 : c === "Insert" ? 0x77 : rawKey[label] || 0);
           if (label === "Break") interruptProgram();
           else
             typed.push(
               [
-                plain[label] || (c.length === 1 ? c.charCodeAt(0) : 0),
+                code ? 0 : plain[label] || (c.length === 1 ? c.charCodeAt(0) : 0),
                 code,
                 Number(Boolean(virtualCtrl)),
               ],
