@@ -132,6 +132,8 @@ try {
           "-" +
           (television ? "tv" : "monitor") +
           ".webp";
+        const revision = await page.locator('meta[name="player-revision"]').getAttribute("content");
+        const photoPath = path + "?revision=" + encodeURIComponent(revision);
         await page.waitForFunction((path) => {
           const image = document.getElementById("scene");
           return (
@@ -139,7 +141,7 @@ try {
             image.complete &&
             image.naturalWidth > 0
           );
-        }, path);
+        }, photoPath);
         const mapped = await page
           .locator("#keyboard button")
           .evaluateAll(
@@ -148,7 +150,7 @@ try {
                 .length,
           );
         assert.equal(mapped, 57, path + " physical typing keys including both Shift keys");
-        assert.equal(await page.locator("#keyPhoto").getAttribute("src"), path);
+        assert.equal(await page.locator("#keyPhoto").getAttribute("src"), photoPath);
         await page.locator("#panel form button").click();
         const expected = await page.evaluate(async (path) => {
           const maps = await (
@@ -178,6 +180,19 @@ try {
             expected,
             path + " mapped key count",
           );
+          // Compare the photographed inventory with the physical model. A duplicate
+          // Backspace or Help cannot stand in for a missing key of the same size.
+          const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+          const numbers = "0123456789".split("");
+          const punctuation = ["<", ">", "-", "=", ";", "+", "*", ",", ".", "/"];
+          const typingKeys = [
+            ...letters, ...numbers, ...punctuation, "Esc", "Tab", "Ctrl", "Caps",
+            "Shift", "Shift", "Space", "Return", "Inverse", "Backspace", "Break",
+          ];
+          const switches = ["Reset", "Option", "Select", "Start"];
+          if (model !== "800") switches.push("Help");
+          assert.deepEqual((await caps.allTextContents()).sort(),
+            [...typingKeys, ...switches].sort(), path + " key inventory");
           if (path.endsWith("130xe-ntsc-monitor.webp")) {
             const enter = caps.filter({ hasText: /^Return$/ });
             assert.equal(await enter.count(), 1, "Single-row XE Return");

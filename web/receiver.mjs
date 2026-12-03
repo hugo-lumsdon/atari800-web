@@ -394,7 +394,9 @@ export function createReceiver(mapPhotoKeys) {
     const cub = id.endsWith("pal-monitor");
     el("cubPower").hidden = !cub;
     if (cub) place(el("standbyLamp"), controls[id].displayLamp);
-    photo.src = "backgrounds/" + id + ".webp";
+    // A cached photograph must always match the polygons shipped in this release.
+    const revision = document.querySelector('meta[name="player-revision"]').content;
+    photo.src = "backgrounds/" + id + ".webp?revision=" + encodeURIComponent(revision);
     photo.alt =
       el("machine").selectedOptions[0].textContent +
       " · " +
