@@ -49,3 +49,6 @@ Display photographs are cropped, perspective-corrected and composited. Active so
 Drive sizing references
 https://www.digitalgamemuseum.org/collection/items/show/1875
 https://www.atarimania.com/documents/Atari_DOS_XE_XF551_Disk_Drive_Owners_Manual.pdf#page=130
+
+The computer case is the scale reference on the desk. The 810 is 9 inches wide and 4.5 inches high, the 1050 is 7.4 inches wide and 3.5 inches high, and the XF551 is 190 mm wide and 70 mm high. Perspective and the positions of the props in the studio scenes are reconstructed.
+https://www.atarimania.com/8bit/files/Atari_DOS_2.5%20_1050_Disk_Drive_Owners_Manual.pdf#page=151

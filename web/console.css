@@ -286,6 +286,13 @@ main:not([data-view="room"]) #keyboard {
   overflow: hidden;
 }
 #keyScene,
+/* Keep the stationary photograph independently composited. Promoting a moving
+   cap must not resample the background or the edges of neighbouring keys. */
+#scene,
+#keyPhoto {
+  transform: translateZ(0);
+}
+
 #keyPhoto {
   position: absolute;
 }
