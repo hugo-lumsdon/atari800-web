@@ -257,7 +257,7 @@ main:not([data-view="room"]) #keyboard {
   z-index: 8;
   top: 60%;
   left: 5%;
-  width: min(960px, 95vw, 145dvh);
+  width: min(680px, 95vw, 130dvh);
   border: 1px solid #655e53;
   background: #252321;
   border-radius: 6px;
@@ -285,13 +285,6 @@ main:not([data-view="room"]) #keyboard {
   position: relative;
   overflow: hidden;
 }
-/* Keep the stationary photograph independently composited. Promoting a moving
-   cap must not resample the background or the edges of neighbouring keys. */
-#scene,
-#keyPhoto {
-  transform: translateZ(0);
-}
-
 #keyScene,
 #keyPhoto {
   position: absolute;
@@ -570,10 +563,4 @@ main :is(#keyboard, #consoleKeys) button::after {
    lip must not intercept the letter keys where their silhouettes meet. */
 main:has(#stage[data-scene^="130xe-"]) #keyboard {
   z-index: 1;
-}
-
-/* Pull switches and tuning retain their photographed face in both positions. */
-.dial[data-control="volume"][aria-pressed="false"]::after {
-  filter: brightness(.65);
-  transform: scale(.89);
 }

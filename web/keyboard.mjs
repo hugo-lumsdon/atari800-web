@@ -118,14 +118,13 @@ export function createKeyboard(acceptsInput) {
           const c = virtualShift
             ? shifted[label] || label
             : label.toLowerCase();
-          const editing = virtualShift ? { Backspace: 0x74, Tab: 0x6c, Caps: 0x7c } : {};
-          const code = editing[label] || (
-            c === "Clear" ? 0x76 : c === "Insert" ? 0x77 : rawKey[label] || 0);
+          const code =
+            c === "Clear" ? 0x76 : c === "Insert" ? 0x77 : rawKey[label] || 0;
           if (label === "Break") interruptProgram();
           else
             typed.push(
               [
-                code ? 0 : plain[label] || (c.length === 1 ? c.charCodeAt(0) : 0),
+                plain[label] || (c.length === 1 ? c.charCodeAt(0) : 0),
                 code,
                 Number(Boolean(virtualCtrl)),
               ],
@@ -176,7 +175,6 @@ export function createKeyboard(acceptsInput) {
         key.onclick = template.onclick;
         keyboard.append(key);
       }
-      key.title = ({ Esc: "Escape", Ctrl: "Control", Caps: "Caps", Space: "Space bar" })[name] || name;
       // The next row occludes the key skirt. Stop at that row in this photo.
       const x = (points[0][0] + points[1][0]) / 2;
       const rim = Math.max(points[2][1], points[3][1]);

@@ -1,86 +1,87 @@
 {
   "800-pal-tv": {
     "native_size": [
-      3344,
-      1882
+      1672,
+      941
     ],
     "file": "800-pal-tv.webp"
   },
   "800-pal-monitor": {
     "native_size": [
-      3344,
-      1882
+      1672,
+      941
     ],
     "file": "800-pal-monitor.webp"
   },
   "800-ntsc-tv": {
     "native_size": [
-      3344,
-      1882
+      1672,
+      941
     ],
     "file": "800-ntsc-tv.webp"
   },
   "800xl-pal-tv": {
     "native_size": [
-      3344,
-      1882
+      1672,
+      941
     ],
     "file": "800xl-pal-tv.webp"
   },
   "800xl-pal-monitor": {
     "native_size": [
-      3344,
-      1882
+      1672,
+      941
     ],
     "file": "800xl-pal-monitor.webp"
   },
   "800xl-ntsc-tv": {
     "native_size": [
-      3344,
-      1882
+      1672,
+      941
     ],
     "file": "800xl-ntsc-tv.webp"
   },
   "800xl-ntsc-monitor": {
     "native_size": [
-      3344,
-      1882
+      1672,
+      941
     ],
     "file": "800xl-ntsc-monitor.webp"
   },
   "130xe-pal-tv": {
     "native_size": [
-      3072,
-      2048
+      1536,
+      1024
     ],
     "file": "130xe-pal-tv.webp"
   },
   "130xe-pal-monitor": {
     "native_size": [
-      3344,
-      1882
+      1672,
+      941
     ],
     "file": "130xe-pal-monitor.webp"
   },
   "130xe-ntsc-tv": {
     "native_size": [
-      3344,
-      1882
+      1672,
+      941
     ],
     "file": "130xe-ntsc-tv.webp"
   },
   "130xe-ntsc-monitor": {
     "native_size": [
-      3344,
-      1882
+      1672,
+      941
     ],
     "file": "130xe-ntsc-monitor.webp"
   },
   "800-ntsc-monitor": {
     "native_size": [
-      3344,
-      1882
+      1672,
+      941
     ],
-    "file": "800-ntsc-monitor.webp"
+    "file": "800-ntsc-monitor.webp",
+    "draft_contact_sheet_crop": true
   }
 }
