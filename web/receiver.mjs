@@ -114,7 +114,8 @@ export function createReceiver(mapPhotoKeys) {
     };
 
     dial.onclick = (e) => {
-      if (!dragged || !e.detail)
+      if (dial.dataset.pullPower && (!dragged || !e.detail)) switchReceiver();
+      else if (!dragged || !e.detail)
         update(
           Number(input.value) >= Number(input.max)
             ? Number(input.min)
@@ -369,7 +370,7 @@ export function createReceiver(mapPhotoKeys) {
     const off = tube.classList.contains("standby");
     const lamp = el("standbyLamp");
     lamp.hidden = !off || !lamps[stage.dataset.scene];
-    for (const button of el("dials").querySelectorAll("[data-control=standby]"))
+    for (const button of el("dials").querySelectorAll("[data-control=standby], [data-pull-power]"))
       button.setAttribute("aria-pressed", String(off));
   }
 
@@ -390,7 +391,8 @@ export function createReceiver(mapPhotoKeys) {
       photo = el("scene");
     stage.dataset.scene = id;
     if (lamps[id]) place(el("standbyLamp"), lamps[id]);
-    photo.src = "backgrounds/" + id + ".webp";
+    const url = "backgrounds/" + id + ".webp";
+    photo.src = controls[id].photoVersion ? url + "?v=" + controls[id].photoVersion : url;
     photo.alt =
       el("machine").selectedOptions[0].textContent +
       " · " +
@@ -428,7 +430,7 @@ export function createReceiver(mapPhotoKeys) {
         "%",
     );
     const map = controls[id];
-    if (!map.dials.some(([control]) => control === "standby")) {
+    if (!map.pullPower && !map.dials.some(([control]) => control === "standby")) {
       tube.classList.remove("standby");
     }
     mapPhotoKeys(map.keys);
@@ -465,7 +467,12 @@ export function createReceiver(mapPhotoKeys) {
           contrast: "Contrast",
           colour: "Colour",
         }[target];
-        dial.setAttribute("aria-label", label);
+        if (map.pullPower && target === "volume") {
+          dial.dataset.pullPower = "true";
+          dial.setAttribute("aria-label", "Power (press) and volume (drag or scroll)");
+        } else {
+          dial.setAttribute("aria-label", label);
+        }
         placeOutline(dial, points);
         dial.style.borderRadius = "0";
         dial.onclick = () => {

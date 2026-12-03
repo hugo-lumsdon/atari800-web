@@ -132,6 +132,8 @@ try {
           "-" +
           (television ? "tv" : "monitor") +
           ".webp";
+        const rcaScene = path.endsWith("/130xe-ntsc-tv.webp");
+        const photoPath = rcaScene ? path + "?v=2" : path;
         await page.waitForFunction((path) => {
           const image = document.getElementById("scene");
           return (
@@ -139,7 +141,7 @@ try {
             image.complete &&
             image.naturalWidth > 0
           );
-        }, path);
+        }, photoPath);
         const mapped = await page
           .locator("#keyboard button")
           .evaluateAll(
@@ -148,7 +150,7 @@ try {
                 .length,
           );
         assert.ok(mapped > 45);
-        assert.equal(await page.locator("#keyPhoto").getAttribute("src"), path);
+        assert.equal(await page.locator("#keyPhoto").getAttribute("src"), photoPath);
         await page.locator("#panel form button").click();
         const expected = await page.evaluate(async (path) => {
           const maps = await (
@@ -178,6 +180,15 @@ try {
             expected,
             path + " mapped key count",
           );
+          if (rcaScene) {
+            const labels = await caps.allTextContents();
+            const physical = (
+              "Esc 1 2 3 4 5 6 7 8 9 0 < > Backspace Break " +
+              "Tab Q W E R T Y U I O P - = Return Ctrl A S D F G H J K L ; + * Caps " +
+              "Shift Z X C V B N M , . / Shift Inverse Space Help Start Select Option Reset"
+            ).split(" ");
+            assert.deepEqual(labels.sort(), physical.sort(), root + " 130XE key inventory");
+          }
           if (path.endsWith("130xe-ntsc-monitor.webp")) {
             const enter = caps.filter({ hasText: /^Return$/ });
             assert.equal(await enter.count(), 1, "Single-row XE Return");
@@ -321,10 +332,27 @@ try {
           }
           console.log(path, root, expected, "keys passed");
         }
+        if (rcaScene) {
+          const volume = page.locator("#dials [data-pull-power]");
+          await volume.click();
+          assert.ok(await page.locator("#tube.standby").count());
+          await volume.click();
+          const previous = Number(await page.locator("#volume").inputValue());
+          await volume.hover();
+          await page.mouse.wheel(0, previous > 0 ? 100 : -100);
+          await page.waitForFunction(old => Number(document.getElementById("volume").value) !== old, previous);
+          for (const tuner of await page.locator('#dials [data-control="tune"]').all()) {
+            await tuner.click();
+            assert.equal(await tuner.getAttribute("data-angle"), "30");
+          }
+          const chooser = page.waitForEvent("filechooser");
+          await page.locator("#drive").click();
+          await chooser;
+        }
         const dial = page
           .locator("#dials [data-motion=turn],#dials [data-motion=slide]")
           .first();
-        if (await dial.count()) {
+        if (!rcaScene && await dial.count()) {
           const before = await dial.screenshot();
           await dial.click();
           assert.ok(

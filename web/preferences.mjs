@@ -10,6 +10,9 @@ export function restorePreferences(refreshMemory) {
   } catch {
     saved = {};
   }
+  if (new URL(location.href).searchParams.get("scene") === "130xe-ntsc-tv") {
+    Object.assign(saved, { machine: "xe", video: "ntsc", scan: true, view: "room", keyboardOpen: false });
+  }
   for (const id of fields) {
     const control = field(id);
     const value = saved[id];

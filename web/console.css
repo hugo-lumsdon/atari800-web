@@ -564,3 +564,9 @@ main :is(#keyboard, #consoleKeys) button::after {
 main:has(#stage[data-scene^="130xe-"]) #keyboard {
   z-index: 1;
 }
+
+/* Keep the stationary XE photograph on its own layer while a slanted cap moves. */
+#stage[data-scene="130xe-ntsc-tv"] #scene,
+main:has(#stage[data-scene="130xe-ntsc-tv"]) #keyPhoto {
+  transform: translateZ(0);
+}
