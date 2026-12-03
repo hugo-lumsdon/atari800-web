@@ -2,7 +2,23 @@ import { el, canvas, panel, consoleKeys } from "./elements.mjs";
 import { createKeyboard } from "./keyboard.mjs";
 import { createReceiver } from "./receiver.mjs";
 import { restorePreferences } from "./preferences.mjs";
+import { loadSceneCatalog } from "./photo-scene.mjs";
+import { identifyMedia, cartridgeBytes } from "./media.mjs";
+import { createRoomEditor } from "./room-editor.mjs";
 import createEmulator from "./atari800.mjs";
+
+let currentEmulator;
+let driveEnabled = true;
+let receiverAudible = true;
+let refreshAudioLevel = () => {};
+document.addEventListener("receiversignal", (event) => {
+  receiverAudible = event.detail;
+  refreshAudioLevel();
+});
+document.addEventListener("drivepower", (event) => {
+  driveEnabled = event.detail;
+  if (currentEmulator) currentEmulator._drive_power(Number(driveEnabled));
+});
 
 const context = canvas.getContext("2d");
 const image = context.createImageData(canvas.width, canvas.height);
@@ -19,17 +35,38 @@ const models = {
     [1088, 5],
   ],
   800: [[48, 2]],
+  5200: [[16, 6]],
 };
 let playing = false,
   paused = false,
   frameId,
   audio,
   config,
-  controls;
+  scenes;
 const keyboard = createKeyboard(() => playing && !paused);
-const refreshReceiver = createReceiver(keyboard.mapPhotoKeys);
-const displayStyle = () => refreshReceiver(controls);
-el("video").onchange = displayStyle;
+el("controllerStart").onclick = () => {
+  panel.close();
+  keyboard.pressControllerKey(0x39);
+};
+const room = createRoomEditor({
+  refresh: () => scenes && displayStyle(),
+  preview: (custom) => {
+    const id = el("stage").dataset.scene;
+    if (id && scenes) refreshReceiver.preview(scenes.resolve(id, custom));
+  },
+  notice: (message) => notice(message),
+});
+const refreshReceiver = createReceiver(
+  keyboard.mapPhotoKeys,
+  () => room.current,
+);
+document.addEventListener("layoutedit", keyboard.clearInput);
+const displayStyle = () =>
+  refreshReceiver(scenes).catch((error) => notice(error.message));
+el("video").onchange = () => {
+  if (el("machine").value === "5200") el("video").value = "ntsc";
+  return displayStyle();
+};
 el("about").onclick = () => el("credits").showModal();
 panel.addEventListener("close", () => {
   if (playing && !paused) canvas.focus();
@@ -47,10 +84,13 @@ for (const type of ["dragenter", "dragover", "drop"]) {
   });
 }
 
-function mediaType(bytes) {
-  if (bytes.length >= 16 && bytes[0] === 0x96 && bytes[1] === 0x02) return 1;
-  if (bytes.length >= 6 && bytes[0] === 255 && bytes[1] === 255) return 2;
-  throw new Error("Choose an Atari executable (XEX) or an ATR disk image.");
+function mediaType(bytes, selected) {
+  return identifyMedia(
+    bytes,
+    selected?.name || "",
+    selected?.size || bytes.length,
+    el("machine").value,
+  ).type;
 }
 const workstation = document.querySelector("main");
 workstation.ondragover = (event) => {
@@ -60,11 +100,14 @@ workstation.ondrop = async (event) => {
   event.preventDefault();
   const files = event.dataTransfer.files;
   if (files.length !== 1)
-    return notice("Drop one Atari executable or disk image.");
+    return notice("Drop one Atari executable, disk image or cartridge.");
   if (booting) return notice("The computer is starting.");
   const droppedFile = files[0];
   try {
-    mediaType(new Uint8Array(await droppedFile.slice(0, 16).arrayBuffer()));
+    mediaType(
+      new Uint8Array(await droppedFile.slice(0, 16).arrayBuffer()),
+      droppedFile,
+    );
   } catch (error) {
     return notice(error.message);
   }
@@ -81,6 +124,9 @@ workstation.ondrop = async (event) => {
 const drivePicker = document.createElement("input");
 drivePicker.type = "file";
 drivePicker.accept = file.accept;
+el("cartridgeSlot").onclick = () => {
+  if (!booting) drivePicker.click();
+};
 el("drive").onclick = () => {
   if (!booting) drivePicker.click();
 };
@@ -89,7 +135,10 @@ drivePicker.onchange = async () => {
   drivePicker.value = "";
   if (!selected) return;
   try {
-    mediaType(new Uint8Array(await selected.slice(0, 16).arrayBuffer()));
+    mediaType(
+      new Uint8Array(await selected.slice(0, 16).arrayBuffer()),
+      selected,
+    );
     launchMedia(selected);
   } catch (error) {
     notice(error.message);
@@ -122,7 +171,9 @@ chooser.onchange = async () => {
     if (bytes.length <= 512 * 1024) {
       let raw = "";
       for (const byte of bytes) raw += String.fromCharCode(byte);
-      try { localStorage.setItem(robotKey, btoa(raw)); } catch {}
+      try {
+        localStorage.setItem(robotKey, btoa(raw));
+      } catch {}
     }
     launchMedia(selected);
   } catch (error) {
@@ -200,8 +251,27 @@ el("record").onclick = () => {
   }
 };
 
+function machineConstraints() {
+  const consoleMode = el("machine").value === "5200";
+  el("video").disabled = consoleMode;
+  el("basic").disabled = consoleMode;
+  el("inputMode").disabled = consoleMode;
+  el("controllerStart").hidden = !consoleMode;
+  el("inputHelp").textContent = consoleMode
+    ? "5200: Enter/F4 starts; P/F3 pauses; F5 resets. Digits and * / # use the keypad."
+    : "PC arrows move the Atari cursor. Pause/Break or F7 interrupts BASIC.";
+  el("mapping").textContent = consoleMode
+    ? "Arrows control direction, Space is lower fire, X is upper fire. Drag the photographed stick for direction."
+    : "Joystick mode uses the arrows for direction and Space to fire.";
+  if (consoleMode) {
+    el("video").value = "ntsc";
+    el("inputMode").value = "joystick";
+  }
+}
+
 function memoryOptions() {
   const model = el("machine").value;
+  machineConstraints();
   displayStyle();
   for (const badge of document.querySelectorAll(".modelbadge"))
     badge.textContent = el("machine").selectedOptions[0].textContent.replace(
@@ -249,6 +319,19 @@ el("pause").onclick = async () => {
   }
 };
 
+el("consolePower").onclick = async () => {
+  if (booting) return;
+  const power = el("consolePower");
+  if (power.getAttribute("aria-pressed") === "true" && playing) {
+    if (!paused) await el("pause").onclick();
+    power.setAttribute("aria-pressed", "false");
+    document.getElementById("tube").classList.add("machine-off");
+    status.textContent = "Console off";
+  } else {
+    await button.onclick();
+  }
+};
+
 async function load(url, json = false) {
   const response = await fetch(url);
   if (!response.ok) throw new Error("Could not load " + url);
@@ -285,19 +368,43 @@ button.onclick = async () => {
         ? await load(config.disk)
         : null;
     const emu = await createEmulator();
-    const bytesToBoot = disk && new Uint8Array(disk);
-    const media = bytesToBoot ? mediaType(bytesToBoot) : 0;
+    let bytesToBoot = disk && new Uint8Array(disk);
+    const descriptor = bytesToBoot
+      ? identifyMedia(
+          bytesToBoot,
+          file.files[0]?.name || config.disk || "",
+          bytesToBoot.length,
+          el("machine").value,
+        )
+      : { type: 0 };
+    if (descriptor.machine && descriptor.machine !== el("machine").value) {
+      el("machine").value = descriptor.machine;
+      memoryOptions();
+    }
+    if (descriptor.type === 3)
+      bytesToBoot = cartridgeBytes(bytesToBoot, descriptor);
+    if (el("machine").value === "5200" && [1, 2].includes(descriptor.type)) {
+      el("machine").value = "xl";
+      memoryOptions();
+    }
+    const media = descriptor.type;
     if (media)
-      emu.FS.writeFile(media === 2 ? "/boot.xex" : "/boot.atr", bytesToBoot);
+      emu.FS.writeFile(
+        { 1: "/boot.atr", 2: "/boot.xex", 3: "/boot.car" }[media],
+        bytesToBoot,
+      );
     if (
       !emu._boot(
         Number(el("memory").value),
         el("video").value === "pal",
         media,
-        el("basic").value === "auto" ? !disk : el("basic").value === "on",
+        el("machine").value !== "5200" &&
+          (el("basic").value === "auto" ? !disk : el("basic").value === "on"),
       )
     )
       throw new Error("Atari800 failed to initialise");
+    currentEmulator = emu;
+    if (!driveEnabled) emu._drive_power(0);
     const palette = emu._palette() >>> 2;
     const screen = emu._libatari800_get_screen_ptr();
     const channels = emu._libatari800_get_num_sound_channels();
@@ -317,8 +424,10 @@ button.onclick = async () => {
     }
 
     function setVolume() {
-      gain.gain.value = Number(el("volume").value) / 100;
+      gain.gain.value =
+        (Number(el("volume").value) / 100) * Number(receiverAudible);
     }
+    refreshAudioLevel = setVolume;
     el("volume").oninput = setVolume;
     setVolume();
 
@@ -392,8 +501,11 @@ button.onclick = async () => {
     el("shot").disabled = false;
     el("record").disabled = !canRecord;
     status.textContent = "Running";
+    el("consolePower").setAttribute("aria-pressed", "true");
+    document.getElementById("tube").classList.remove("machine-off");
     consoleKeys.disabled = button.disabled = el("pause").disabled = false;
     for (const field of hardware) field.disabled = false;
+    machineConstraints();
     button.textContent = "Restart with settings";
     document.querySelector(".idle").hidden = true;
     if (panel.open) panel.close();
@@ -410,14 +522,14 @@ button.onclick = async () => {
 };
 
 try {
-  [config, controls] = await Promise.all([
+  [config, scenes] = await Promise.all([
     load("./player.json", true),
-    load(
-      "./controls.json?revision=" +
-        document.querySelector('meta[name="player-revision"]').content,
-      true,
+    loadSceneCatalog(
+      load,
+      document.querySelector('meta[name="player-revision"]').content,
     ),
   ]);
+  await room.ready;
   if (!(config.machine in models) || !["pal", "ntsc"].includes(config.video))
     throw new Error("Invalid player configuration");
   el("machine").value = config.machine;

@@ -27,19 +27,50 @@ export async function checkBasicBreak(page) {
   await page.locator("#tube").click({ button: "right" });
   await page.locator("#drawer").click();
   assert.ok(await screen.evaluate((node) => document.activeElement === node));
-  const cap = (name) => page.locator("#keyScene #keyboard").getByRole("button", { name, exact: true });
+  const cap = (name) =>
+    page
+      .locator("#keyScene #keyboard")
+      .getByRole("button", { name, exact: true });
   await page.keyboard.down("u");
   assert.ok(await cap("U").evaluate((node) => node.classList.contains("down")));
   await page.keyboard.up("u");
   await page.keyboard.press("Backspace");
+  // Exercise the photographed keyboard's electrical matrix, including the
+  // Shift+Delete line action that an ASCII-only implementation loses.
+  await page.keyboard.type("this line must be deleted", { delay: 35 });
+  await cap("Shift").first().click();
+  await cap("Backspace").click();
+  for (const name of "POKE 712,70".split("")) {
+    await cap(name === " " ? "Space" : name).click();
+    await delay(45);
+  }
+  await cap("Return").click();
+  await delay(300);
+  const photographed = await page.evaluate(border);
+  await line("poke 712,198");
+  assert.notEqual(await page.evaluate(border), photographed);
+  await line("poke 712,70");
+  assert.equal(
+    await page.evaluate(border),
+    photographed,
+    "Photo key actions executed a real BASIC command",
+  );
   await page.keyboard.type("poke 712,190", { delay: 60 });
   for (const [arrow, legend] of [
-    ["ArrowUp", "-"], ["ArrowDown", "="], ["ArrowLeft", "+"], ["ArrowRight", "*"], ["ArrowLeft", "+"],
+    ["ArrowUp", "-"],
+    ["ArrowDown", "="],
+    ["ArrowLeft", "+"],
+    ["ArrowRight", "*"],
+    ["ArrowLeft", "+"],
   ]) {
     await page.keyboard.down(arrow);
     if (await cap(legend).count())
-      assert.ok(await cap(legend).evaluate((node) => node.classList.contains("down")));
-    assert.ok(await cap("Ctrl").evaluate((node) => node.classList.contains("down")));
+      assert.ok(
+        await cap(legend).evaluate((node) => node.classList.contains("down")),
+      );
+    assert.ok(
+      await cap("Ctrl").evaluate((node) => node.classList.contains("down")),
+    );
     await page.keyboard.up(arrow);
     await delay(80);
   }

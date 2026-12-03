@@ -1,4 +1,9 @@
 .cache/
 dist/
-node_modules/
+node_modules
 *.tgz
+
+# Rebuilt from the licensed source photos and trace data.
+artwork/equipment/cutouts/
+artwork/equipment/previews/
+artwork/equipment/preview-*.json

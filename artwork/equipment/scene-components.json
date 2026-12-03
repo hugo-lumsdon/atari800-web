@@ -1,0 +1,118 @@
+{
+  "status": "Real photographic component registry; shared placements and model-local controls.",
+  "canvas": [
+    1672,
+    941
+  ],
+  "models": {
+    "800": {
+      "computer": "atari-800.jpg",
+      "drive": "atari-810-frontal.jpg",
+      "joystick": "atari-cx40-angled.jpg"
+    },
+    "800xl": {
+      "computer": "atari-800xl.jpg",
+      "drive": "atari-1050-frontal.jpg",
+      "joystick": "atari-cx40-angled.jpg"
+    },
+    "130xe": {
+      "computer": "atari-130xe.png",
+      "drive": "atari-1050-frontal.jpg",
+      "joystick": "atari-xe-joystick.jpg"
+    },
+    "5200": {
+      "cable": "atari-5200-cable.jpg",
+      "console": "atari-5200.png",
+      "controller": "atari-5200-controller.jpg"
+    }
+  },
+  "scenes": {
+    "800-pal-tv": {
+      "model": "800",
+      "region": "PAL",
+      "displayType": "tv",
+      "display": "pye-ct205-pal-tv.jpg"
+    },
+    "800-pal-monitor": {
+      "model": "800",
+      "region": "PAL",
+      "displayType": "monitor",
+      "display": "barco-ctvm2-51.jpg"
+    },
+    "800-ntsc-tv": {
+      "model": "800",
+      "region": "NTSC",
+      "displayType": "tv",
+      "display": "sony-cvm-1225.jpg"
+    },
+    "800-ntsc-monitor": {
+      "model": "800",
+      "region": "NTSC",
+      "displayType": "monitor",
+      "display": "sony-cvm-1225.jpg"
+    },
+    "800xl-pal-tv": {
+      "model": "800xl",
+      "region": "PAL",
+      "displayType": "tv",
+      "display": "pye-ct205-pal-tv.jpg"
+    },
+    "800xl-pal-monitor": {
+      "model": "800xl",
+      "region": "PAL",
+      "displayType": "monitor",
+      "display": "barco-ctvm2-51.jpg"
+    },
+    "800xl-ntsc-tv": {
+      "model": "800xl",
+      "region": "NTSC",
+      "displayType": "tv",
+      "display": "rca-xl100-emr350e.jpg"
+    },
+    "800xl-ntsc-monitor": {
+      "model": "800xl",
+      "region": "NTSC",
+      "displayType": "monitor",
+      "display": "sony-cvm-1225.jpg"
+    },
+    "130xe-pal-tv": {
+      "model": "130xe",
+      "region": "PAL",
+      "displayType": "tv",
+      "display": "pye-ct205-pal-tv.jpg"
+    },
+    "130xe-pal-monitor": {
+      "model": "130xe",
+      "region": "PAL",
+      "displayType": "monitor",
+      "display": "barco-ctvm2-51.jpg"
+    },
+    "130xe-ntsc-tv": {
+      "model": "130xe",
+      "region": "NTSC",
+      "displayType": "tv",
+      "period": "1987 or later",
+      "display": "rca-xl100-emr350e.jpg"
+    },
+    "130xe-ntsc-monitor": {
+      "model": "130xe",
+      "region": "NTSC",
+      "displayType": "monitor",
+      "display": "sony-cvm-1225.jpg"
+    },
+    "5200-ntsc-tv": {
+      "model": "5200",
+      "region": "NTSC",
+      "displayType": "tv",
+      "signalInput": "input-tv",
+      "display": "sony-cvm-1225.jpg"
+    },
+    "5200-ntsc-monitor": {
+      "model": "5200",
+      "region": "NTSC",
+      "displayType": "monitor",
+      "signalInput": "input-tv",
+      "display": "sony-cvm-1225.jpg"
+    }
+  }
+}
