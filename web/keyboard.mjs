@@ -175,6 +175,7 @@ export function createKeyboard(acceptsInput) {
         key.onclick = template.onclick;
         keyboard.append(key);
       }
+      key.title = ({ Esc: "Escape", Ctrl: "Control", Caps: "Caps", Space: "Space bar" })[name] || name;
       // The next row occludes the key skirt. Stop at that row in this photo.
       const x = (points[0][0] + points[1][0]) / 2;
       const rim = Math.max(points[2][1], points[3][1]);

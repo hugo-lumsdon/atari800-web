@@ -147,7 +147,7 @@ try {
               keys.filter((key) => key.style.clipPath.startsWith("polygon("))
                 .length,
           );
-        assert.ok(mapped > 45);
+        assert.equal(mapped, 57, path + " physical typing keys including both Shift keys");
         assert.equal(await page.locator("#keyPhoto").getAttribute("src"), path);
         await page.locator("#panel form button").click();
         const expected = await page.evaluate(async (path) => {
@@ -188,7 +188,7 @@ try {
                 image.left + x * image.width / photo.naturalWidth,
                 image.top + y * image.height / photo.naturalHeight,
               )?.textContent;
-              return [keyAt(1148, 732), keyAt(1145, 707)];
+              return [keyAt(1142, 717), keyAt(1102, 690)];
             });
             assert.deepEqual(landmarks, ["Return", "Backspace"],
               "The two photographed legends have independent key targets");
