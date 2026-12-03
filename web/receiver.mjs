@@ -440,14 +440,16 @@ export function createReceiver(mapPhotoKeys) {
     mapPhotoKeys(map.keys);
     const crop = el("keyCrop"),
       detail = el("keyScene");
-    // Use the traced caps as the source of truth, including extra photographed switches.
+    // XL console legends are printed on the case to the right of the chrome keys.
+    // Include that strip and the Space skirt in the photographed keyboard drawer.
     const points = map.keys.flatMap(([, outline]) => outline);
     const xs = points.map(([x]) => x),
       ys = points.map(([, y]) => y);
     const cx = Math.min(...xs) - 5,
       cy = Math.min(...ys) - 4;
-    const cw = Math.max(...xs) - cx + 5,
-      ch = Math.max(...ys) - cy + 4;
+    const rightMargin = model === "xl" ? switches[2] + 3 : 5;
+    const cw = Math.max(...xs) - cx + rightMargin,
+      ch = Math.max(...ys) - cy + 7;
     crop.style.aspectRatio = String((ratio * (cw / 330)) / (ch / 305));
     Object.assign(detail.style, {
       width: (330 / cw) * 100 + "%",

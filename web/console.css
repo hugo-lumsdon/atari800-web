@@ -257,7 +257,7 @@ main:not([data-view="room"]) #keyboard {
   z-index: 8;
   top: 60%;
   left: 5%;
-  width: min(680px, 95vw, 130dvh);
+  width: min(960px, 95vw, 145dvh);
   border: 1px solid #655e53;
   background: #252321;
   border-radius: 6px;
