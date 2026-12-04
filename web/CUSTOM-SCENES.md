@@ -1,51 +1,23 @@
-# Hardware scenes for Atari800 Web
+# Give Atari800 your own room
 
-Equipment and rooms are separate assets. The real source photographs, physical
-faces, key tops and controls are calibrated once per model in
-`artwork/separation/review.json` and `key-atlas.json`. Each of the twelve scenes
-provides the placement of those faces in the original room composition.
+Give your AI coding assistant this guide, a photograph you have permission to share, and the scene you want to replace. A scene includes the whole room, computer, receiver and drive. You can change one scene independently.
 
-Do not generate or paint replacement hardware, key legends or front panels.
-Use a real, appropriately licensed photograph. Identify the precise model, era,
-region, inputs and controls before adding it. Record author, original URL,
-licence and any modifications. See `HARDWARE-PHOTOS.md`.
+> Replace the background in the 130XE PAL TV scene with my photograph. Keep the emulator boot and input behaviour. Trace the visible screen, key faces, console switches, knobs, badge and disk slot. Verify both the whole-room and draggable keyboard views. Show me a screenshot and flag any control my photograph obscures.
 
-## Rebuild the browser assets
+## Choose the photograph
 
-From the repository root, run:
+A sharp, nearly front-facing receiver and unobstructed keyboard work best. The screen overlay is rectangular. Strong perspective or a tilted screen requires perspective correction before measuring. Preserve the whole keyboard, including the space bar and console keys. For a background-only replacement, mask the hardware and keep its position, dimensions and crop identical. For a different TV, remap its glass, power switch and knobs.
 
-```sh
-go run tools/export-hardware.go
-node artwork/separation/verify.mjs
-bash build.sh
-```
+## Replace and calibrate
 
-Only the artwork export needs Go. The checked-in browser photographs and JSON
-are already exported; the normal emulator build needs no image-processing SDK.
+1. In the **atari800-web** repository choose an existing file in `web/backgrounds/`. The filename is MODEL-STANDARD-DISPLAY.webp. Models are `800`, `800xl` and `130xe`; standards are `pal` and `ntsc`; display types are `tv` (scanlines on) and `monitor` (off). Keep the filename so existing settings select the replacement. Record the actual dimensions in `web/backgrounds/manifest.json`. Preserve its existing aspect ratio or update the ratio used by `receiver()` in `web/receiver.mjs`.
+2. Measure in the final uncropped image. For a photograph W pixels wide and H pixels high, convert a photographed point (x,y) to (330×x/W, 305×y/H). Convert widths and heights using the same factors. The reference grid has independent horizontal and vertical scales.
+3. Update only this scene's entry in `sceneMaps` in `web/scene-geometry.mjs`. In order, its fields are the glass, keyboard region, console switches, badge, drive slot and receiver control centres. The first five are [left, top, width, height]. Place the glass inside the illuminated aperture. Include knobs in the receiver zoom bounds and all key edges in the keyboard crop.
+4. Update the matching scene in `web/controls.json`. Trace each key face and dial separately, clockwise around its visible edge. Use [name, [[x,y], …]] with at least three distinct, non-collinear points. Preserve the exact input names of the existing scene, including case. Example: ["Esc", [[98,218],[106,218],[105,225],[97,225]]]. These example coordinates are illustrative. Both keyboard views use the same outlines. Check that adjacent key polygons do not overlap.
+5. Preserve the photo credit, image licence and any required attribution alongside the scene assets. Keep the original source photograph outside the shipped bundle unless distribution requires it.
 
-## Geometry
+## Verify before sharing
 
-Each source face has a source quadrilateral and a visible outline. A scene maps
-that quadrilateral to a destination quadrilateral. Keyboard and control outlines
-are measured on that same source face, so moving a device also moves its inputs.
-Separate top, front and side photographs can describe different physical faces.
+Run the repository build with `bash build.sh` and use the local-server and browser-test steps in the existing GitHub Actions workflow. Select the target model, standard and scanline setting. Check the centre and edges of the screen in all three views. Open the floating keyboard and test ordinary keys, Space, modifiers and each model-specific console key. Check the photographed dials in both directions, standby, the logo credits and drive input. Test with the window resized. Confirm an untouched scene still loads. Publish through the repository's normal Pages workflow.
 
-`web/hardware-geometry.mjs` is the common projection implementation for review
-and runtime. `hardware-scene.mjs` composes independent device photos once per
-layout change. Emulated frames do not redraw the photographic scenery. The
-floating keyboard samples exactly the same resulting photo as the main scene.
-
-A room-fill plate removes only the old equipment behind the new cutouts. It
-must not alter visible walls, furniture, framing or the overall composition.
-
-## Verify a change
-
-Review the native-size scene and enlarged keyboard. Inspect every actual key,
-including both Shift keys and all console keys. Ensure labels remain legible,
-that only each top surface moves, and that clipping never moves a neighbour.
-Check every visible display/drive control against the source photograph and,
-where available, its operating manual. Do not invent an action for a socket.
-
-Run the browser regressions, including real BASIC Break, ATR/XEX boot, joystick
-input and all keys in the main and floating views. Visual review is essential:
-passing a polygon test does not establish photographic accuracy.
+These are repository modifications. Dropping a photo on the running emulator does not install a scene.

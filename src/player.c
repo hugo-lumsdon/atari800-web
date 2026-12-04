@@ -1,21 +1,7 @@
 #include "libatari800/libatari800.h"
 #include "colours.h"
-/* libatari800 and the core use equivalent, separately defined ULONG aliases. */
-#undef ULONG
-#include "sio.h"
 
 static input_template_t input;
-static SIO_UnitStatus powered_drive_status = SIO_NO_DISK;
-
-/* A front-panel power switch disconnects D1 without losing the mounted disk. */
-void drive_power(int enabled) {
-    if (!enabled && SIO_drive_status[0] != SIO_OFF) {
-        powered_drive_status = SIO_drive_status[0];
-        SIO_drive_status[0] = SIO_OFF;
-    } else if (enabled && SIO_drive_status[0] == SIO_OFF) {
-        SIO_drive_status[0] = powered_drive_status;
-    }
-}
 
 enum console_button {
     PANEL_START = 1, PANEL_SELECT = 2, PANEL_OPTION = 4, PANEL_RESET = 8, PANEL_HELP = 16, PANEL_BREAK_KEY = 32
