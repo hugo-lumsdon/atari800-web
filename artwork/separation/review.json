@@ -1,0 +1,2111 @@
+{
+  "referenceCommit": "9514ef0a2a703f931b281220be8f318eb9425f0b",
+  "sources": {
+    "xe": {
+      "model": "Atari 130XE · Twh1st photograph",
+      "file": "./sources/atari-130xe-frontal.jpg",
+      "size": [1000, 750],
+      "url": "https://commons.wikimedia.org/wiki/File:Atari_130XE.jpg",
+      "licence": "Public domain",
+      "faces": {
+        "top": {
+          "source": [
+            [107, 147],
+            [844, 167],
+            [983, 625],
+            [0, 646]
+          ],
+          "outline": [
+            [107, 147],
+            [844, 167],
+            [983, 625],
+            [0, 646]
+          ]
+        },
+        "front": {
+          "source": [
+            [0, 646],
+            [983, 625],
+            [983, 638],
+            [14, 660]
+          ],
+          "outline": [
+            [0, 646],
+            [983, 625],
+            [983, 638],
+            [14, 660]
+          ]
+        }
+      },
+      "keyboard": "130xe"
+    },
+    "rca": {
+      "model": "RCA XL-100 EMR350E · Bmuscotty88 photograph",
+      "file": "./sources/rca-xl100-emr350e.jpg",
+      "size": [1000, 688.1356],
+      "url": "https://commons.wikimedia.org/wiki/File:RCA_XL-100_20110627.jpg",
+      "licence": "CC BY-SA 3.0",
+      "screen": {
+        "outline": [
+          [93, 153],
+          [97, 121],
+          [105, 108],
+          [126, 99],
+          [168, 91],
+          [270, 84],
+          [443, 81],
+          [615, 86],
+          [674, 93],
+          [701, 101],
+          [711, 116],
+          [716, 146],
+          [721, 290],
+          [718, 443],
+          [709, 524],
+          [701, 545],
+          [677, 554],
+          [612, 561],
+          [458, 568],
+          [275, 566],
+          [167, 559],
+          [122, 550],
+          [107, 538],
+          [99, 503],
+          [92, 416],
+          [88, 271]
+        ]
+      }
+    },
+    "xf551": {
+      "model": "Atari XF551 · Raimond Spekking photograph",
+      "file": "./sources/atari-xf551-front.jpg",
+      "size": [1000, 1000],
+      "url": "https://commons.wikimedia.org/wiki/File:Atari_XF551-7936_Fertig_1500.jpg",
+      "licence": "CC BY-SA 4.0",
+      "faces": {
+        "top": {
+          "source": [
+            [154, 130],
+            [816, 130],
+            [937, 712],
+            [67, 712]
+          ],
+          "outline": [
+            [154, 130],
+            [816, 130],
+            [937, 712],
+            [67, 712]
+          ]
+        },
+        "front": {
+          "source": [
+            [67, 712],
+            [937, 712],
+            [934, 910],
+            [66, 910]
+          ],
+          "outline": [
+            [67, 712],
+            [937, 712],
+            [934, 910],
+            [66, 910]
+          ]
+        }
+      }
+    },
+    "xl": {
+      "model": "Atari 800XL · Ajne01 photograph",
+      "file": "./sources/atari-800xl-front.jpg",
+      "size": [1000, 555.3435],
+      "url": "https://commons.wikimedia.org/wiki/File:Atari_800XL_top_view.jpg",
+      "licence": "CC BY-SA 4.0",
+      "keyboard": "800xl",
+      "faces": {
+        "rear": {
+          "source": [
+            [54, 0],
+            [929, 0],
+            [974, 191],
+            [23, 193]
+          ],
+          "outline": [
+            [54, 8],
+            [64, 1],
+            [921, 1],
+            [929, 8],
+            [974, 191],
+            [23, 193]
+          ]
+        },
+        "top": {
+          "source": [
+            [23, 193],
+            [974, 191],
+            [994, 540],
+            [1, 540]
+          ],
+          "outline": [
+            [23, 193],
+            [974, 191],
+            [982, 248],
+            [995, 509],
+            [994, 540],
+            [1, 540],
+            [5, 495],
+            [16, 257]
+          ]
+        },
+        "front": {
+          "source": [
+            [23, 276],
+            [816, 445],
+            [816, 489],
+            [32, 324]
+          ],
+          "outline": [
+            [23, 276],
+            [816, 445],
+            [816, 470],
+            [805, 488],
+            [37, 324],
+            [26, 307]
+          ],
+          "photo": "xlfront"
+        }
+      }
+    },
+    "eight": {
+      "model": "Atari 800 top view · David Thompson / Museums Victoria",
+      "file": "./sources/atari-800-top.jpg",
+      "size": [1000, 443.6667],
+      "url": "https://collections.museumsvictoria.com.au/items/406577",
+      "licence": "CC BY 4.0",
+      "keyboard": "800",
+      "faces": {
+        "rear": {
+          "source": [
+            [322, 53],
+            [937, 187],
+            [841, 289],
+            [270, 176]
+          ],
+          "outline": [
+            [322, 53],
+            [937, 187],
+            [841, 289],
+            [270, 176]
+          ],
+          "photo": "eightrear"
+        },
+        "top": {
+          "source": [
+            [49, 0],
+            [971, 0],
+            [968, 421],
+            [48, 421]
+          ],
+          "outline": [
+            [49, 0],
+            [971, 0],
+            [968, 421],
+            [48, 421]
+          ]
+        },
+        "front": {
+          "source": [
+            [48, 214],
+            [947, 214],
+            [947, 290],
+            [48, 290]
+          ],
+          "outline": [
+            [48, 214],
+            [947, 214],
+            [944, 240],
+            [915, 253],
+            [873, 287],
+            [148, 287],
+            [111, 257],
+            [80, 248]
+          ],
+          "photo": "eightfront"
+        }
+      }
+    },
+    "xf551side": {
+      "model": "Atari XF551 left side · Raimond Spekking photograph",
+      "file": "./sources/Atari_XF551-7935.jpg",
+      "size": [1000, 750],
+      "url": "https://commons.wikimedia.org/wiki/File:Atari_XF551-7935.jpg",
+      "licence": "CC BY-SA 4.0",
+      "faces": {
+        "left": {
+          "source": [
+            [31, 212],
+            [541, 578],
+            [534, 718],
+            [31, 331]
+          ],
+          "outline": [
+            [31, 212],
+            [541, 578],
+            [534, 718],
+            [31, 331]
+          ]
+        }
+      }
+    },
+    "eightten": {
+      "model": "Atari 810 · Raimond Spekking photograph",
+      "file": "./sources/atari-810-front.jpg",
+      "size": [1000, 562.5239],
+      "url": "https://commons.wikimedia.org/wiki/File:Atari_810-7957.jpg",
+      "licence": "CC BY-SA 4.0",
+      "faces": {
+        "top": {
+          "source": [
+            [211, 34],
+            [783, 33],
+            [935, 123],
+            [78, 122]
+          ],
+          "outline": [
+            [211, 34],
+            [783, 33],
+            [935, 123],
+            [78, 122]
+          ]
+        },
+        "front": {
+          "source": [
+            [78, 122],
+            [935, 123],
+            [928, 535],
+            [85, 535]
+          ],
+          "outline": [
+            [78, 122],
+            [935, 123],
+            [928, 535],
+            [85, 535]
+          ]
+        }
+      }
+    },
+    "tenfifty": {
+      "model": "Atari 1050 · MOS6502 / Multicherry photograph",
+      "file": "./sources/atari-1050-front.jpg",
+      "size": [1000, 780.9668],
+      "url": "https://commons.wikimedia.org/wiki/File:Atari_1050_Diskettenlaufwerk_neue.jpg",
+      "licence": "CC BY-SA 3.0",
+      "faces": {
+        "top": {
+          "source": [
+            [479, 43],
+            [886, 46],
+            [853, 305],
+            [38, 270]
+          ],
+          "outline": [
+            [479, 43],
+            [886, 46],
+            [853, 305],
+            [38, 270]
+          ]
+        },
+        "front": {
+          "source": [
+            [38, 270],
+            [853, 305],
+            [811, 647],
+            [94, 503]
+          ],
+          "outline": [
+            [38, 270],
+            [853, 305],
+            [811, 647],
+            [94, 503]
+          ]
+        }
+      }
+    },
+    "eightrear": {
+      "model": "Atari 800 · Evan-Amos photograph",
+      "file": "./sources/atari-800.jpg",
+      "size": [1000, 653.5948],
+      "url": "https://commons.wikimedia.org/wiki/File:Atari-800-Computer-FL.jpg",
+      "licence": "Public domain",
+      "faces": {
+        "rear": {
+          "source": [
+            [322, 53],
+            [937, 187],
+            [841, 289],
+            [270, 176]
+          ],
+          "outline": [
+            [322, 53],
+            [937, 187],
+            [841, 289],
+            [270, 176]
+          ]
+        },
+        "top": {
+          "source": [
+            [270, 176],
+            [841, 289],
+            [733, 577],
+            [56, 388]
+          ],
+          "outline": [
+            [270, 176],
+            [841, 289],
+            [733, 577],
+            [56, 388]
+          ]
+        },
+        "front": {
+          "source": [
+            [56, 388],
+            [733, 577],
+            [716, 597],
+            [76, 433]
+          ],
+          "outline": [
+            [56, 388],
+            [733, 577],
+            [716, 597],
+            [76, 433]
+          ]
+        }
+      }
+    },
+    "eightfront": {
+      "model": "Atari 800 front face · David Thompson / Museums Victoria",
+      "file": "./sources/atari-800-front.jpg",
+      "size": [1000, 330.3333],
+      "url": "https://collections.museumsvictoria.com.au/items/406577",
+      "licence": "CC BY 4.0"
+    },
+    "xlfront": {
+      "model": "Atari 800XL front face · Evan-Amos photograph",
+      "file": "./sources/atari-800xl-front-edge.jpg",
+      "size": [1000, 509.901],
+      "url": "https://commons.wikimedia.org/wiki/File:Atari-800XL.jpg",
+      "licence": "CC BY-SA 3.0"
+    }
+  },
+  "scenes": {
+    "800-pal-tv": {
+      "referenceSha256": "e021053e0e9f475dd79bc5d12583b141def21d1ac9ab98cebb2a42e90394068c",
+      "approved": false,
+      "notes": [
+        "Unpublished camera-alignment candidate. Original room and equipment footprints are retained.",
+        "Real computer and drive photographs share model-local source geometry; each physical face has its own camera projection.",
+        "Display remains the original image pending a suitable real source and control review.",
+        "Joystick, source-edge cleanup and all projected keys/controls still require acceptance. Drive side views on the 800/XL remain incomplete."
+      ],
+      "devices": [
+        {
+          "id": "drive",
+          "source": "eightten",
+          "faces": [
+            {
+              "face": "top",
+              "destination": [
+                [1200, 514],
+                [1458, 514],
+                [1635, 613],
+                [1280, 613]
+              ]
+            },
+            {
+              "face": "front",
+              "destination": [
+                [1280, 613],
+                [1635, 613],
+                [1635, 809],
+                [1280, 809]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "computer",
+          "source": "eight",
+          "faces": [
+            {
+              "face": "rear",
+              "destination": [
+                [444, 528],
+                [1078, 528],
+                [1108.82, 602.98],
+                [416.63, 602.98]
+              ]
+            },
+            {
+              "face": "top",
+              "destination": [
+                [416.63, 602.98],
+                [1108.82, 602.98],
+                [1212, 854],
+                [325, 854]
+              ]
+            },
+            {
+              "face": "front",
+              "destination": [
+                [325, 854],
+                [1212, 854],
+                [1212, 893],
+                [325, 893]
+              ]
+            }
+          ]
+        }
+      ],
+      "originalInputAudit": {
+        "mappedRegions": 59,
+        "expectedPhysicalKeys": 61,
+        "duplicates": [
+          {
+            "label": "+",
+            "count": 2
+          }
+        ],
+        "missing": [
+          "Break",
+          "*",
+          "Caps"
+        ]
+      },
+      "referenceSize": [1672, 941],
+      "camera": {
+        "computer": {
+          "top": [
+            [444, 528],
+            [1078, 528],
+            [1212, 854],
+            [325, 854]
+          ],
+          "bottom": 893
+        },
+        "drive": {
+          "top": [
+            [1200, 514],
+            [1458, 514],
+            [1635, 613],
+            [1280, 613]
+          ],
+          "front": [
+            [1280, 613],
+            [1635, 613],
+            [1635, 809],
+            [1280, 809]
+          ]
+        }
+      },
+      "fill": {
+        "file": "./sources/800-pal-tv-room-fill.png",
+        "outlines": [
+          [
+            [437, 521],
+            [1085, 521],
+            [1220, 854],
+            [1220, 903],
+            [317, 903],
+            [317, 854]
+          ],
+          [
+            [1200, 514],
+            [1458, 514],
+            [1635, 613],
+            [1635, 809],
+            [1280, 809]
+          ]
+        ]
+      },
+      "replacedParts": [
+        "computer"
+      ],
+      "partialParts": [
+        "drive"
+      ]
+    },
+    "800-pal-monitor": {
+      "referenceSha256": "4fa1434e97a71374a4bac05afa054f15d98cf8fc8e32d258a94b518d67e42a50",
+      "approved": false,
+      "notes": [
+        "Unpublished camera-alignment candidate. Original room and equipment footprints are retained.",
+        "Real computer and drive photographs share model-local source geometry; each physical face has its own camera projection.",
+        "Display remains the original image pending a suitable real source and control review.",
+        "Joystick, source-edge cleanup and all projected keys/controls still require acceptance. Drive side views on the 800/XL remain incomplete."
+      ],
+      "devices": [
+        {
+          "id": "drive",
+          "source": "eightten",
+          "faces": [
+            {
+              "face": "top",
+              "destination": [
+                [1266, 394],
+                [1509, 394],
+                [1649, 514],
+                [1338, 514]
+              ]
+            },
+            {
+              "face": "front",
+              "destination": [
+                [1338, 514],
+                [1649, 514],
+                [1649, 695],
+                [1338, 695]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "computer",
+          "source": "eight",
+          "faces": [
+            {
+              "face": "rear",
+              "destination": [
+                [445, 514],
+                [1167, 514],
+                [1197.82, 591.28],
+                [416.48, 591.28]
+              ]
+            },
+            {
+              "face": "top",
+              "destination": [
+                [416.48, 591.28],
+                [1197.82, 591.28],
+                [1301, 850],
+                [321, 850]
+              ]
+            },
+            {
+              "face": "front",
+              "destination": [
+                [321, 850],
+                [1301, 850],
+                [1301, 879],
+                [321, 879]
+              ]
+            }
+          ]
+        }
+      ],
+      "originalInputAudit": {
+        "mappedRegions": 61,
+        "expectedPhysicalKeys": 61,
+        "duplicates": [
+          {
+            "label": "Inverse",
+            "count": 2
+          },
+          {
+            "label": "+",
+            "count": 2
+          }
+        ],
+        "missing": [
+          "Break",
+          "Caps"
+        ]
+      },
+      "referenceSize": [1672, 941],
+      "camera": {
+        "computer": {
+          "top": [
+            [445, 514],
+            [1167, 514],
+            [1301, 850],
+            [321, 850]
+          ],
+          "bottom": 879
+        },
+        "drive": {
+          "top": [
+            [1266, 394],
+            [1509, 394],
+            [1649, 514],
+            [1338, 514]
+          ],
+          "front": [
+            [1338, 514],
+            [1649, 514],
+            [1649, 695],
+            [1338, 695]
+          ]
+        }
+      },
+      "fill": {
+        "file": "./sources/800-pal-monitor-room-fill.png",
+        "outlines": [
+          [
+            [438, 507],
+            [1174, 507],
+            [1309, 850],
+            [1309, 889],
+            [313, 889],
+            [313, 850]
+          ],
+          [
+            [1266, 394],
+            [1509, 394],
+            [1649, 514],
+            [1649, 695],
+            [1338, 695]
+          ]
+        ]
+      },
+      "replacedParts": [
+        "computer"
+      ],
+      "partialParts": [
+        "drive"
+      ]
+    },
+    "800-ntsc-tv": {
+      "referenceSha256": "fe1c4c6eace524ffa089254a1fcbceaeda1e3cf37633a1a80de8dddf8101c400",
+      "approved": false,
+      "notes": [
+        "Unpublished camera-alignment candidate. Original room and equipment footprints are retained.",
+        "Real computer and drive photographs share model-local source geometry; each physical face has its own camera projection.",
+        "Display remains the original image pending a suitable real source and control review.",
+        "Joystick, source-edge cleanup and all projected keys/controls still require acceptance. Drive side views on the 800/XL remain incomplete."
+      ],
+      "devices": [
+        {
+          "id": "drive",
+          "source": "eightten",
+          "faces": [
+            {
+              "face": "top",
+              "destination": [
+                [1236, 443],
+                [1452, 443],
+                [1557, 542],
+                [1275, 542]
+              ]
+            },
+            {
+              "face": "front",
+              "destination": [
+                [1275, 542],
+                [1557, 542],
+                [1557, 727],
+                [1275, 727]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "computer",
+          "source": "eight",
+          "faces": [
+            {
+              "face": "rear",
+              "destination": [
+                [429, 503],
+                [1138, 503],
+                [1156.86, 581.2],
+                [408.53, 581.2]
+              ]
+            },
+            {
+              "face": "top",
+              "destination": [
+                [408.53, 581.2],
+                [1156.86, 581.2],
+                [1220, 843],
+                [340, 843]
+              ]
+            },
+            {
+              "face": "front",
+              "destination": [
+                [340, 843],
+                [1220, 843],
+                [1220, 879],
+                [340, 879]
+              ]
+            }
+          ]
+        }
+      ],
+      "originalInputAudit": {
+        "mappedRegions": 59,
+        "expectedPhysicalKeys": 61,
+        "duplicates": [
+          {
+            "label": "+",
+            "count": 2
+          }
+        ],
+        "missing": [
+          "Break",
+          "*",
+          "Caps"
+        ]
+      },
+      "referenceSize": [1672, 941],
+      "camera": {
+        "computer": {
+          "top": [
+            [429, 503],
+            [1138, 503],
+            [1220, 843],
+            [340, 843]
+          ],
+          "bottom": 879
+        },
+        "drive": {
+          "top": [
+            [1236, 443],
+            [1452, 443],
+            [1557, 542],
+            [1275, 542]
+          ],
+          "front": [
+            [1275, 542],
+            [1557, 542],
+            [1557, 727],
+            [1275, 727]
+          ]
+        }
+      },
+      "fill": {
+        "file": "./sources/800-ntsc-tv-room-fill.png",
+        "outlines": [
+          [
+            [422, 496],
+            [1145, 496],
+            [1228, 843],
+            [1228, 889],
+            [332, 889],
+            [332, 843]
+          ],
+          [
+            [1236, 443],
+            [1452, 443],
+            [1557, 542],
+            [1557, 727],
+            [1275, 727]
+          ]
+        ]
+      },
+      "replacedParts": [
+        "computer"
+      ],
+      "partialParts": [
+        "drive"
+      ]
+    },
+    "800xl-pal-tv": {
+      "referenceSha256": "267427bb1e650316f3998df2589d8b05f8794aadffdfddf10803bd1450130fb1",
+      "approved": false,
+      "notes": [
+        "Unpublished camera-alignment candidate. Original room and equipment footprints are retained.",
+        "Real computer and drive photographs share model-local source geometry; each physical face has its own camera projection.",
+        "Display remains the original image pending a suitable real source and control review.",
+        "Joystick, source-edge cleanup and all projected keys/controls still require acceptance. Drive side views on the 800/XL remain incomplete."
+      ],
+      "devices": [
+        {
+          "id": "drive",
+          "source": "tenfifty",
+          "faces": [
+            {
+              "face": "top",
+              "destination": [
+                [1245, 360],
+                [1490, 360],
+                [1639, 470],
+                [1318, 470]
+              ]
+            },
+            {
+              "face": "front",
+              "destination": [
+                [1318, 470],
+                [1639, 470],
+                [1639, 623],
+                [1318, 623]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "computer",
+          "source": "xl",
+          "faces": [
+            {
+              "face": "rear",
+              "destination": [
+                [383, 506],
+                [1229, 506],
+                [1246.496, 579.143],
+                [369.878, 579.143]
+              ]
+            },
+            {
+              "face": "top",
+              "destination": [
+                [369.878, 579.143],
+                [1246.496, 579.143],
+                [1301, 807],
+                [329, 807]
+              ]
+            },
+            {
+              "face": "front",
+              "destination": [
+                [329, 807],
+                [1301, 807],
+                [1301, 834],
+                [329, 834]
+              ]
+            }
+          ]
+        }
+      ],
+      "originalInputAudit": {
+        "mappedRegions": 62,
+        "expectedPhysicalKeys": 62,
+        "duplicates": [
+          {
+            "label": "+",
+            "count": 2
+          },
+          {
+            "label": "Help",
+            "count": 2
+          }
+        ],
+        "missing": [
+          "Break",
+          "Caps"
+        ]
+      },
+      "referenceSize": [1672, 941],
+      "camera": {
+        "computer": {
+          "top": [
+            [383, 506],
+            [1229, 506],
+            [1301, 807],
+            [329, 807]
+          ],
+          "bottom": 834
+        },
+        "drive": {
+          "top": [
+            [1245, 360],
+            [1490, 360],
+            [1639, 470],
+            [1318, 470]
+          ],
+          "front": [
+            [1318, 470],
+            [1639, 470],
+            [1639, 623],
+            [1318, 623]
+          ]
+        }
+      },
+      "fill": {
+        "file": "./sources/800xl-pal-tv-room-fill.png",
+        "outlines": [
+          [
+            [376, 499],
+            [1236, 499],
+            [1309, 807],
+            [1309, 844],
+            [321, 844],
+            [321, 807]
+          ],
+          [
+            [1245, 360],
+            [1490, 360],
+            [1639, 470],
+            [1639, 623],
+            [1318, 623]
+          ]
+        ]
+      },
+      "replacedParts": [
+        "computer"
+      ],
+      "partialParts": [
+        "drive"
+      ]
+    },
+    "800xl-pal-monitor": {
+      "referenceSha256": "7689e746a4dfb734d4cde1f6b14416f87fdc85beee8e77513bfb2f83f9a36fb7",
+      "approved": false,
+      "notes": [
+        "Unpublished camera-alignment candidate. Original room and equipment footprints are retained.",
+        "Real computer and drive photographs share model-local source geometry; each physical face has its own camera projection.",
+        "Display remains the original image pending a suitable real source and control review.",
+        "Joystick, source-edge cleanup and all projected keys/controls still require acceptance. Drive side views on the 800/XL remain incomplete."
+      ],
+      "devices": [
+        {
+          "id": "drive",
+          "source": "tenfifty",
+          "faces": [
+            {
+              "face": "top",
+              "destination": [
+                [1265, 410],
+                [1490, 410],
+                [1651, 550],
+                [1320, 550]
+              ]
+            },
+            {
+              "face": "front",
+              "destination": [
+                [1320, 550],
+                [1651, 550],
+                [1651, 719],
+                [1320, 719]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "computer",
+          "source": "xl",
+          "faces": [
+            {
+              "face": "rear",
+              "destination": [
+                [392, 550],
+                [1192, 550],
+                [1208.038, 618.769],
+                [377.177, 618.769]
+              ]
+            },
+            {
+              "face": "top",
+              "destination": [
+                [377.177, 618.769],
+                [1208.038, 618.769],
+                [1258, 833],
+                [331, 833]
+              ]
+            },
+            {
+              "face": "front",
+              "destination": [
+                [331, 833],
+                [1258, 833],
+                [1258, 856],
+                [331, 856]
+              ]
+            }
+          ]
+        }
+      ],
+      "originalInputAudit": {
+        "mappedRegions": 60,
+        "expectedPhysicalKeys": 62,
+        "duplicates": [
+          {
+            "label": "+",
+            "count": 2
+          },
+          {
+            "label": "Help",
+            "count": 2
+          }
+        ],
+        "missing": [
+          "Break",
+          "*",
+          "Caps",
+          "Inverse"
+        ]
+      },
+      "referenceSize": [1672, 941],
+      "camera": {
+        "computer": {
+          "top": [
+            [392, 550],
+            [1192, 550],
+            [1258, 833],
+            [331, 833]
+          ],
+          "bottom": 856
+        },
+        "drive": {
+          "top": [
+            [1265, 410],
+            [1490, 410],
+            [1651, 550],
+            [1320, 550]
+          ],
+          "front": [
+            [1320, 550],
+            [1651, 550],
+            [1651, 719],
+            [1320, 719]
+          ]
+        }
+      },
+      "fill": {
+        "file": "./sources/800xl-pal-monitor-room-fill.png",
+        "outlines": [
+          [
+            [385, 543],
+            [1199, 543],
+            [1266, 833],
+            [1266, 866],
+            [323, 866],
+            [323, 833]
+          ],
+          [
+            [1265, 410],
+            [1490, 410],
+            [1651, 550],
+            [1651, 719],
+            [1320, 719]
+          ]
+        ]
+      },
+      "replacedParts": [
+        "computer"
+      ],
+      "partialParts": [
+        "drive"
+      ]
+    },
+    "800xl-ntsc-tv": {
+      "referenceSha256": "82ab3862029253b625a3762a2ce42f139bea478705d2bb628665dda8f7193dcb",
+      "approved": false,
+      "notes": [
+        "Unpublished camera-alignment candidate. Original room and equipment footprints are retained.",
+        "Real computer and drive photographs share model-local source geometry; each physical face has its own camera projection.",
+        "Display remains the original image pending a suitable real source and control review.",
+        "Joystick, source-edge cleanup and all projected keys/controls still require acceptance. Drive side views on the 800/XL remain incomplete."
+      ],
+      "devices": [
+        {
+          "id": "drive",
+          "source": "tenfifty",
+          "faces": [
+            {
+              "face": "top",
+              "destination": [
+                [1234, 478],
+                [1494, 478],
+                [1633, 649],
+                [1317, 649]
+              ]
+            },
+            {
+              "face": "front",
+              "destination": [
+                [1317, 649],
+                [1633, 649],
+                [1633, 821],
+                [1317, 821]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "computer",
+          "source": "xl",
+          "faces": [
+            {
+              "face": "rear",
+              "destination": [
+                [346, 556],
+                [1173, 556],
+                [1190.496, 626.713],
+                [327.532, 626.713]
+              ]
+            },
+            {
+              "face": "top",
+              "destination": [
+                [327.532, 626.713],
+                [1190.496, 626.713],
+                [1245, 847],
+                [270, 847]
+              ]
+            },
+            {
+              "face": "front",
+              "destination": [
+                [270, 847],
+                [1245, 847],
+                [1245, 884],
+                [270, 884]
+              ]
+            }
+          ]
+        }
+      ],
+      "originalInputAudit": {
+        "mappedRegions": 62,
+        "expectedPhysicalKeys": 62,
+        "duplicates": [
+          {
+            "label": "Inverse",
+            "count": 2
+          },
+          {
+            "label": "+",
+            "count": 2
+          },
+          {
+            "label": "Help",
+            "count": 2
+          }
+        ],
+        "missing": [
+          "Break",
+          "*"
+        ]
+      },
+      "referenceSize": [1672, 941],
+      "camera": {
+        "computer": {
+          "top": [
+            [346, 556],
+            [1173, 556],
+            [1245, 847],
+            [270, 847]
+          ],
+          "bottom": 884
+        },
+        "drive": {
+          "top": [
+            [1234, 478],
+            [1494, 478],
+            [1633, 649],
+            [1317, 649]
+          ],
+          "front": [
+            [1317, 649],
+            [1633, 649],
+            [1633, 821],
+            [1317, 821]
+          ]
+        }
+      },
+      "fill": {
+        "file": "./sources/800xl-ntsc-tv-room-fill.png",
+        "outlines": [
+          [
+            [339, 549],
+            [1180, 549],
+            [1253, 847],
+            [1253, 894],
+            [262, 894],
+            [262, 847]
+          ],
+          [
+            [1234, 478],
+            [1494, 478],
+            [1633, 649],
+            [1633, 821],
+            [1317, 821]
+          ]
+        ]
+      },
+      "replacedParts": [
+        "computer"
+      ],
+      "partialParts": [
+        "drive"
+      ]
+    },
+    "800xl-ntsc-monitor": {
+      "referenceSha256": "465307afb55b28c5256c358eeed6f9b738e0d2a27549c1215842bd5cdc435611",
+      "approved": false,
+      "notes": [
+        "Unpublished camera-alignment candidate. Original room and equipment footprints are retained.",
+        "Real computer and drive photographs share model-local source geometry; each physical face has its own camera projection.",
+        "Display remains the original image pending a suitable real source and control review.",
+        "Joystick, source-edge cleanup and all projected keys/controls still require acceptance. Drive side views on the 800/XL remain incomplete."
+      ],
+      "devices": [
+        {
+          "id": "drive",
+          "source": "tenfifty",
+          "faces": [
+            {
+              "face": "top",
+              "destination": [
+                [1255, 439],
+                [1495, 439],
+                [1641, 578],
+                [1336, 578]
+              ]
+            },
+            {
+              "face": "front",
+              "destination": [
+                [1336, 578],
+                [1641, 578],
+                [1641, 728],
+                [1336, 728]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "computer",
+          "source": "xl",
+          "faces": [
+            {
+              "face": "rear",
+              "destination": [
+                [402, 556],
+                [1234, 556],
+                [1254.412, 630.358],
+                [381.831, 630.358]
+              ]
+            },
+            {
+              "face": "top",
+              "destination": [
+                [381.831, 630.358],
+                [1254.412, 630.358],
+                [1318, 862],
+                [319, 862]
+              ]
+            },
+            {
+              "face": "front",
+              "destination": [
+                [319, 862],
+                [1318, 862],
+                [1318, 894],
+                [319, 894]
+              ]
+            }
+          ]
+        }
+      ],
+      "originalInputAudit": {
+        "mappedRegions": 63,
+        "expectedPhysicalKeys": 62,
+        "duplicates": [
+          {
+            "label": "+",
+            "count": 2
+          },
+          {
+            "label": "Help",
+            "count": 2
+          }
+        ],
+        "missing": [
+          "Caps"
+        ]
+      },
+      "referenceSize": [1672, 941],
+      "camera": {
+        "computer": {
+          "top": [
+            [402, 556],
+            [1234, 556],
+            [1318, 862],
+            [319, 862]
+          ],
+          "bottom": 894
+        },
+        "drive": {
+          "top": [
+            [1255, 439],
+            [1495, 439],
+            [1641, 578],
+            [1336, 578]
+          ],
+          "front": [
+            [1336, 578],
+            [1641, 578],
+            [1641, 728],
+            [1336, 728]
+          ]
+        }
+      },
+      "fill": {
+        "file": "./sources/800xl-ntsc-monitor-room-fill.png",
+        "outlines": [
+          [
+            [395, 549],
+            [1241, 549],
+            [1326, 862],
+            [1326, 904],
+            [311, 904],
+            [311, 862]
+          ],
+          [
+            [1255, 439],
+            [1495, 439],
+            [1641, 578],
+            [1641, 728],
+            [1336, 728]
+          ]
+        ]
+      },
+      "replacedParts": [
+        "computer"
+      ],
+      "partialParts": [
+        "drive"
+      ]
+    },
+    "130xe-pal-tv": {
+      "referenceSha256": "baa7023db2dad74414c74c5d5063d83211aa723ba8cc33e68168169d2a706dfd",
+      "approved": false,
+      "notes": [
+        "Unpublished camera-alignment candidate. Original room and equipment footprints are retained.",
+        "Real computer and drive photographs share model-local source geometry; each physical face has its own camera projection.",
+        "Display remains the original image pending a suitable real source and control review.",
+        "Joystick, source-edge cleanup and all projected keys/controls still require acceptance. Drive side views on the 800/XL remain incomplete."
+      ],
+      "devices": [
+        {
+          "id": "drive-side",
+          "source": "xf551side",
+          "faces": [
+            {
+              "face": "left",
+              "destination": [
+                [1006, 594],
+                [1087, 747],
+                [1087, 921],
+                [1038, 860]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "drive",
+          "source": "xf551",
+          "faces": [
+            {
+              "face": "top",
+              "destination": [
+                [1006, 594],
+                [1301, 594],
+                [1492, 747],
+                [1087, 747]
+              ]
+            },
+            {
+              "face": "front",
+              "destination": [
+                [1087, 747],
+                [1492, 747],
+                [1492, 921],
+                [1087, 921]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "computer",
+          "source": "xe",
+          "faces": [
+            {
+              "face": "top",
+              "destination": [
+                [188, 609],
+                [951, 604],
+                [1030, 950],
+                [53, 950]
+              ]
+            },
+            {
+              "face": "front",
+              "destination": [
+                [53, 950],
+                [1030, 950],
+                [1030, 983],
+                [53, 983]
+              ]
+            }
+          ]
+        }
+      ],
+      "originalInputAudit": {
+        "mappedRegions": 62,
+        "expectedPhysicalKeys": 62,
+        "duplicates": [
+          {
+            "label": "Return",
+            "count": 2
+          },
+          {
+            "label": "Option",
+            "count": 2
+          }
+        ],
+        "missing": [
+          "*",
+          "Inverse"
+        ]
+      },
+      "referenceSize": [1536, 1024],
+      "camera": {
+        "computer": {
+          "top": [
+            [188, 609],
+            [951, 604],
+            [1030, 950],
+            [53, 950]
+          ],
+          "bottom": 983
+        },
+        "drive": {
+          "top": [
+            [1006, 594],
+            [1301, 594],
+            [1492, 747],
+            [1087, 747]
+          ],
+          "front": [
+            [1087, 747],
+            [1492, 747],
+            [1492, 921],
+            [1087, 921]
+          ]
+        }
+      },
+      "fill": {
+        "file": "./sources/130xe-pal-tv-room-fill.png",
+        "outlines": [
+          [
+            [181, 602],
+            [958, 597],
+            [1038, 950],
+            [1038, 993],
+            [45, 993],
+            [45, 950]
+          ],
+          [
+            [1006, 594],
+            [1301, 594],
+            [1492, 747],
+            [1492, 921],
+            [1087, 921],
+            [1038, 860]
+          ]
+        ]
+      },
+      "replacedParts": [
+        "computer",
+        "drive"
+      ]
+    },
+    "130xe-pal-monitor": {
+      "referenceSha256": "1eb7839b314e022b8c59be535e0a0500c8011a089cde9697404aa1f10c8d6a23",
+      "approved": false,
+      "notes": [
+        "Unpublished camera-alignment candidate. Original room and equipment footprints are retained.",
+        "Real computer and drive photographs share model-local source geometry; each physical face has its own camera projection.",
+        "Display remains the original image pending a suitable real source and control review.",
+        "Joystick, source-edge cleanup and all projected keys/controls still require acceptance. Drive side views on the 800/XL remain incomplete."
+      ],
+      "devices": [
+        {
+          "id": "drive-side",
+          "source": "xf551side",
+          "faces": [
+            {
+              "face": "left",
+              "destination": [
+                [1230, 568],
+                [1286, 680],
+                [1286, 799],
+                [1249, 756]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "drive",
+          "source": "xf551",
+          "faces": [
+            {
+              "face": "top",
+              "destination": [
+                [1230, 568],
+                [1463, 568],
+                [1563, 680],
+                [1286, 680]
+              ]
+            },
+            {
+              "face": "front",
+              "destination": [
+                [1286, 680],
+                [1563, 680],
+                [1563, 799],
+                [1286, 799]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "computer",
+          "source": "xe",
+          "faces": [
+            {
+              "face": "top",
+              "destination": [
+                [422, 552],
+                [1182, 552],
+                [1248, 862],
+                [354, 862]
+              ]
+            },
+            {
+              "face": "front",
+              "destination": [
+                [354, 862],
+                [1248, 862],
+                [1248, 891],
+                [354, 891]
+              ]
+            }
+          ]
+        }
+      ],
+      "originalInputAudit": {
+        "mappedRegions": 64,
+        "expectedPhysicalKeys": 62,
+        "duplicates": [
+          {
+            "label": "+",
+            "count": 2
+          },
+          {
+            "label": "Return",
+            "count": 2
+          }
+        ],
+        "missing": []
+      },
+      "referenceSize": [1672, 941],
+      "camera": {
+        "computer": {
+          "top": [
+            [422, 552],
+            [1182, 552],
+            [1248, 862],
+            [354, 862]
+          ],
+          "bottom": 891
+        },
+        "drive": {
+          "top": [
+            [1230, 568],
+            [1463, 568],
+            [1563, 680],
+            [1286, 680]
+          ],
+          "front": [
+            [1286, 680],
+            [1563, 680],
+            [1563, 799],
+            [1286, 799]
+          ]
+        }
+      },
+      "fill": {
+        "file": "./sources/130xe-pal-monitor-room-fill.png",
+        "outlines": [
+          [
+            [415, 545],
+            [1189, 545],
+            [1256, 862],
+            [1256, 901],
+            [346, 901],
+            [346, 862]
+          ],
+          [
+            [1230, 568],
+            [1463, 568],
+            [1563, 680],
+            [1563, 799],
+            [1286, 799],
+            [1249, 756]
+          ]
+        ]
+      },
+      "replacedParts": [
+        "computer",
+        "drive"
+      ]
+    },
+    "130xe-ntsc-tv": {
+      "referenceSha256": "f3ad38fc9e5f6cdb77b6686bafbd8748a4729ddec37ebbec0ab01481da292b2c",
+      "approved": false,
+      "notes": [
+        "Unpublished camera-alignment candidate. Original room and equipment footprints are retained.",
+        "Real computer and drive photographs share model-local source geometry; each physical face has its own camera projection.",
+        "RCA display uses the existing composition proof.",
+        "Joystick, source-edge cleanup and all projected keys/controls still require acceptance. Drive side views on the 800/XL remain incomplete."
+      ],
+      "devices": [
+        {
+          "source": "rca",
+          "faces": [
+            {
+              "source": [
+                [12, 10],
+                [990, 10],
+                [990, 640],
+                [12, 640]
+              ],
+              "destination": [
+                [466, 45],
+                [1204, 45],
+                [1204, 534],
+                [466, 534]
+              ],
+              "outline": [
+                [12, 10],
+                [990, 10],
+                [990, 640],
+                [12, 640]
+              ]
+            },
+            {
+              "source": [
+                [190, 640],
+                [883, 640],
+                [854, 688],
+                [159, 688]
+              ],
+              "destination": [
+                [508, 534],
+                [1161, 534],
+                [1138, 575],
+                [539, 575]
+              ],
+              "outline": [
+                [190, 640],
+                [883, 640],
+                [854, 688],
+                [159, 688]
+              ]
+            }
+          ],
+          "id": "display"
+        },
+        {
+          "id": "drive",
+          "source": "xf551",
+          "faces": [
+            {
+              "face": "top",
+              "destination": [
+                [1270, 480],
+                [1555, 478],
+                [1618, 590],
+                [1274, 590]
+              ]
+            },
+            {
+              "face": "front",
+              "destination": [
+                [1274, 590],
+                [1618, 590],
+                [1618, 711],
+                [1274, 711]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "computer",
+          "source": "xe",
+          "faces": [
+            {
+              "face": "top",
+              "destination": [
+                [405, 557],
+                [1239, 557],
+                [1304, 871],
+                [335, 871]
+              ]
+            },
+            {
+              "face": "front",
+              "destination": [
+                [335, 871],
+                [1304, 871],
+                [1304, 893],
+                [335, 893]
+              ]
+            }
+          ]
+        }
+      ],
+      "fill": {
+        "file": "./sources/130xe-ntsc-tv-room-fill.png",
+        "outlines": [
+          [
+            [398, 550],
+            [1246, 550],
+            [1312, 871],
+            [1312, 903],
+            [327, 903],
+            [327, 871]
+          ],
+          [
+            [1270, 480],
+            [1555, 478],
+            [1618, 590],
+            [1618, 711],
+            [1274, 711]
+          ],
+          [
+            [458, 40],
+            [1210, 40],
+            [1210, 580],
+            [458, 580]
+          ]
+        ]
+      },
+      "originalInputAudit": {
+        "mappedRegions": 62,
+        "expectedPhysicalKeys": 62,
+        "duplicates": [],
+        "missing": []
+      },
+      "referenceSize": [1672, 941],
+      "camera": {
+        "computer": {
+          "top": [
+            [405, 557],
+            [1239, 557],
+            [1304, 871],
+            [335, 871]
+          ],
+          "bottom": 893
+        },
+        "drive": {
+          "top": [
+            [1270, 480],
+            [1555, 478],
+            [1618, 590],
+            [1274, 590]
+          ],
+          "front": [
+            [1274, 590],
+            [1618, 590],
+            [1618, 711],
+            [1274, 711]
+          ]
+        }
+      },
+      "replacedParts": [
+        "computer",
+        "drive",
+        "display"
+      ]
+    },
+    "130xe-ntsc-monitor": {
+      "referenceSha256": "dea4ce6fa2f326e6822d00b194cc0364bc1781effc48c7b7629b7fcf99bc344a",
+      "approved": false,
+      "notes": [
+        "Unpublished camera-alignment candidate. Original room and equipment footprints are retained.",
+        "Real computer and drive photographs share model-local source geometry; each physical face has its own camera projection.",
+        "Display remains the original image pending a suitable real source and control review.",
+        "Joystick, source-edge cleanup and all projected keys/controls still require acceptance. Drive side views on the 800/XL remain incomplete."
+      ],
+      "devices": [
+        {
+          "id": "drive-side",
+          "source": "xf551side",
+          "faces": [
+            {
+              "face": "left",
+              "destination": [
+                [1258, 546],
+                [1315, 653],
+                [1315, 780],
+                [1281, 743]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "drive",
+          "source": "xf551",
+          "faces": [
+            {
+              "face": "top",
+              "destination": [
+                [1258, 546],
+                [1463, 546],
+                [1547, 653],
+                [1315, 653]
+              ]
+            },
+            {
+              "face": "front",
+              "destination": [
+                [1315, 653],
+                [1547, 653],
+                [1546, 780],
+                [1315, 780]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "computer",
+          "source": "xe",
+          "faces": [
+            {
+              "face": "top",
+              "destination": [
+                [455, 556],
+                [1217, 556],
+                [1300, 840],
+                [388, 840]
+              ]
+            },
+            {
+              "face": "front",
+              "destination": [
+                [388, 840],
+                [1300, 840],
+                [1300, 878],
+                [388, 878]
+              ]
+            }
+          ]
+        }
+      ],
+      "originalInputAudit": {
+        "mappedRegions": 65,
+        "expectedPhysicalKeys": 62,
+        "duplicates": [
+          {
+            "label": "Backspace",
+            "count": 2
+          },
+          {
+            "label": "Inverse",
+            "count": 2
+          },
+          {
+            "label": "Option",
+            "count": 2
+          }
+        ],
+        "missing": []
+      },
+      "referenceSize": [1672, 941],
+      "camera": {
+        "computer": {
+          "top": [
+            [455, 556],
+            [1217, 556],
+            [1300, 840],
+            [388, 840]
+          ],
+          "bottom": 878
+        },
+        "drive": {
+          "top": [
+            [1258, 546],
+            [1463, 546],
+            [1547, 653],
+            [1315, 653]
+          ],
+          "front": [
+            [1315, 653],
+            [1547, 653],
+            [1546, 780],
+            [1315, 780]
+          ]
+        }
+      },
+      "fill": {
+        "file": "./sources/130xe-ntsc-monitor-room-fill.png",
+        "outlines": [
+          [
+            [448, 549],
+            [1224, 549],
+            [1308, 840],
+            [1308, 888],
+            [380, 888],
+            [380, 840]
+          ],
+          [
+            [1258, 546],
+            [1463, 546],
+            [1547, 653],
+            [1546, 780],
+            [1315, 780],
+            [1281, 743]
+          ]
+        ]
+      },
+      "replacedParts": [
+        "computer",
+        "drive"
+      ]
+    },
+    "800-ntsc-monitor": {
+      "referenceSha256": "9a5ea1e5363085bfe2d97e785d3401a354b99fdc0b94757ca930f140db2a2ac3",
+      "approved": false,
+      "notes": [
+        "Unpublished camera-alignment candidate. Original room and equipment footprints are retained.",
+        "Real computer and drive photographs share model-local source geometry; each physical face has its own camera projection.",
+        "Display remains the original image pending a suitable real source and control review.",
+        "Joystick, source-edge cleanup and all projected keys/controls still require acceptance. Drive side views on the 800/XL remain incomplete."
+      ],
+      "devices": [
+        {
+          "id": "drive",
+          "source": "eightten",
+          "faces": [
+            {
+              "face": "top",
+              "destination": [
+                [1203, 414],
+                [1463, 414],
+                [1640, 510],
+                [1277, 510]
+              ]
+            },
+            {
+              "face": "front",
+              "destination": [
+                [1277, 510],
+                [1640, 510],
+                [1640, 677],
+                [1277, 677]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "computer",
+          "source": "eight",
+          "faces": [
+            {
+              "face": "rear",
+              "destination": [
+                [409, 569],
+                [1188, 568],
+                [1209.62, 633.78],
+                [393.36, 634.55]
+              ]
+            },
+            {
+              "face": "top",
+              "destination": [
+                [393.36, 634.55],
+                [1209.62, 633.78],
+                [1282, 854],
+                [341, 854]
+              ]
+            },
+            {
+              "face": "front",
+              "destination": [
+                [341, 854],
+                [1282, 854],
+                [1282, 888],
+                [341, 888]
+              ]
+            }
+          ]
+        }
+      ],
+      "originalInputAudit": {
+        "mappedRegions": 64,
+        "expectedPhysicalKeys": 61,
+        "duplicates": [
+          {
+            "label": "Return",
+            "count": 2
+          },
+          {
+            "label": "+",
+            "count": 2
+          },
+          {
+            "label": "Inverse",
+            "count": 2
+          }
+        ],
+        "missing": []
+      },
+      "referenceSize": [1672, 941],
+      "camera": {
+        "computer": {
+          "top": [
+            [409, 569],
+            [1188, 568],
+            [1282, 854],
+            [341, 854]
+          ],
+          "bottom": 888
+        },
+        "drive": {
+          "top": [
+            [1203, 414],
+            [1463, 414],
+            [1640, 510],
+            [1277, 510]
+          ],
+          "front": [
+            [1277, 510],
+            [1640, 510],
+            [1640, 677],
+            [1277, 677]
+          ]
+        }
+      },
+      "fill": {
+        "file": "./sources/800-ntsc-monitor-room-fill.png",
+        "outlines": [
+          [
+            [402, 562],
+            [1195, 561],
+            [1290, 854],
+            [1290, 898],
+            [333, 898],
+            [333, 854]
+          ],
+          [
+            [1203, 414],
+            [1463, 414],
+            [1640, 510],
+            [1640, 677],
+            [1277, 677]
+          ]
+        ]
+      },
+      "replacedParts": [
+        "computer"
+      ],
+      "partialParts": [
+        "drive"
+      ]
+    }
+  }
+}

@@ -1,0 +1,173 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #17191d;
+  color: #eae8df;
+  font: 14px system-ui;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+h1 {
+  font-size: 18px;
+  margin: 0;
+}
+
+button, select {
+  background: #30343a;
+  color: inherit;
+  border: 1px solid #656971;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font: inherit;
+}
+
+button[aria-pressed="true"] {
+  background: #d3b46e;
+  color: #17191d;
+}
+
+label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.stage {
+  position: relative;
+  width: min(100%, calc((100vh - 230px) * 1672/941));
+  aspect-ratio: 1672/941;
+  overflow: hidden;
+  margin: auto;
+}
+
+.scene-plane {
+  position: absolute;
+  width: 1672px;
+  height: 941px;
+  transform-origin: 0 0;
+  overflow: hidden;
+}
+
+.original, .room {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+
+.photographed-face {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+  pointer-events: none;
+}
+
+.device {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 8px 7px #25170970);
+}
+
+.glass {
+  background: radial-gradient(ellipse at 45% 36%, #34383a, #121617 75%);
+}
+
+#candidate {
+  display: none;
+}
+
+#candidate.visible {
+  display: block;
+}
+
+.warning {
+  color: #ffcc83;
+  margin: 10px 0;
+}
+
+#status, #coverage {
+  line-height: 1.5;
+  max-width: 1200px;
+  margin: 8px 0;
+}
+
+.key-target {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent !important;
+  color: transparent;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.show-outlines .key-target {
+  background: #ffbd0045 !important;
+}
+
+.key-target:focus-visible {
+  background: #d3b46e70 !important;
+}
+
+.cap-mask {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pressed-cap {
+  filter: brightness(.88);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.keyboard-panel {
+  position: fixed;
+  right: 24px;
+  bottom: 20px;
+  width: min(790px, calc(100vw - 48px));
+  padding: 12px;
+  background: #1f2329f5;
+  border: 1px solid #767772;
+  border-radius: 9px;
+  box-shadow: 0 8px 28px #0009;
+  z-index: 3;
+}
+
+.keyboard-panel p {
+  margin: 0 0 8px;
+}
+
+#keyboard-photo {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #342f29;
+}
+
+.keyboard-plane {
+  position: relative;
+  transform-origin: 0 0;
+}
+
+#key-status {
+  min-height: 20px;
+  font-size: 12px;
+  color: #ffcc83;
+  margin-top: 8px;
+}
