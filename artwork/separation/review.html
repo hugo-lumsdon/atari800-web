@@ -3,44 +3,28 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Original-composition hardware review — source comparison</title>
+    <title>Original-composition hardware review — unpublished</title>
     <link rel="stylesheet" href="./review.css" />
   </head>
   <body>
     <header>
-      <h1>Photographic separation · source review</h1>
+      <h1>Photographic separation · unpublished review</h1>
       <select id="scene" aria-label="Scene"></select>
       <button id="before" aria-pressed="true">Original</button>
       <button id="after" aria-pressed="false">Candidate</button>
       <button id="blink">Blink comparison</button>
-      <label
-        ><input id="outlines" type="checkbox" /> Inspect key boundaries</label
-      >
-      <label
-        ><input id="keyboard-toggle" type="checkbox" /> Enlarged keyboard</label
-      >
+      <label><input id="outlines" type="checkbox" /> Inspect key boundaries</label>
+      <label><input id="keyboard-toggle" type="checkbox" /> Enlarged keyboard</label>
     </header>
-    <p class="warning">
-      Source-photo comparison only. For working emulator input use the live
-      player.
-    </p>
+    <p class="warning">Calibration preview only. No emulator input. All twelve scenes require visual acceptance before deployment.</p>
     <div class="stage" id="stage">
-      <div class="scene-plane" id="baseline">
-        <img class="original" id="original" alt="Original composition" />
-      </div>
+      <div class="scene-plane" id="baseline"><img class="original" id="original" alt="Original composition" /></div>
       <div class="scene-plane" id="candidate"></div>
     </div>
     <p id="coverage"></p>
     <p id="status"></p>
-    <aside
-      class="keyboard-panel"
-      id="keyboard-panel"
-      hidden
-      aria-label="Enlarged photograph keyboard"
-    >
-      <p>
-        The same photograph, source geometry and key outlines as the main scene.
-      </p>
+    <aside class="keyboard-panel" id="keyboard-panel" hidden aria-label="Enlarged photograph keyboard">
+      <p>The same photograph, source geometry and key outlines as the main scene.</p>
       <div id="keyboard-photo"></div>
       <div id="key-status" role="status"></div>
     </aside>

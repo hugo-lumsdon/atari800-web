@@ -1,12 +1,10 @@
-import { sceneGeometry, renderScene, bounds } from "./hardware-scene.mjs";
-import { homography, cssMatrix } from "./hardware-geometry.mjs";
 import { el, tube, canvas, panel, consoleKeys } from "./elements.mjs";
-import { place, placeOutline } from "./scene-geometry.mjs";
+import { place, placeOutline, sceneMaps } from "./scene-geometry.mjs";
 import { prepareFeedback, knobAngle } from "./photo-feedback.mjs";
 
 // Bind the photographed hardware once. Changing machine swaps the image and its interaction map together.
 
-export function createReceiver(mapPhotoKeys, setJoystick) {
+export function createReceiver(mapPhotoKeys) {
   let snowTimer = 0,
     snowFrame = 0,
     receiverAudio,
@@ -171,27 +169,6 @@ export function createReceiver(mapPhotoKeys, setJoystick) {
     if (consoleKeys.parentNode !== parent)
       parent.append(el("keyboard"), consoleKeys);
     if (floating) clampKeyboard();
-    if (currentMap && mode !== "screen") {
-      const [gx, gy, gw, gh] = bounds(currentMap.glass);
-      const box = stage.getBoundingClientRect();
-      const width = (gw / 330) * box.width,
-        height = (gh / 305) * box.height;
-      const target = currentMap.glass.map(([x, y]) => [
-        ((x - gx) / 330) * box.width,
-        ((y - gy) / 305) * box.height,
-      ]);
-      tube.style.transform = cssMatrix(
-        homography(
-          [
-            [0, 0],
-            [width, 0],
-            [width, height],
-            [0, height],
-          ],
-          target,
-        ),
-      );
-    }
     alignPanel();
   }
 
@@ -327,15 +304,12 @@ export function createReceiver(mapPhotoKeys, setJoystick) {
     flyout.hidden = false;
     el("viewSettings").setAttribute("aria-expanded", "true");
     const anchor = el("viewSettings").getBoundingClientRect();
-    const width = flyout.offsetWidth,
-      height = flyout.offsetHeight;
+    const width = flyout.offsetWidth, height = flyout.offsetHeight;
     const right = anchor.right + 3;
     const left = right + width <= innerWidth ? right : anchor.left - width - 3;
     flyout.style.left = Math.max(0, left) + "px";
-    flyout.style.top =
-      Math.max(0, Math.min(anchor.top, innerHeight - height)) + "px";
-    if (document.activeElement === el("viewSettings"))
-      flyout.firstElementChild.focus();
+    flyout.style.top = Math.max(0, Math.min(anchor.top, innerHeight - height)) + "px";
+    if (document.activeElement === el("viewSettings")) flyout.firstElementChild.focus();
   }
   el("settingsBack").onclick = () => {
     panel.close();
@@ -363,10 +337,7 @@ export function createReceiver(mapPhotoKeys, setJoystick) {
       event.preventDefault();
       const choices = [...flyout.children];
       const offset = event.key === "ArrowUp" ? -1 : 1;
-      choices[
-        (choices.indexOf(document.activeElement) + choices.length + offset) %
-          choices.length
-      ].focus();
+      choices[(choices.indexOf(document.activeElement) + choices.length + offset) % choices.length].focus();
     }
   };
   el("drawer").onclick = () => {
@@ -382,23 +353,24 @@ export function createReceiver(mapPhotoKeys, setJoystick) {
   };
   window.addEventListener("resize", layoutView);
 
-  let currentMap,
-    generation = 0,
-    driveEnabled = true;
-  document.addEventListener("emulatorboot", () => {
-    driveEnabled = true;
-    for (const dial of el("dials").querySelectorAll(
-      '[data-control="drivePower"]',
-    ))
-      dial.setAttribute("aria-pressed", "true");
-  });
+  // Position and extent of the actual luminous lens, in scene coordinates.
+  const lamps = {
+    "800-ntsc-monitor": [220.263, 151.69, 4.145, 6.158],
+    "130xe-ntsc-monitor": [210.25, 156.6, 3.1, 4.1],
+    "130xe-pal-monitor": [204.5, 163.4, 2.8, 4],
+    "130xe-pal-tv": [237.3, 152.4, 2.7, 3.3],
+    "800-pal-monitor": [203.8, 147.8, 2.8, 4],
+    "800-pal-tv": [224.4, 148.4, 2, 3],
+    "800xl-ntsc-tv": [223.5, 159.8, 3, 3.8],
+    "800xl-pal-monitor": [225.8, 145.7, 2.8, 4],
+    "800xl-pal-tv": [216.7, 136.6, 2.9, 4.3],
+  };
+
   function syncStandby() {
     const off = tube.classList.contains("standby");
     const lamp = el("standbyLamp");
-    lamp.hidden = !off || !currentMap?.lamps.length;
-    for (const button of el("dials").querySelectorAll(
-      "[data-control=standby], [data-pull-power]",
-    ))
+    lamp.hidden = !off || !lamps[stage.dataset.scene];
+    for (const button of el("dials").querySelectorAll("[data-control=standby], [data-pull-power]"))
       button.setAttribute("aria-pressed", String(off));
   }
 
@@ -406,179 +378,138 @@ export function createReceiver(mapPhotoKeys, setJoystick) {
     tube.classList.toggle("standby");
     syncStandby();
   }
-  async function receiver(style, hardware) {
+  function receiver(style, controls) {
+    const model = el("machine").value,
+      standard = el("video").value;
     const id = [
-      { xe: "130xe", xl: "800xl", 800: "800" }[el("machine").value],
-      el("video").value,
+      { xe: "130xe", xl: "800xl", 800: "800" }[model],
+      standard,
       style,
     ].join("-");
-    const request = ++generation;
-    stage.dataset.loading = "true";
-    try {
-      const map = sceneGeometry(hardware.inventory, hardware.atlas, id);
-      const url = await renderScene(hardware.inventory, id);
-      if (request !== generation) return;
-      const photo = el("scene");
-      photo.src = url;
-      await photo.decode();
-      if (request !== generation) return;
-      currentMap = map;
-      tube.classList.remove("no-signal");
-      canvas.style.scale = "1";
-      stage.dataset.scene = id;
-      stage.dataset.loading = "false";
-      photo.alt = id.replaceAll("-", " ") + " · real hardware photographs";
-      const ratio = map.size[0] / map.size[1];
-      stage.style.setProperty("--ratio", ratio);
-      displayBounds = map.receiver;
-      place(tube, bounds(map.glass));
-      tube.dataset.glass = JSON.stringify(map.glass);
-      if (map.badge) placeOutline(el("about"), map.badge);
-      if (map.drive) placeOutline(el("drive"), map.drive);
-      if (map.driveLamp) placeOutline(el("robotLamp"), map.driveLamp);
-      if (map.lamps.length)
-        placeOutline(el("standbyLamp"), map.lamps[0].outline);
-      mapPhotoKeys(map.keys);
-      const crop = el("keyCrop"),
-        detail = el("keyScene");
-      // Use the traced caps as the source of truth, including extra photographed switches.
-      const points = map.keys.flatMap(([, outline]) => outline);
-      const xs = points.map(([x]) => x),
-        ys = points.map(([, y]) => y);
-      const cx = Math.min(...xs) - 5,
-        cy = Math.min(...ys) - 4;
-      const cw = Math.max(...xs) - cx + 5,
-        ch = Math.max(...ys) - cy + 4;
-      crop.style.aspectRatio = String((ratio * (cw / 330)) / (ch / 305));
-      Object.assign(detail.style, {
-        width: (330 / cw) * 100 + "%",
-        height: (305 / ch) * 100 + "%",
-        left: (-cx / cw) * 100 + "%",
-        top: (-cy / ch) * 100 + "%",
-      });
-      el("keyPhoto").src = photo.getAttribute("src");
-      el("dials").replaceChildren(
-        ...map.dials.map((control) => {
-          const dial = document.createElement("button");
-          dial.className = "spot dial";
-          dial.setAttribute("aria-label", control.label);
-          placeOutline(dial, control.outline);
-          dial.dataset.control = control.action;
-          dial.dataset.sourceControl = control.id;
-          dial.dataset.motion = control.motion || "push";
-          if (control.pullPower) dial.dataset.pullPower = "true";
-          dial.addEventListener("pointerdown", () => {
-            dial.classList.add("touching");
-            clearTimeout(dial.touchTimer);
-            dial.touchTimer = setTimeout(
-              () => dial.classList.remove("touching"),
-              160,
-            );
-          });
-          if (control.action === "standby") dial.onclick = switchReceiver;
-          else if (control.action === "mute")
-            dial.onclick = () => {
-              const volume = el("volume");
-              const previous = Number(volume.dataset.unmuted || 70);
-              volume.dataset.unmuted = volume.value;
-              volume.value = Number(volume.value) ? "0" : String(previous);
-              volume.dispatchEvent(new Event("input", { bubbles: true }));
-            };
-          else if (control.action === "drivePower") {
-            dial.dataset.motion = "rock";
-            dial.setAttribute("aria-pressed", String(driveEnabled));
-            dial.onclick = () => {
-              driveEnabled = !driveEnabled;
-              dial.setAttribute("aria-pressed", String(driveEnabled));
-              document.dispatchEvent(
-                new CustomEvent("drivepower", { detail: driveEnabled }),
-              );
-            };
-          } else if (["fire", "joystick"].includes(control.action)) {
-            let held = false;
-            let origin;
-            if (control.action === "joystick") dial.dataset.motion = "none";
-            const move = (event) => {
-              if (!held) return;
-              const x = event.clientX - origin[0],
-                y = event.clientY - origin[1];
-              setJoystick(
-                control.action === "joystick"
-                  ? (x < -8 ? 4 : x > 8 ? 8 : 0) | (y < -8 ? 1 : y > 8 ? 2 : 0)
-                  : null,
-                control.action === "fire" ? true : null,
-              );
-            };
-            dial.onpointerdown = (event) => {
-              event.preventDefault();
-              held = true;
-              origin = [event.clientX, event.clientY];
-              dial.setPointerCapture(event.pointerId);
-              move(event);
-            };
-            dial.onpointermove = move;
-            dial.onlostpointercapture = () => {
-              held = false;
-              setJoystick(
-                control.action === "joystick" ? 0 : null,
-                control.action === "fire" ? false : null,
-              );
-              canvas.focus();
-            };
-          } else if (control.action === "input")
-            dial.onclick = () => {
-              for (const other of el("dials").querySelectorAll(
-                "[data-control=input]",
-              ))
-                other.setAttribute("aria-pressed", String(other === dial));
-              tube.classList.toggle("no-signal", control.input !== "LINE A");
-            };
-          else if (control.action === "secam")
-            dial.onclick = () => {
-              dial.setAttribute(
-                "aria-pressed",
-                String(dial.getAttribute("aria-pressed") !== "true"),
-              );
-            };
-          else if (control.action === "scan-size")
-            dial.onclick = () => {
-              const active = dial.getAttribute("aria-pressed") !== "true";
-              dial.setAttribute("aria-pressed", String(active));
-              canvas.style.scale = active ? ".91" : "1";
-            };
-          else if (control.action === "sync-source" || control.action === "afc")
-            dial.onclick = () => {
-              const active = dial.getAttribute("aria-pressed") !== "true";
-              dial.setAttribute("aria-pressed", String(active));
-              if (control.action === "sync-source")
-                tube.classList.toggle("no-signal", active);
-            };
-          else {
-            wireDial(dial, control.action);
-            if (control.delta)
-              dial.onclick = () => {
-                const input = el(control.action);
-                input.value = String(Number(input.value) + control.delta);
-                input.dispatchEvent(new Event("input", { bubbles: true }));
-              };
-          }
-          return dial;
-        }),
-      );
-      syncStandby();
-      prepareFeedback();
-      for (const dial of el("dials").children) {
-        const input = el(dial.dataset.control);
-        if (input?.type === "range") knobAngle(input);
-      }
-      layoutView();
-    } catch (error) {
-      if (request !== generation) return;
-      stage.dataset.loading = "false";
-      el("notice").textContent = error.message;
-      el("notice").hidden = false;
-      throw error;
+    const [glass, keyboard, switches, badge, drive, dials] = sceneMaps[id];
+    const stage = el("stage"),
+      photo = el("scene");
+    stage.dataset.scene = id;
+    if (lamps[id]) place(el("standbyLamp"), lamps[id]);
+    const url = "backgrounds/" + id + ".webp";
+    photo.src = controls[id].photoVersion ? url + "?v=" + controls[id].photoVersion : url;
+    photo.alt =
+      el("machine").selectedOptions[0].textContent +
+      " · " +
+      standard.toUpperCase() +
+      " " +
+      style;
+    const ratio = id === "130xe-pal-tv" ? 1.5 : 1672 / 941;
+    stage.style.setProperty("--ratio", ratio);
+    const [gx, gy, gw, gh] = glass;
+    const right = Math.max(gx + gw + 8, ...dials.map(([x]) => x + 8));
+    const bottom = Math.max(gy + gh + 8, ...dials.map(([, y]) => y + 8));
+    displayBounds = [
+      gx - 9,
+      Math.max(0, gy - 12),
+      right - gx + 9,
+      bottom - Math.max(0, gy - 12),
+    ];
+    place(tube, glass);
+    place(el("keyboard"), keyboard);
+    place(consoleKeys, switches);
+    place(el("about"), badge);
+    place(el("drive"), drive);
+    place(el("robotLamp"), controls[id].driveLamp);
+
+    consoleKeys.style.setProperty("--switch-image", 'url("' + photo.src + '")');
+    consoleKeys.style.setProperty(
+      "--switch-size",
+      (330 / switches[2]) * 100 + "% " + (305 / switches[3]) * 100 + "%",
+    );
+    consoleKeys.style.setProperty(
+      "--switch-position",
+      (switches[0] / (330 - switches[2])) * 100 +
+        "% " +
+        (switches[1] / (305 - switches[3])) * 100 +
+        "%",
+    );
+    const map = controls[id];
+    if (!map.pullPower && !map.dials.some(([control]) => control === "standby")) {
+      tube.classList.remove("standby");
     }
+    mapPhotoKeys(map.keys);
+    const crop = el("keyCrop"),
+      detail = el("keyScene");
+    // Use the traced caps as the source of truth, including extra photographed switches.
+    const points = map.keys.flatMap(([, outline]) => outline);
+    const xs = points.map(([x]) => x),
+      ys = points.map(([, y]) => y);
+    const cx = Math.min(...xs) - 5,
+      cy = Math.min(...ys) - 4;
+    const cw = Math.max(...xs) - cx + 5,
+      ch = Math.max(...ys) - cy + 4;
+    crop.style.aspectRatio = String((ratio * (cw / 330)) / (ch / 305));
+    Object.assign(detail.style, {
+      width: (330 / cw) * 100 + "%",
+      height: (305 / ch) * 100 + "%",
+      left: (-cx / cw) * 100 + "%",
+      top: (-cy / ch) * 100 + "%",
+    });
+    el("keyPhoto").src = photo.getAttribute("src");
+    el("dials").replaceChildren(
+      ...map.dials.map(([target, points]) => {
+        const dial = document.createElement("button");
+        dial.className = "spot dial";
+        const label = {
+          tune: "Tune television",
+          standby: "Display standby",
+          hhold: "Horizontal hold",
+          vhold: "Vertical hold",
+          tint: "Tint",
+          volume: "Volume",
+          brightness: "Brightness",
+          contrast: "Contrast",
+          colour: "Colour",
+        }[target];
+        if (map.pullPower && target === "volume") {
+          dial.dataset.pullPower = "true";
+          dial.setAttribute("aria-label", "Power (press) and volume (drag or scroll)");
+        } else {
+          dial.setAttribute("aria-label", label);
+        }
+        placeOutline(dial, points);
+        dial.style.borderRadius = "0";
+        dial.onclick = () => {
+          if (target === "standby") switchReceiver();
+          else {
+            openSettings(target === "volume" ? "Sound" : "Display");
+            el(target).focus();
+          }
+        };
+        dial.dataset.control = target;
+        dial.dataset.motion =
+          target === "standby"
+            ? "rock"
+            : id === "800xl-pal-tv"
+              ? "slide"
+              : id === "800-pal-tv" && target === "tune" && points[0][1] < 85
+                ? "push"
+                : "turn";
+        dial.addEventListener("pointerdown", () => {
+          dial.classList.add("touching");
+          clearTimeout(dial.touchTimer);
+          dial.touchTimer = setTimeout(
+            () => dial.classList.remove("touching"),
+            160,
+          );
+        });
+        wireDial(dial, target);
+        return dial;
+      }),
+    );
+    syncStandby();
+    prepareFeedback();
+    for (const dial of el("dials").children) {
+      const input = el(dial.dataset.control);
+      if (input?.type === "range") knobAngle(input);
+    }
+    layoutView();
   }
   for (const name of ["brightness", "contrast", "colour", "tint"])
     el(name).oninput = () =>
@@ -602,7 +533,7 @@ export function createReceiver(mapPhotoKeys, setJoystick) {
   function displayStyle(controls) {
     const scan = el("scan").checked;
     tube.classList.toggle("scan", scan);
-    return receiver(scan ? "tv" : "monitor", controls);
+    receiver(scan ? "tv" : "monitor", controls);
   }
 
   return displayStyle;

@@ -36,7 +36,7 @@ mkdir "$work/out"
 emcc -O2 --no-entry -I"$work/src" src/player.c "$work/src/libatari800.a" \
   -sMODULARIZE=1 -sEXPORT_ES6=1 -sENVIRONMENT=web -sFORCE_FILESYSTEM=1 \
   -sEXPORTED_RUNTIME_METHODS=FS,HEAPU8,HEAP32 \
-  -sEXPORTED_FUNCTIONS=_boot,_step,_palette,_drive_power,_libatari800_get_screen_ptr,_libatari800_get_fps,_libatari800_get_sound_buffer,_libatari800_get_sound_buffer_len,_libatari800_get_sound_frequency,_libatari800_get_num_sound_channels,_libatari800_get_sound_sample_size \
+  -sEXPORTED_FUNCTIONS=_boot,_step,_palette,_libatari800_get_screen_ptr,_libatari800_get_fps,_libatari800_get_sound_buffer,_libatari800_get_sound_buffer_len,_libatari800_get_sound_frequency,_libatari800_get_num_sound_channels,_libatari800_get_sound_sample_size \
   -o "$work/out/atari800.mjs"
 cp -R web/. "$work/out/"
 # Version the browser module graph together so cached releases cannot mix ABIs.
@@ -60,6 +60,4 @@ cp -R web/. "$work/out/"
 )
 cp "$work/COPYING" "$work/out/Atari800-LICENSE"
 cp "$work/emuos/LICENSE" "$work/out/Altirra-LICENSE"
-# dist is generated output: do not retain modules or artwork from older builds.
-find dist -mindepth 1 -delete
 cp -R "$work/out/." dist/
