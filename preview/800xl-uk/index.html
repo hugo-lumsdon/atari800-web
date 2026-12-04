@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>800XL · UK photographic composition review</title>
+    <link rel="stylesheet" href="review.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <p class="eyebrow">ONE SCENE · DRAFT REVIEW</p>
+        <h1>Atari 800XL · UK</h1>
+      </div>
+      <nav aria-label="Review tools">
+        <button id="originals" aria-pressed="false">
+          Show original photo edges
+        </button>
+        <a href="README.md">Photographs &amp; notes</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- The room can cover its frame; equipment never does. Each SVG keeps
+           its photograph's native aspect ratio, with no transformed faces.
+           These silhouettes only hide the surroundings of the real hardware.
+           Toggle the outlines off to inspect the intact source photographs. -->
+      <div class="setup" aria-label="Photographic UK Atari setup candidate">
+        <img class="room" src="room.png" alt="Empty room and wooden desk" />
+
+        <!-- Contact shadows belong to the desk, not to the photographs. Their
+             softness does not filter or repaint any equipment pixels. -->
+        <svg class="desk-shadows" viewBox="0 0 1672 1100" aria-hidden="true">
+          <defs>
+            <filter
+              id="soft-contact"
+              x="-30%"
+              y="-80%"
+              width="160%"
+              height="260%"
+            >
+              <feGaussianBlur stdDeviation="10" />
+            </filter>
+          </defs>
+          <g fill="#231509" filter="url(#soft-contact)">
+            <ellipse cx="836" cy="555" rx="252" ry="13" opacity=".58" />
+            <path
+              d="M 391,840 L 1090,977 L 1215,791 L 1179,924 L 1096,1004 L 401,866 Z"
+              opacity=".48"
+            />
+            <path
+              d="M 1278,827 L 1375,923 L 1550,873 L 1505,918 L 1372,941 L 1284,863 Z"
+              opacity=".42"
+            />
+            <ellipse cx="287" cy="1006" rx="86" ry="12" opacity=".5" />
+          </g>
+        </svg>
+
+        <svg
+          class="equipment television"
+          viewBox="0 0 1000 1035.3892821031344"
+          role="img"
+          aria-label="Original Sony KV-1340UB UK television photograph"
+        >
+          <defs>
+            <clipPath id="tv-silhouette">
+              <path
+                d="M 46,24 Q 240,3 500,5 Q 760,7 944,18 Q 985,20 988,65
+                L 978,795 L 964,815 L 961,956 Q 960,989 928,997
+                L 858,1001 L 849,1010 L 832,1010 L 830,1002
+                L 125,985 L 122,992 L 103,991 L 100,983 L 45,971
+                Q 17,965 15,937 L 14,856 L 20,853 L 10,787 L 3,83
+                Q 2,39 46,24 Z"
+              />
+            </clipPath>
+          </defs>
+          <image
+            href="photos/sony-kv1340ub.jpg"
+            width="1000"
+            height="1035.3892821031344"
+            clip-path="url(#tv-silhouette)"
+          />
+        </svg>
+
+        <svg
+          class="equipment drive"
+          viewBox="0 0 1000 852.0845231296402"
+          role="img"
+          aria-label="Original Atari 1050 disk drive photograph"
+        >
+          <defs>
+            <mask id="drive-background" mask-type="alpha">
+              <image
+                href="atari-1050-mask.png"
+                width="1000"
+                height="852.0845231296402"
+              />
+              <!-- The silver badge meets the white source background at the
+                   right edge. Keep the entire original band, including glare;
+                   it is photographed hardware, not disposable background. -->
+              <polygon fill="white" points="294,452 911,357 954,397 330,516" />
+            </mask>
+            <clipPath id="drive-silhouette">
+              <path
+                d="M 57,80 L 567,23 L 914,359 L 955,398 L 994,433
+                L 982,590 Q 979,617 963,630 L 559,721 L 430,763
+                L 383,775 L 365,749 L 337,748 L 314,730 L 323,711
+                L 74,304 L 47,272 L 45,183 L 52,100 Z"
+              />
+            </clipPath>
+          </defs>
+          <image
+            href="photos/atari-1050.jpg"
+            width="1000"
+            height="852.0845231296402"
+            clip-path="url(#drive-silhouette)"
+            mask="url(#drive-background)"
+          />
+        </svg>
+
+        <svg
+          class="equipment computer"
+          viewBox="0 0 1000 509.9009900990099"
+          role="img"
+          aria-label="Original complete Atari 800XL photograph, including console keys"
+        >
+          <defs>
+            <mask id="computer-background" mask-type="alpha">
+              <image
+                href="atari-800xl-mask.png"
+                width="1000"
+                height="509.9009900990099"
+              />
+            </mask>
+            <clipPath id="computer-silhouette">
+              <path
+                d="M 243,19 L 960,143 Q 973,145 975,158 L 979,211
+                Q 979,234 966,253 L 811,479 L 800,489 L 41,324
+                Q 30,322 26,306 L 23,290 L 24,276 L 160,93 Z"
+              />
+            </clipPath>
+          </defs>
+          <image
+            href="photos/atari-800xl.jpg"
+            width="1000"
+            height="509.9009900990099"
+            clip-path="url(#computer-silhouette)"
+            mask="url(#computer-background)"
+          />
+        </svg>
+
+        <svg
+          class="equipment joystick"
+          viewBox="0 0 1000 1032.258064516129"
+          role="img"
+          aria-label="Original Atari CX40 joystick photograph"
+        >
+          <defs>
+            <mask id="joystick-background" mask-type="alpha">
+              <image
+                href="atari-cx40-mask.png"
+                width="1000"
+                height="1032.258064516129"
+              />
+            </mask>
+            <clipPath id="joystick-silhouette">
+              <path
+                d="M 0,448 L 192,502 L 451,399 L 459,62
+                Q 461,36 487,29 Q 531,16 566,38 L 581,59 L 588,466
+                L 938,566 Q 969,576 970,603 L 966,737 Q 963,796 941,826
+                L 550,996 Q 513,1011 480,997 L 85,838
+                Q 60,826 55,799 L 34,626 Q 25,584 47,568 L 165,515
+                L 0,475 Z"
+              />
+            </clipPath>
+          </defs>
+          <image
+            href="photos/atari-cx40.jpg"
+            width="1000"
+            height="1032.258064516129"
+            clip-path="url(#joystick-silhouette)"
+            mask="url(#joystick-background)"
+          />
+        </svg>
+      </div>
+
+      <p class="caption">
+        Real photographed equipment, original proportions and colours. Sony
+        KV-1340UB · Atari 800XL · Atari 1050 · CX40. A visual candidate, with no
+        emulator/control integration or production deployment.
+      </p>
+    </main>
+
+    <script>
+      // Compare with the untouched source frames, without changing their scale
+      // or position. Nothing here changes an equipment pixel or label.
+      const button = document.getElementById("originals");
+      button.addEventListener("click", () => {
+        const show = button.getAttribute("aria-pressed") !== "true";
+        button.setAttribute("aria-pressed", String(show));
+        document.querySelector(".setup").classList.toggle("originals", show);
+      });
+    </script>
+  </body>
+</html>

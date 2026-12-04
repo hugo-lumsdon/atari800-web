@@ -2,6 +2,12 @@
 
 This branch does **not** change the emulator or deploy to production.
 
+## Current visual candidate: one UK 800XL setup
+
+![UK 800XL photographic candidate](800xl-uk/preview.png)
+
+[Open the candidate and source notes](800xl-uk/README.md). One setup only; uniform scaling of real photographs, with the original source frames available for comparison. It is awaiting visual review. The older source catalogue below is retained as reference, not approval of those photographs.
+
 These files are byte-for-byte copies of their original source assets. No cropping, cutouts, recolouring, perspective correction or face-by-face reconstruction. The photographs keep their native proportions. The gallery does not imply relative physical scale.
 
 **Several are poor candidates. Review the notes and reject unsuitable photographs before composing any scene.**

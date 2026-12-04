@@ -1,0 +1,141 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #ece6dc;
+  background: #171918;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 1712px;
+  margin: auto;
+  padding: 20px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 550;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: #cbb18a;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+button,
+a {
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+}
+
+button {
+  border: 1px solid #5b5f5a;
+  border-radius: 6px;
+  background: #272c29;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+button[aria-pressed="true"] {
+  background: #49584c;
+}
+
+.setup {
+  position: relative;
+  width: 100%;
+  max-width: 1672px;
+  aspect-ratio: 1672 / 1100;
+  margin: auto;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.room {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.desk-shadows {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* One width and an automatic height per item. Never independently scale axes,
+   rotate, mirror, skew or apply a perspective transform to a photograph. */
+.equipment {
+  position: absolute;
+  display: block;
+  height: auto;
+  overflow: visible;
+}
+
+.television {
+  left: 34.09%;
+  top: 1.82%;
+  width: 32.3%;
+}
+.computer {
+  left: 21.53%;
+  top: 50.45%;
+  width: 53.83%;
+}
+.drive {
+  left: 74.46%;
+  top: 60%;
+  width: 19.14%;
+}
+.joystick {
+  left: 10.77%;
+  top: 73.64%;
+  width: 12.26%;
+}
+
+.originals image {
+  clip-path: none;
+  mask: none;
+}
+
+.caption {
+  margin: 0 auto;
+  max-width: 1672px;
+  padding: 18px 20px 24px;
+  font-size: 13px;
+  color: #c5c6bf;
+  line-height: 1.6;
+}
+
+@media (max-width: 650px) {
+  header {
+    align-items: start;
+  }
+  nav {
+    align-items: end;
+    flex-direction: column;
+    gap: 10px;
+  }
+}

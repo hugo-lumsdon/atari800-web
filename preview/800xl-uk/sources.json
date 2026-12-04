@@ -1,0 +1,62 @@
+{
+  "status": "Unapproved visual candidate; draft PR only",
+  "equipmentTransforms": "Uniform resize and translation only. Original source bytes retained. SVG silhouettes and separate alpha masks hide surroundings; no hardware repainting.",
+  "items": [
+    {
+      "id": "television",
+      "file": "photos/sony-kv1340ub.jpg",
+      "model": "Sony KV-1340UB",
+      "author": "synx508",
+      "url": "https://www.flickr.com/photos/synx508/3503645137",
+      "download": "https://live.staticflickr.com/3417/3503645137_83d8f37e84_o.jpg",
+      "license": "CC BY-NC 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc/2.0/",
+      "width": 989,
+      "height": 1024,
+      "note": "Owner identifies the UK KV-1340UB. A 1970s family television retained into the XL era; not represented as a 1983 release. Photo supplied by Flickr at 989 × 1024 despite the larger original dimensions advertised by its page.",
+      "sha256": "689c51658590dc85aea10b7ad49ff900be0975432bd06bf65506622ccb237f2e"
+    },
+    {
+      "id": "computer",
+      "file": "photos/atari-800xl.jpg",
+      "model": "Atari 800XL",
+      "author": "Evan-Amos",
+      "url": "https://commons.wikimedia.org/wiki/File:Atari-800XL.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Atari-800XL.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 4040,
+      "height": 2060,
+      "note": "Complete original photograph including every key and console key. Regional circuit variant is not established by this front view; the visible keyboard/cabinet is the shared 800XL design. The bright metal keys retain their photographed reflections.",
+      "sha256": "8276c5ae21864084c086cdbdaef7dd404b60cc6dc360f0082f760b3331ede7d7"
+    },
+    {
+      "id": "drive",
+      "file": "photos/atari-1050.jpg",
+      "model": "Atari 1050",
+      "author": "Bilby",
+      "url": "https://commons.wikimedia.org/wiki/File:Atari_1050_disk_drive.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Atari_1050_disk_drive.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "width": 1751,
+      "height": 1492,
+      "note": "Original complete photograph, not the retouched A derivative or separate front/side assembly. Native oblique angle is retained.",
+      "sha256": "67e786d95655bc18d04f24384d3c0080b88be2d48d6ceff0fb7d7954121a3d66"
+    },
+    {
+      "id": "joystick",
+      "file": "photos/atari-cx40.jpg",
+      "model": "Atari CX40",
+      "author": "Evan-Amos",
+      "url": "https://commons.wikimedia.org/wiki/File:Atari-2600-Joystick.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/3/33/Atari-2600-Joystick.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "width": 2480,
+      "height": 2560,
+      "note": "Isolated real CX40 photograph with cable, not a slice from the earlier group photograph.",
+      "sha256": "b0bc1d757bb8edc8bca27431b775a08301a6bab8212e1c543cb794ea34cdc530"
+    }
+  ]
+}
