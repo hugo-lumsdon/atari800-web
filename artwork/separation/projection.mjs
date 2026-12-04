@@ -84,3 +84,10 @@ export function projectedKeys(source, device, atlas) {
     face,
   }));
 }
+
+/** Blend the repair into the original room rather than leaving a rectangular rim. */
+export function roomMaskUrl(width, height, outlines, feather = 6) {
+  const paths = outlines.map((points) => `<polygon points="${points.map((point) => point.join(',')).join(' ')}"/>`).join('');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><defs><filter id="edge" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${feather}"/></filter></defs><g fill="white" filter="url(#edge)">${paths}</g></svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}

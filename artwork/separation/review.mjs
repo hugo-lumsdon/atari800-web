@@ -1,4 +1,4 @@
-import { cssMatrix, homography, photographFace, projectedKeys, resolveFace } from './projection.mjs';
+import { cssMatrix, homography, photographFace, projectedKeys, resolveFace, roomMaskUrl } from './projection.mjs';
 
 const [inventory, atlas] = await Promise.all([
   fetch('./review.json').then((response) => response.json()),
@@ -166,7 +166,8 @@ function loadScene() {
     fill.src = scene.fill.file;
     fill.alt = 'Room repair behind removed equipment';
     fill.className = 'room';
-    fill.style.clipPath = `path('${scene.fill.outlines.map((points) => `M ${points.map((p) => p.join(' ')).join(' L ')} Z`).join(' ')}')`;
+    fill.style.maskImage = roomMaskUrl(width, height, scene.fill.outlines);
+    fill.style.maskSize = '100% 100%';
     candidate.append(fill);
   }
   for (const device of scene.devices) candidate.append(deviceLayer(device));
