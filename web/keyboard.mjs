@@ -11,7 +11,12 @@ const special = {
   ArrowLeft: 0x86,
   ArrowRight: 0x87,
 };
-const cursorCaps = { ArrowUp: "-", ArrowDown: "=", ArrowLeft: "+", ArrowRight: "*" };
+const cursorCaps = {
+  ArrowUp: "-",
+  ArrowDown: "=",
+  ArrowLeft: "+",
+  ArrowRight: "*",
+};
 const ascii = { Enter: 10, Backspace: 8, Tab: 9, Escape: 27, Delete: 127 };
 const hostConsole = { F2: 4, F3: 2, F4: 1, F5: 8, F6: 16 };
 
@@ -150,7 +155,8 @@ export function createKeyboard(acceptsInput) {
     for (const duplicate of consoleKeys.querySelectorAll("[data-duplicate]"))
       duplicate.remove();
     for (const key of consoleKeys.children) key.hidden = true;
-    for (const [name, points] of outlines) {
+    for (const [photoName, points, cap] of outlines) {
+      const name = photoName === "System Reset" ? "Reset" : photoName;
       let key = Array.from(consoleKeys.children).find(
         (k) => k.textContent === name,
       );
@@ -175,13 +181,7 @@ export function createKeyboard(acceptsInput) {
         key.onclick = template.onclick;
         keyboard.append(key);
       }
-      // The next row occludes the key skirt. Stop at that row in this photo.
-      const x = (points[0][0] + points[1][0]) / 2;
-      const rim = Math.max(points[2][1], points[3][1]);
-      const nextRow = outlines.filter(([, corners]) =>
-        corners[0][1] > (points[0][1] + rim) / 2 && corners[0][0] <= x && corners[1][0] >= x
-      ).map(([, corners]) => corners[0][1]);
-      placeKeyCap(key, points, Math.min(...nextRow) - rim);
+      placeKeyCap(key, points, cap);
     }
     for (const layer of [keyboard, consoleKeys]) place(layer, [0, 0, 330, 305]);
   }
@@ -192,6 +192,8 @@ export function createKeyboard(acceptsInput) {
       delete key.dataset.host;
       key.classList.remove("down");
     }
+    photoStick = 0;
+    photoFire = false;
     keys.clear();
     typed.length = 0;
     heldPanel = pendingPanel = 0;
@@ -227,19 +229,30 @@ export function createKeyboard(acceptsInput) {
     }
     const keyboardMode = el("inputMode").value === "keyboard";
     const cursor = keyboardMode && cursorCaps[e.key];
-    const legends = cursor ? ["Ctrl", cursor] : [
-      { Enter: "Return", Escape: "Esc", Control: "Ctrl", " ": "Space", CapsLock: "Caps" }[e.key]
-        || (e.code.startsWith("Digit") ? e.code.slice(5) : "")
-        || (e.key.length === 1 ? e.key.toUpperCase() : e.key),
-    ];
+    const legends = cursor
+      ? ["Ctrl", cursor]
+      : [
+          {
+            Enter: "Return",
+            Escape: "Esc",
+            Control: "Ctrl",
+            " ": "Space",
+            CapsLock: "Caps",
+          }[e.key] ||
+            (e.code.startsWith("Digit") ? e.code.slice(5) : "") ||
+            (e.key.length === 1 ? e.key.toUpperCase() : e.key),
+        ];
     for (const legend of legends) {
-      const matches = Array.from(el("keyboard").querySelectorAll("button"))
-        .filter((key) => key.textContent === legend);
+      const matches = Array.from(
+        el("keyboard").querySelectorAll("button"),
+      ).filter((key) => key.textContent === legend);
       const cap = e.code === "ShiftRight" ? matches.at(-1) : matches[0];
       if (!cap) continue;
       cap.classList.add("down");
       if (!e.repeat) showKeyTravel(cap);
-      const owners = new Set((cap.dataset.host || "").split(" ").filter(Boolean));
+      const owners = new Set(
+        (cap.dataset.host || "").split(" ").filter(Boolean),
+      );
       owners.add(e.code);
       cap.dataset.host = [...owners].join(" ");
     }
@@ -274,27 +287,35 @@ export function createKeyboard(acceptsInput) {
         .querySelector('[data-bit="' + hostConsole[e.code] + '"]')
         .classList.remove("down");
     }
-    for (const key of el("keyboard").querySelectorAll(".down"))
-      {
-        const owners = (key.dataset.host || "").split(" ").filter((code) => code && code !== e.code);
-        key.dataset.host = owners.join(" ");
-        if (!owners.length) key.classList.remove("down");
-      }
+    for (const key of el("keyboard").querySelectorAll(".down")) {
+      const owners = (key.dataset.host || "")
+        .split(" ")
+        .filter((code) => code && code !== e.code);
+      key.dataset.host = owners.join(" ");
+      if (!owners.length) key.classList.remove("down");
+    }
   };
   canvas.onblur = clearInput;
 
   window.addEventListener("blur", clearInput);
 
+  let photoStick = 0,
+    photoFire = false;
+  function setJoystick(stick, fire) {
+    if (stick !== null) photoStick = stick;
+    if (fire !== null) photoFire = fire;
+  }
+
   function step(emu) {
-    let stick = 0;
+    let stick = photoStick;
     for (const key of keys) stick |= directions[key] || 0;
     emu._step(
       stick,
-      keys.has("Space"),
+      keys.has("Space") || photoFire,
       ...(typed.shift() || [0, 0, 0]),
       pendingPanel | (heldPanel & ~8),
     );
     pendingPanel = 0;
   }
-  return { mapPhotoKeys, clearInput, step };
+  return { mapPhotoKeys, clearInput, step, setJoystick };
 }

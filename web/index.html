@@ -10,11 +10,7 @@
   <body>
     <main>
       <section id="stage" aria-label="Atari workstation">
-        <img
-          id="scene"
-          
-          alt="Atari 800XL PAL television"
-        />
+        <img id="scene" alt="Atari 800XL PAL television" />
         <div id="tube" class="scan">
           <canvas
             width="336"
@@ -42,7 +38,11 @@
           <button data-bit="2">Select</button>
           <button data-bit="1">Start</button>
         </fieldset>
-        <button id="robotLamp" title="Launch Atari Robot Demo" aria-label="Launch Atari Robot Demo"></button>
+        <button
+          id="robotLamp"
+          title="Launch Atari Robot Demo"
+          aria-label="Launch Atari Robot Demo"
+        ></button>
         <button id="drive" aria-label="Load Atari file"></button>
       </section>
       <nav id="displayMenu" hidden aria-label="Monitor menu">
@@ -50,7 +50,13 @@
         <button data-view="receiver">TV / monitor</button>
         <button data-view="screen">Screen only</button>
         <button id="drawer" aria-expanded="false">Keyboard</button>
-        <button id="viewSettings" aria-expanded="false" aria-controls="settingsFlyout">Settings ▸</button>
+        <button
+          id="viewSettings"
+          aria-expanded="false"
+          aria-controls="settingsFlyout"
+        >
+          Settings ▸
+        </button>
         <div id="settingsFlyout" hidden aria-label="Settings sections"></div>
       </nav>
       <aside id="keyWindow" hidden aria-label="Photographed Atari keyboard">
@@ -66,120 +72,146 @@
       <p id="notice" role="alert" hidden></p>
       <dialog id="panel" aria-label="Emulator settings">
         <header class="settingsHeader">
-          <button id="settingsBack" aria-label="Back to categories">‹ Back</button>
+          <button id="settingsBack" aria-label="Back to categories">
+            ‹ Back
+          </button>
           <h2 id="sectionTitle">Machine</h2>
-          <form method="dialog"><button aria-label="Close settings">×</button></form>
+          <form method="dialog">
+            <button aria-label="Close settings">×</button>
+          </form>
         </header>
         <section data-settings="Machine" hidden>
           <label>
-          Model
-          <select aria-label="Model" id="machine">
-            <option value="xe">Atari 130XE</option>
-            <option value="xl" selected>Atari 800XL</option>
-            <option value="800">Atari 800</option>
-          </select>
-        </label>
+            Model
+            <select aria-label="Model" id="machine">
+              <option value="xe">Atari 130XE</option>
+              <option value="xl" selected>Atari 800XL</option>
+              <option value="800">Atari 800</option>
+            </select>
+          </label>
           <label>
-          Memory
-          <select id="memory"></select>
-        </label>
-          <label>
-          Video standard
-          <select aria-label="Video standard" id="video">
-            <option value="pal">PAL</option>
-            <option value="ntsc">NTSC</option>
-          </select>
-        </label>
-          <label>
-          BASIC
-          <select id="basic">
-            <option value="auto">Auto · on without disk</option>
-            <option value="on">Enabled</option>
-            <option value="off">Disabled</option>
-          </select>
-        </label>
-        <output id="status" role="status">Power off</output>
-        <div class="meters">
-          <div>
-            Frame rate
-            <strong id="fps">—</strong>
-          </div>
-          <div>
-            Target
-            <strong id="target">—</strong>
-          </div>
-          <div>
             Memory
-            <strong id="ram">64 KB</strong>
+            <select id="memory"></select>
+          </label>
+          <label>
+            Video standard
+            <select aria-label="Video standard" id="video">
+              <option value="pal">PAL</option>
+              <option value="ntsc">NTSC</option>
+            </select>
+          </label>
+          <label>
+            BASIC
+            <select id="basic">
+              <option value="auto">Auto · on without disk</option>
+              <option value="on">Enabled</option>
+              <option value="off">Disabled</option>
+            </select>
+          </label>
+          <output id="status" role="status">Power off</output>
+          <div class="meters">
+            <div>
+              Frame rate
+              <strong id="fps">—</strong>
+            </div>
+            <div>
+              Target
+              <strong id="target">—</strong>
+            </div>
+            <div>
+              Memory
+              <strong id="ram">64 KB</strong>
+            </div>
           </div>
-        </div>
-<button id="power" disabled>Restart with settings</button><button id="pause" disabled>Pause</button>
+          <button id="power" disabled>Restart with settings</button
+          ><button id="pause" disabled>Pause</button>
         </section>
         <section data-settings="Display" hidden>
           <label>
-          View
-          <select id="view">
-            <option value="room">Whole setup</option>
-            <option value="receiver">TV / monitor</option>
-            <option value="screen">Screen only</option>
-          </select>
-        </label>
+            View
+            <select id="view">
+              <option value="room">Whole setup</option>
+              <option value="receiver">TV / monitor</option>
+              <option value="screen">Screen only</option>
+            </select>
+          </label>
           <label>
-          Scanlines
-          <input id="scan" type="checkbox" role="switch" checked />
-        </label>
+            Scanlines
+            <input id="scan" type="checkbox" role="switch" checked />
+          </label>
           <label>
-          Brightness
-          <input id="brightness" type="range" min="50" max="150" value="100" />
-        </label>
+            Brightness
+            <input
+              id="brightness"
+              type="range"
+              min="50"
+              max="150"
+              value="100"
+            />
+          </label>
           <label>
-          Contrast
-          <input id="contrast" type="range" min="50" max="150" value="100" />
-        </label>
+            Contrast
+            <input id="contrast" type="range" min="50" max="150" value="100" />
+          </label>
           <label>
-          Colour
-          <input id="colour" type="range" min="50" max="150" value="100" />
-        </label>
+            Colour
+            <input id="colour" type="range" min="50" max="150" value="100" />
+          </label>
           <label>
-          Tint
-          <input id="tint" type="range" min="-45" max="45" value="0" />
-        </label>
+            Tint
+            <input id="tint" type="range" min="-45" max="45" value="0" />
+          </label>
           <label>
-          Horizontal hold
-          <input id="hhold" type="range" min="-10" max="10" value="0" />
-        </label>
+            Horizontal hold
+            <input id="hhold" type="range" min="-10" max="10" value="0" />
+          </label>
           <label>
-          Vertical hold
-          <input id="vhold" type="range" min="-10" max="10" value="0" />
-        </label><button id="full">Full screen</button>
+            Vertical hold
+            <input
+              id="vhold"
+              type="range"
+              min="-10"
+              max="10"
+              value="0"
+            /> </label
+          ><button id="full">Full screen</button>
         </section>
         <section data-settings="Input" hidden>
           <label>
-          Input
-          <select aria-label="Input" id="inputMode">
-            <option value="keyboard">Atari keyboard</option>
-            <option value="joystick">Keyboard joystick · port 1</option>
-          </select>
-        </label><p>PC arrows move the Atari cursor. Pause/Break or F7 interrupts BASIC.</p><p id="mapping" hidden>Joystick mode uses the arrows for direction and Space to fire.</p>
+            Input
+            <select aria-label="Input" id="inputMode">
+              <option value="keyboard">Atari keyboard</option>
+              <option value="joystick">Keyboard joystick · port 1</option>
+            </select>
+          </label>
+          <p>
+            PC arrows move the Atari cursor. Pause/Break or F7 interrupts BASIC.
+          </p>
+          <p id="mapping" hidden>
+            Joystick mode uses the arrows for direction and Space to fire.
+          </p>
         </section>
         <section data-settings="Media" hidden>
           <label class="disk">
-          Boot media · ATR or XEX
-          <input id="file" type="file" accept=".atr,.xex,.exe,.com" />
-        </label><button id="robotSetup">Choose Robot Demo…</button>
+            Boot media · ATR or XEX
+            <input id="file" type="file" accept=".atr,.xex,.exe,.com" /> </label
+          ><button id="robotSetup">Choose Robot Demo…</button>
         </section>
         <section data-settings="Sound" hidden>
           <label>
-          Volume
-          <input id="volume" type="range" min="0" max="100" value="75" />
-        </label>
+            Volume
+            <input id="volume" type="range" min="0" max="100" value="75" />
+          </label>
         </section>
         <section data-settings="Capture" hidden>
-<button id="shot" disabled>Screenshot</button> <button id="record" disabled>Record video</button>
+          <button id="shot" disabled>Screenshot</button>
+          <button id="record" disabled>Record video</button>
         </section>
       </dialog>
       <dialog id="credits" aria-labelledby="creditTitle">
-        <form method="dialog"><button autofocus aria-label="Close credits">×</button></form>
+        <form method="dialog">
+          <button autofocus aria-label="Close credits">×</button>
+        </form>
         <h2 id="creditTitle">About Atari800</h2>
         <p>Emulation by the Atari800 team.</p>
         <p>Altirra replacement operating system by Avery Lee.</p>
@@ -190,7 +222,146 @@
             Font credits and distribution terms
           </a>
         </p>
-        <p>Scene artwork supplied by Hugo Lumsdon.</p>
+        <p>
+          Room artwork supplied by Hugo Lumsdon. Equipment uses real
+          photographs, cut out and perspective corrected. Original equipment
+          legends are retained.
+        </p>
+        <details>
+          <summary>Hardware photographs and licences</summary>
+          <p>
+            <a href="./HARDWARE-PHOTOS.md"
+              >Complete photograph credits, modifications and period notes</a
+            >
+          </p>
+          <p>
+            Photographs remain under their individual source licences, including
+            noncommercial and share-alike terms where stated. See the linked
+            originals for authors and full terms.
+          </p>
+          <ul>
+            <li>
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Philips_16C928-15S_television.jpg"
+                >Philips 16C928/15S television</a
+              >
+              — Andy Mabbett / Wikimedia Commons · CC BY-SA 3.0.
+            </li>
+            <li>
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Atari_810-7956.jpg"
+                >Atari 810 shell side</a
+              >
+              — Raimond Spekking · CC BY-SA 4.0.
+            </li>
+            <li>
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Atari_810-7957.jpg"
+                >Atari 810 · Raimond Spekking photograph</a
+              >
+              — Raimond Spekking photograph · CC BY-SA 4.0.
+            </li>
+            <li>
+              <a href="https://collections.museumsvictoria.com.au/items/406577"
+                >Atari 800 top view · David Thompson / Museums Victoria</a
+              >
+              — David Thompson / Museums Victoria · CC BY 4.0.
+            </li>
+            <li>
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Atari-800-Computer-FL.jpg"
+                >Atari 800 · Evan-Amos photograph</a
+              >
+              — Evan-Amos photograph · Public domain.
+            </li>
+            <li>
+              <a href="https://collections.museumsvictoria.com.au/items/406577"
+                >Atari 800 front face · David Thompson / Museums Victoria</a
+              >
+              — David Thompson / Museums Victoria · CC BY 4.0.
+            </li>
+            <li>
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Atari_and_Commodore_joysticks_(2203293750).jpg"
+                >Atari CX40 joystick</a
+              >
+              — Marcin Wichary / Wikimedia Commons · CC BY 2.0.
+            </li>
+            <li>
+              <a href="https://crtdatabase.com/crts/sony/sony-pvm-1271q"
+                >Sony PVM-1271Q multisystem monitor</a
+              >
+              — Andy King / CRT Database · CC BY-NC-SA 4.0.
+            </li>
+            <li>
+              <a href="https://crtdatabase.com/crts/sony/sony-kv-1217"
+                >Sony KV-1217 television</a
+              >
+              — Andy King / CRT Database · CC BY-NC-SA 4.0.
+            </li>
+            <li>
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Atari_1050-7929.jpg"
+                >Atari 1050 shell side</a
+              >
+              — Raimond Spekking · CC BY-SA 4.0.
+            </li>
+            <li>
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Atari_1050_Diskettenlaufwerk_neue.jpg"
+                >Atari 1050 · MOS6502 / Multicherry photograph</a
+              >
+              — MOS6502 / Multicherry photograph · CC BY-SA 3.0.
+            </li>
+            <li>
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Atari_800XL_top_view.jpg"
+                >Atari 800XL · Ajne01 photograph</a
+              >
+              — Ajne01 photograph · CC BY-SA 4.0.
+            </li>
+            <li>
+              <a href="https://commons.wikimedia.org/wiki/File:Atari-800XL.jpg"
+                >Atari 800XL front face · Evan-Amos photograph</a
+              >
+              — Evan-Amos photograph · CC BY-SA 3.0.
+            </li>
+            <li>
+              <a href="https://crtdatabase.com/crts/amdek/amdek-color-300"
+                >Amdek Color 300</a
+              >
+              — Austin G., courtesy SegaSaturn94 / CRT Database · CC BY-NC-SA
+              4.0.
+            </li>
+            <li>
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Atari_XF551-7935.jpg"
+                >Atari XF551 left side · Raimond Spekking photograph</a
+              >
+              — Raimond Spekking photograph · CC BY-SA 4.0.
+            </li>
+            <li>
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Atari_XF551-7936_Fertig_1500.jpg"
+                >Atari XF551 · Raimond Spekking photograph</a
+              >
+              — Raimond Spekking photograph · CC BY-SA 4.0.
+            </li>
+            <li>
+              <a href="https://commons.wikimedia.org/wiki/File:Atari_130XE.jpg"
+                >Atari 130XE · Twh1st photograph</a
+              >
+              — Twh1st photograph · Public domain.
+            </li>
+            <li>
+              <a
+                href="https://commons.wikimedia.org/wiki/File:RCA_XL-100_20110627.jpg"
+                >RCA XL-100 EMR350E · Bmuscotty88 photograph</a
+              >
+              — Bmuscotty88 photograph · CC BY-SA 3.0.
+            </li>
+          </ul>
+        </details>
       </dialog>
     </main>
     <script type="module" src="player.mjs"></script>

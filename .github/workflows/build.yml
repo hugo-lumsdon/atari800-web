@@ -21,6 +21,10 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - name: Verify shared photographic calibrations
+        run: |
+          node artwork/separation/verify.mjs --release
+          node tests/hardware-manifest.mjs
       - run: bash build.sh
       - uses: actions/setup-node@v4
         with:
@@ -33,6 +37,7 @@ jobs:
           trap 'kill $!' EXIT
           curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8080/ >/dev/null
           node tests/browser.mjs /tmp/test.atr
+          node tests/hardware-controls.mjs
       - name: Package player and corresponding source
         run: |
           tar czf atari800-web.tgz -C dist .
@@ -82,6 +87,7 @@ jobs:
         run: |
           node tests/boot-disk.mjs /tmp/test.atr
           node tests/browser.mjs /tmp/test.atr
+          node tests/hardware-controls.mjs
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')

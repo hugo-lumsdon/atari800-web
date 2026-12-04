@@ -1,0 +1,8186 @@
+{
+  "status": "Real source-photo key tops visually reviewed on 2026-12-04; input and pixel-boundary regressions cover both views.",
+  "models": {
+    "800": {
+      "source": "atari-800-top.jpg",
+      "referenceSize": [
+        1000,
+        443.6667
+      ],
+      "keys": [
+        {
+          "id": "key-0-0",
+          "label": "Esc",
+          "kind": "keyboard",
+          "outline": [
+            [
+              132,
+              138.6667
+            ],
+            [
+              166.6667,
+              138.6667
+            ],
+            [
+              166.6667,
+              174.6667
+            ],
+            [
+              131.3333,
+              174.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              133.3333,
+              140
+            ],
+            [
+              164.6667,
+              140
+            ],
+            [
+              164,
+              170
+            ],
+            [
+              132.6667,
+              170
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-0-1",
+          "label": "1",
+          "kind": "keyboard",
+          "outline": [
+            [
+              178,
+              138.6667
+            ],
+            [
+              212,
+              138.6667
+            ],
+            [
+              212,
+              174.6667
+            ],
+            [
+              177.3333,
+              174.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              179.3333,
+              140
+            ],
+            [
+              210,
+              140
+            ],
+            [
+              209.3333,
+              170
+            ],
+            [
+              178.6667,
+              170
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-0-2",
+          "label": "2",
+          "kind": "keyboard",
+          "outline": [
+            [
+              223.3333,
+              138.6667
+            ],
+            [
+              257.3333,
+              138.6667
+            ],
+            [
+              257.3333,
+              174.6667
+            ],
+            [
+              222.6667,
+              174.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              224.6667,
+              140
+            ],
+            [
+              255.3333,
+              140
+            ],
+            [
+              254.6667,
+              170
+            ],
+            [
+              224,
+              170
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-0-3",
+          "label": "3",
+          "kind": "keyboard",
+          "outline": [
+            [
+              269.3333,
+              138.6667
+            ],
+            [
+              303.3333,
+              138.6667
+            ],
+            [
+              303.3333,
+              174.6667
+            ],
+            [
+              268.6667,
+              174.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              270.6667,
+              140
+            ],
+            [
+              301.3333,
+              140
+            ],
+            [
+              300.6667,
+              170
+            ],
+            [
+              270,
+              170
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-0-4",
+          "label": "4",
+          "kind": "keyboard",
+          "outline": [
+            [
+              315.3333,
+              138.6667
+            ],
+            [
+              349.3333,
+              138.6667
+            ],
+            [
+              349.3333,
+              174.6667
+            ],
+            [
+              314.6667,
+              174.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              316.6667,
+              140
+            ],
+            [
+              347.3333,
+              140
+            ],
+            [
+              346.6667,
+              170
+            ],
+            [
+              316,
+              170
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-0-5",
+          "label": "5",
+          "kind": "keyboard",
+          "outline": [
+            [
+              361.3333,
+              138.6667
+            ],
+            [
+              395.3333,
+              138.6667
+            ],
+            [
+              395.3333,
+              174.6667
+            ],
+            [
+              360.6667,
+              174.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              362.6667,
+              140
+            ],
+            [
+              393.3333,
+              140
+            ],
+            [
+              392.6667,
+              170
+            ],
+            [
+              362,
+              170
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-0-6",
+          "label": "6",
+          "kind": "keyboard",
+          "outline": [
+            [
+              406.6667,
+              138.6667
+            ],
+            [
+              441.3333,
+              138.6667
+            ],
+            [
+              441.3333,
+              174.6667
+            ],
+            [
+              406,
+              174.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              408,
+              140
+            ],
+            [
+              439.3333,
+              140
+            ],
+            [
+              438.6667,
+              170
+            ],
+            [
+              407.3333,
+              170
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-0-7",
+          "label": "7",
+          "kind": "keyboard",
+          "outline": [
+            [
+              452.6667,
+              138.6667
+            ],
+            [
+              486.6667,
+              138.6667
+            ],
+            [
+              486.6667,
+              174.6667
+            ],
+            [
+              452,
+              174.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              454,
+              140
+            ],
+            [
+              484.6667,
+              140
+            ],
+            [
+              484,
+              170
+            ],
+            [
+              453.3333,
+              170
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-0-8",
+          "label": "8",
+          "kind": "keyboard",
+          "outline": [
+            [
+              498.6667,
+              138.6667
+            ],
+            [
+              532,
+              138.6667
+            ],
+            [
+              532,
+              174.6667
+            ],
+            [
+              498,
+              174.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              500,
+              140
+            ],
+            [
+              530,
+              140
+            ],
+            [
+              529.3333,
+              170
+            ],
+            [
+              499.3333,
+              170
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-0-9",
+          "label": "9",
+          "kind": "keyboard",
+          "outline": [
+            [
+              544,
+              138.6667
+            ],
+            [
+              576.6667,
+              138.6667
+            ],
+            [
+              576.6667,
+              174.6667
+            ],
+            [
+              543.3333,
+              174.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              545.3333,
+              140
+            ],
+            [
+              574.6667,
+              140
+            ],
+            [
+              574,
+              170
+            ],
+            [
+              544.6667,
+              170
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-0-10",
+          "label": "0",
+          "kind": "keyboard",
+          "outline": [
+            [
+              589.3333,
+              138.6667
+            ],
+            [
+              622,
+              138.6667
+            ],
+            [
+              622,
+              174.6667
+            ],
+            [
+              588.6667,
+              174.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              590.6667,
+              140
+            ],
+            [
+              620,
+              140
+            ],
+            [
+              619.3333,
+              170
+            ],
+            [
+              590,
+              170
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-0-11",
+          "label": "<",
+          "kind": "keyboard",
+          "outline": [
+            [
+              635.3333,
+              138.6667
+            ],
+            [
+              667.3333,
+              138.6667
+            ],
+            [
+              667.3333,
+              174.6667
+            ],
+            [
+              634.6667,
+              174.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              636.6667,
+              140
+            ],
+            [
+              665.3333,
+              140
+            ],
+            [
+              664.6667,
+              170
+            ],
+            [
+              636,
+              170
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-0-12",
+          "label": ">",
+          "kind": "keyboard",
+          "outline": [
+            [
+              680.6667,
+              138.6667
+            ],
+            [
+              712.6667,
+              138.6667
+            ],
+            [
+              712.6667,
+              174.6667
+            ],
+            [
+              680,
+              174.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              682,
+              140
+            ],
+            [
+              710.6667,
+              140
+            ],
+            [
+              710,
+              170
+            ],
+            [
+              681.3333,
+              170
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-0-13",
+          "label": "Backspace",
+          "kind": "keyboard",
+          "outline": [
+            [
+              726,
+              138.6667
+            ],
+            [
+              758,
+              138.6667
+            ],
+            [
+              758,
+              174.6667
+            ],
+            [
+              725.3333,
+              174.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              727.3333,
+              140
+            ],
+            [
+              756,
+              140
+            ],
+            [
+              755.3333,
+              170
+            ],
+            [
+              726.6667,
+              170
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-0-14",
+          "label": "Break",
+          "kind": "keyboard",
+          "outline": [
+            [
+              764,
+              140
+            ],
+            [
+              792.6666666666666,
+              140
+            ],
+            [
+              792.6666666666666,
+              171.33333333333334
+            ],
+            [
+              764,
+              171.33333333333334
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              764,
+              140
+            ],
+            [
+              792.6666666666666,
+              140
+            ],
+            [
+              792.6666666666666,
+              171.33333333333334
+            ],
+            [
+              764,
+              171.33333333333334
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-1-0",
+          "label": "Tab",
+          "kind": "keyboard",
+          "outline": [
+            [
+              134,
+              184
+            ],
+            [
+              184,
+              184
+            ],
+            [
+              184,
+              215.3333
+            ],
+            [
+              133.3333,
+              215.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              135.3333,
+              185.3333
+            ],
+            [
+              182,
+              185.3333
+            ],
+            [
+              181.3333,
+              210.6667
+            ],
+            [
+              134.6667,
+              210.6667
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-1-1",
+          "label": "Q",
+          "kind": "keyboard",
+          "outline": [
+            [
+              201.3333,
+              184
+            ],
+            [
+              235.3333,
+              184
+            ],
+            [
+              235.3333,
+              215.3333
+            ],
+            [
+              200.6667,
+              215.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              202.6667,
+              185.3333
+            ],
+            [
+              233.3333,
+              185.3333
+            ],
+            [
+              232.6667,
+              210.6667
+            ],
+            [
+              202,
+              210.6667
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-1-2",
+          "label": "W",
+          "kind": "keyboard",
+          "outline": [
+            [
+              246,
+              184
+            ],
+            [
+              280,
+              184
+            ],
+            [
+              280,
+              215.3333
+            ],
+            [
+              245.3333,
+              215.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              247.3333,
+              185.3333
+            ],
+            [
+              278,
+              185.3333
+            ],
+            [
+              277.3333,
+              210.6667
+            ],
+            [
+              246.6667,
+              210.6667
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-1-3",
+          "label": "E",
+          "kind": "keyboard",
+          "outline": [
+            [
+              290.6667,
+              184
+            ],
+            [
+              324.6667,
+              184
+            ],
+            [
+              324.6667,
+              215.3333
+            ],
+            [
+              290,
+              215.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              292,
+              185.3333
+            ],
+            [
+              322.6667,
+              185.3333
+            ],
+            [
+              322,
+              210.6667
+            ],
+            [
+              291.3333,
+              210.6667
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-1-4",
+          "label": "R",
+          "kind": "keyboard",
+          "outline": [
+            [
+              335.3333,
+              184
+            ],
+            [
+              369.3333,
+              184
+            ],
+            [
+              369.3333,
+              215.3333
+            ],
+            [
+              334.6667,
+              215.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              336.6667,
+              185.3333
+            ],
+            [
+              367.3333,
+              185.3333
+            ],
+            [
+              366.6667,
+              210.6667
+            ],
+            [
+              336,
+              210.6667
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-1-5",
+          "label": "T",
+          "kind": "keyboard",
+          "outline": [
+            [
+              380,
+              184
+            ],
+            [
+              414,
+              184
+            ],
+            [
+              414,
+              215.3333
+            ],
+            [
+              379.3333,
+              215.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              381.3333,
+              185.3333
+            ],
+            [
+              412,
+              185.3333
+            ],
+            [
+              411.3333,
+              210.6667
+            ],
+            [
+              380.6667,
+              210.6667
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-1-6",
+          "label": "Y",
+          "kind": "keyboard",
+          "outline": [
+            [
+              424.6667,
+              184
+            ],
+            [
+              458.6667,
+              184
+            ],
+            [
+              458.6667,
+              215.3333
+            ],
+            [
+              424,
+              215.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              426,
+              185.3333
+            ],
+            [
+              456.6667,
+              185.3333
+            ],
+            [
+              456,
+              210.6667
+            ],
+            [
+              425.3333,
+              210.6667
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-1-7",
+          "label": "U",
+          "kind": "keyboard",
+          "outline": [
+            [
+              469.3333,
+              184
+            ],
+            [
+              503.3333,
+              184
+            ],
+            [
+              503.3333,
+              215.3333
+            ],
+            [
+              468.6667,
+              215.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              470.6667,
+              185.3333
+            ],
+            [
+              501.3333,
+              185.3333
+            ],
+            [
+              500.6667,
+              210.6667
+            ],
+            [
+              470,
+              210.6667
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-1-8",
+          "label": "I",
+          "kind": "keyboard",
+          "outline": [
+            [
+              514,
+              184
+            ],
+            [
+              548,
+              184
+            ],
+            [
+              548,
+              215.3333
+            ],
+            [
+              513.3333,
+              215.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              515.3333,
+              185.3333
+            ],
+            [
+              546,
+              185.3333
+            ],
+            [
+              545.3333,
+              210.6667
+            ],
+            [
+              514.6667,
+              210.6667
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-1-9",
+          "label": "O",
+          "kind": "keyboard",
+          "outline": [
+            [
+              558.6667,
+              184
+            ],
+            [
+              592.6667,
+              184
+            ],
+            [
+              592.6667,
+              215.3333
+            ],
+            [
+              558,
+              215.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              560,
+              185.3333
+            ],
+            [
+              590.6667,
+              185.3333
+            ],
+            [
+              590,
+              210.6667
+            ],
+            [
+              559.3333,
+              210.6667
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-1-10",
+          "label": "P",
+          "kind": "keyboard",
+          "outline": [
+            [
+              603.3333,
+              184
+            ],
+            [
+              637.3333,
+              184
+            ],
+            [
+              637.3333,
+              215.3333
+            ],
+            [
+              602.6667,
+              215.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              604.6667,
+              185.3333
+            ],
+            [
+              635.3333,
+              185.3333
+            ],
+            [
+              634.6667,
+              210.6667
+            ],
+            [
+              604,
+              210.6667
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-1-11",
+          "label": "-",
+          "kind": "keyboard",
+          "outline": [
+            [
+              648,
+              184
+            ],
+            [
+              682,
+              184
+            ],
+            [
+              682,
+              215.3333
+            ],
+            [
+              647.3333,
+              215.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              649.3333,
+              185.3333
+            ],
+            [
+              680,
+              185.3333
+            ],
+            [
+              679.3333,
+              210.6667
+            ],
+            [
+              648.6667,
+              210.6667
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-1-12",
+          "label": "=",
+          "kind": "keyboard",
+          "outline": [
+            [
+              692.6667,
+              184
+            ],
+            [
+              726.6667,
+              184
+            ],
+            [
+              726.6667,
+              215.3333
+            ],
+            [
+              692,
+              215.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              694,
+              185.3333
+            ],
+            [
+              724.6667,
+              185.3333
+            ],
+            [
+              724,
+              210.6667
+            ],
+            [
+              693.3333,
+              210.6667
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-1-13",
+          "label": "Return",
+          "kind": "keyboard",
+          "outline": [
+            [
+              740,
+              184
+            ],
+            [
+              788.6667,
+              184
+            ],
+            [
+              788.6667,
+              215.3333
+            ],
+            [
+              739.3333,
+              215.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              741.3333,
+              185.3333
+            ],
+            [
+              786.6667,
+              185.3333
+            ],
+            [
+              786,
+              210.6667
+            ],
+            [
+              740.6667,
+              210.6667
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-2-0",
+          "label": "Ctrl",
+          "kind": "keyboard",
+          "outline": [
+            [
+              142.6667,
+              225.3333
+            ],
+            [
+              190,
+              225.3333
+            ],
+            [
+              190,
+              257.3333
+            ],
+            [
+              142,
+              257.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              144,
+              226.6667
+            ],
+            [
+              188,
+              226.6667
+            ],
+            [
+              187.3333,
+              252.6667
+            ],
+            [
+              143.3333,
+              252.6667
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-2-1",
+          "label": "A",
+          "kind": "keyboard",
+          "outline": [
+            [
+              206,
+              225.3333
+            ],
+            [
+              238.6667,
+              225.3333
+            ],
+            [
+              238.6667,
+              257.3333
+            ],
+            [
+              205.3333,
+              257.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              207.3333,
+              226.6667
+            ],
+            [
+              236.6667,
+              226.6667
+            ],
+            [
+              236,
+              252.6667
+            ],
+            [
+              206.6667,
+              252.6667
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-2-2",
+          "label": "S",
+          "kind": "keyboard",
+          "outline": [
+            [
+              250.6667,
+              225.3333
+            ],
+            [
+              283.3333,
+              225.3333
+            ],
+            [
+              283.3333,
+              257.3333
+            ],
+            [
+              250,
+              257.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              252,
+              226.6667
+            ],
+            [
+              281.3333,
+              226.6667
+            ],
+            [
+              280.6667,
+              252.6667
+            ],
+            [
+              251.3333,
+              252.6667
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-2-3",
+          "label": "D",
+          "kind": "keyboard",
+          "outline": [
+            [
+              295.3333,
+              225.3333
+            ],
+            [
+              328,
+              225.3333
+            ],
+            [
+              328,
+              257.3333
+            ],
+            [
+              294.6667,
+              257.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              296.6667,
+              226.6667
+            ],
+            [
+              326,
+              226.6667
+            ],
+            [
+              325.3333,
+              252.6667
+            ],
+            [
+              296,
+              252.6667
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-2-4",
+          "label": "F",
+          "kind": "keyboard",
+          "outline": [
+            [
+              340,
+              225.3333
+            ],
+            [
+              372.6667,
+              225.3333
+            ],
+            [
+              372.6667,
+              257.3333
+            ],
+            [
+              339.3333,
+              257.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              341.3333,
+              226.6667
+            ],
+            [
+              370.6667,
+              226.6667
+            ],
+            [
+              370,
+              252.6667
+            ],
+            [
+              340.6667,
+              252.6667
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-2-5",
+          "label": "G",
+          "kind": "keyboard",
+          "outline": [
+            [
+              384.6667,
+              225.3333
+            ],
+            [
+              417.3333,
+              225.3333
+            ],
+            [
+              417.3333,
+              257.3333
+            ],
+            [
+              384,
+              257.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              386,
+              226.6667
+            ],
+            [
+              415.3333,
+              226.6667
+            ],
+            [
+              414.6667,
+              252.6667
+            ],
+            [
+              385.3333,
+              252.6667
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-2-6",
+          "label": "H",
+          "kind": "keyboard",
+          "outline": [
+            [
+              429.3333,
+              225.3333
+            ],
+            [
+              462,
+              225.3333
+            ],
+            [
+              462,
+              257.3333
+            ],
+            [
+              428.6667,
+              257.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              430.6667,
+              226.6667
+            ],
+            [
+              460,
+              226.6667
+            ],
+            [
+              459.3333,
+              252.6667
+            ],
+            [
+              430,
+              252.6667
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-2-7",
+          "label": "J",
+          "kind": "keyboard",
+          "outline": [
+            [
+              474,
+              225.3333
+            ],
+            [
+              506.6667,
+              225.3333
+            ],
+            [
+              506.6667,
+              257.3333
+            ],
+            [
+              473.3333,
+              257.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              475.3333,
+              226.6667
+            ],
+            [
+              504.6667,
+              226.6667
+            ],
+            [
+              504,
+              252.6667
+            ],
+            [
+              474.6667,
+              252.6667
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-2-8",
+          "label": "K",
+          "kind": "keyboard",
+          "outline": [
+            [
+              518.6667,
+              225.3333
+            ],
+            [
+              551.3333,
+              225.3333
+            ],
+            [
+              551.3333,
+              257.3333
+            ],
+            [
+              518,
+              257.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              520,
+              226.6667
+            ],
+            [
+              549.3333,
+              226.6667
+            ],
+            [
+              548.6667,
+              252.6667
+            ],
+            [
+              519.3333,
+              252.6667
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-2-9",
+          "label": "L",
+          "kind": "keyboard",
+          "outline": [
+            [
+              563.3333,
+              225.3333
+            ],
+            [
+              596,
+              225.3333
+            ],
+            [
+              596,
+              257.3333
+            ],
+            [
+              562.6667,
+              257.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              564.6667,
+              226.6667
+            ],
+            [
+              594,
+              226.6667
+            ],
+            [
+              593.3333,
+              252.6667
+            ],
+            [
+              564,
+              252.6667
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-2-10",
+          "label": ";",
+          "kind": "keyboard",
+          "outline": [
+            [
+              608,
+              225.3333
+            ],
+            [
+              640.6667,
+              225.3333
+            ],
+            [
+              640.6667,
+              257.3333
+            ],
+            [
+              607.3333,
+              257.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              609.3333,
+              226.6667
+            ],
+            [
+              638.6667,
+              226.6667
+            ],
+            [
+              638,
+              252.6667
+            ],
+            [
+              608.6667,
+              252.6667
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-2-11",
+          "label": "+",
+          "kind": "keyboard",
+          "outline": [
+            [
+              652.6667,
+              225.3333
+            ],
+            [
+              685.3333,
+              225.3333
+            ],
+            [
+              685.3333,
+              257.3333
+            ],
+            [
+              652,
+              257.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              654,
+              226.6667
+            ],
+            [
+              683.3333,
+              226.6667
+            ],
+            [
+              682.6667,
+              252.6667
+            ],
+            [
+              653.3333,
+              252.6667
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-2-12",
+          "label": "*",
+          "kind": "keyboard",
+          "outline": [
+            [
+              697.3333,
+              225.3333
+            ],
+            [
+              730,
+              225.3333
+            ],
+            [
+              730,
+              257.3333
+            ],
+            [
+              696.6667,
+              257.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              698.6667,
+              226.6667
+            ],
+            [
+              728,
+              226.6667
+            ],
+            [
+              727.3333,
+              252.6667
+            ],
+            [
+              698,
+              252.6667
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-2-13",
+          "label": "Caps",
+          "kind": "keyboard",
+          "outline": [
+            [
+              742,
+              225.3333
+            ],
+            [
+              779.3333,
+              225.3333
+            ],
+            [
+              779.3333,
+              257.3333
+            ],
+            [
+              741.3333,
+              257.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              743.3333,
+              226.6667
+            ],
+            [
+              777.3333,
+              226.6667
+            ],
+            [
+              776.6667,
+              252.6667
+            ],
+            [
+              742.6667,
+              252.6667
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-3-0",
+          "label": "Shift",
+          "kind": "keyboard",
+          "outline": [
+            [
+              141.3333,
+              269.3333
+            ],
+            [
+              217.3333,
+              269.3333
+            ],
+            [
+              217.3333,
+              302.6667
+            ],
+            [
+              140.6667,
+              302.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              142.6667,
+              270.6667
+            ],
+            [
+              215.3333,
+              270.6667
+            ],
+            [
+              214.6667,
+              298
+            ],
+            [
+              142,
+              298
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-3-1",
+          "label": "Z",
+          "kind": "keyboard",
+          "outline": [
+            [
+              228,
+              269.3333
+            ],
+            [
+              262.6667,
+              269.3333
+            ],
+            [
+              262.6667,
+              302.6667
+            ],
+            [
+              227.3333,
+              302.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              229.3333,
+              270.6667
+            ],
+            [
+              260.6667,
+              270.6667
+            ],
+            [
+              260,
+              298
+            ],
+            [
+              228.6667,
+              298
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-3-2",
+          "label": "X",
+          "kind": "keyboard",
+          "outline": [
+            [
+              273.3333,
+              269.3333
+            ],
+            [
+              308,
+              269.3333
+            ],
+            [
+              308,
+              302.6667
+            ],
+            [
+              272.6667,
+              302.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              274.6667,
+              270.6667
+            ],
+            [
+              306,
+              270.6667
+            ],
+            [
+              305.3333,
+              298
+            ],
+            [
+              274,
+              298
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-3-3",
+          "label": "C",
+          "kind": "keyboard",
+          "outline": [
+            [
+              318.6667,
+              269.3333
+            ],
+            [
+              353.3333,
+              269.3333
+            ],
+            [
+              353.3333,
+              302.6667
+            ],
+            [
+              318,
+              302.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              320,
+              270.6667
+            ],
+            [
+              351.3333,
+              270.6667
+            ],
+            [
+              350.6667,
+              298
+            ],
+            [
+              319.3333,
+              298
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-3-4",
+          "label": "V",
+          "kind": "keyboard",
+          "outline": [
+            [
+              364,
+              269.3333
+            ],
+            [
+              398.6667,
+              269.3333
+            ],
+            [
+              398.6667,
+              302.6667
+            ],
+            [
+              363.3333,
+              302.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              365.3333,
+              270.6667
+            ],
+            [
+              396.6667,
+              270.6667
+            ],
+            [
+              396,
+              298
+            ],
+            [
+              364.6667,
+              298
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-3-5",
+          "label": "B",
+          "kind": "keyboard",
+          "outline": [
+            [
+              409.3333,
+              269.3333
+            ],
+            [
+              444,
+              269.3333
+            ],
+            [
+              444,
+              302.6667
+            ],
+            [
+              408.6667,
+              302.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              410.6667,
+              270.6667
+            ],
+            [
+              442,
+              270.6667
+            ],
+            [
+              441.3333,
+              298
+            ],
+            [
+              410,
+              298
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-3-6",
+          "label": "N",
+          "kind": "keyboard",
+          "outline": [
+            [
+              454,
+              269.3333
+            ],
+            [
+              488.6667,
+              269.3333
+            ],
+            [
+              488.6667,
+              302.6667
+            ],
+            [
+              453.3333,
+              302.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              455.3333,
+              270.6667
+            ],
+            [
+              486.6667,
+              270.6667
+            ],
+            [
+              486,
+              298
+            ],
+            [
+              454.6667,
+              298
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-3-7",
+          "label": "M",
+          "kind": "keyboard",
+          "outline": [
+            [
+              500,
+              269.3333
+            ],
+            [
+              534.6667,
+              269.3333
+            ],
+            [
+              534.6667,
+              302.6667
+            ],
+            [
+              499.3333,
+              302.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              501.3333,
+              270.6667
+            ],
+            [
+              532.6667,
+              270.6667
+            ],
+            [
+              532,
+              298
+            ],
+            [
+              500.6667,
+              298
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-3-8",
+          "label": ",",
+          "kind": "keyboard",
+          "outline": [
+            [
+              544.6667,
+              269.3333
+            ],
+            [
+              579.3333,
+              269.3333
+            ],
+            [
+              579.3333,
+              302.6667
+            ],
+            [
+              544,
+              302.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              546,
+              270.6667
+            ],
+            [
+              577.3333,
+              270.6667
+            ],
+            [
+              576.6667,
+              298
+            ],
+            [
+              545.3333,
+              298
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-3-9",
+          "label": ".",
+          "kind": "keyboard",
+          "outline": [
+            [
+              588.6667,
+              269.3333
+            ],
+            [
+              623.3333,
+              269.3333
+            ],
+            [
+              623.3333,
+              302.6667
+            ],
+            [
+              588,
+              302.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              590,
+              270.6667
+            ],
+            [
+              621.3333,
+              270.6667
+            ],
+            [
+              620.6667,
+              298
+            ],
+            [
+              589.3333,
+              298
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-3-10",
+          "label": "/",
+          "kind": "keyboard",
+          "outline": [
+            [
+              634,
+              269.3333
+            ],
+            [
+              668.6667,
+              269.3333
+            ],
+            [
+              668.6667,
+              302.6667
+            ],
+            [
+              633.3333,
+              302.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              635.3333,
+              270.6667
+            ],
+            [
+              666.6667,
+              270.6667
+            ],
+            [
+              666,
+              298
+            ],
+            [
+              634.6667,
+              298
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-3-11",
+          "label": "Inverse",
+          "kind": "keyboard",
+          "outline": [
+            [
+              679.3333,
+              269.3333
+            ],
+            [
+              714,
+              269.3333
+            ],
+            [
+              714,
+              302.6667
+            ],
+            [
+              678.6667,
+              302.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              680.6667,
+              270.6667
+            ],
+            [
+              712,
+              270.6667
+            ],
+            [
+              711.3333,
+              298
+            ],
+            [
+              680,
+              298
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-3-12",
+          "label": "Shift",
+          "kind": "keyboard",
+          "outline": [
+            [
+              724,
+              269.3333
+            ],
+            [
+              775.3333,
+              269.3333
+            ],
+            [
+              775.3333,
+              302.6667
+            ],
+            [
+              723.3333,
+              302.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              725.3333,
+              270.6667
+            ],
+            [
+              773.3333,
+              270.6667
+            ],
+            [
+              772.6667,
+              298
+            ],
+            [
+              724.6667,
+              298
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-4-0",
+          "label": "Space",
+          "kind": "keyboard",
+          "outline": [
+            [
+              252.6667,
+              316.6667
+            ],
+            [
+              648,
+              316.6667
+            ],
+            [
+              648,
+              346.6667
+            ],
+            [
+              252,
+              346.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              254,
+              318
+            ],
+            [
+              646,
+              318
+            ],
+            [
+              645.3333,
+              342
+            ],
+            [
+              253.3333,
+              342
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "console-reset",
+          "label": "System Reset",
+          "action": "Reset",
+          "kind": "console",
+          "outline": [
+            [
+              832,
+              141
+            ],
+            [
+              892,
+              141
+            ],
+            [
+              892,
+              177
+            ],
+            [
+              830,
+              177
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              834,
+              143.33333333333334
+            ],
+            [
+              892,
+              143.33333333333334
+            ],
+            [
+              890,
+              166.66666666666666
+            ],
+            [
+              834,
+              168
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "console-option",
+          "label": "Option",
+          "action": "Option",
+          "kind": "console",
+          "outline": [
+            [
+              832,
+              185
+            ],
+            [
+              892,
+              185
+            ],
+            [
+              892,
+              221
+            ],
+            [
+              830,
+              221
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              832.6666666666666,
+              186
+            ],
+            [
+              891.3333333333334,
+              186.66666666666666
+            ],
+            [
+              890,
+              214
+            ],
+            [
+              832,
+              213.33333333333334
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "console-select",
+          "label": "Select",
+          "action": "Select",
+          "kind": "console",
+          "outline": [
+            [
+              832,
+              229
+            ],
+            [
+              892,
+              229
+            ],
+            [
+              892,
+              265
+            ],
+            [
+              830,
+              265
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              831.3333333333334,
+              230
+            ],
+            [
+              891.3333333333334,
+              230
+            ],
+            [
+              888.6666666666666,
+              256
+            ],
+            [
+              830.6666666666666,
+              256
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "console-start",
+          "label": "Start",
+          "action": "Start",
+          "kind": "console",
+          "outline": [
+            [
+              832,
+              273
+            ],
+            [
+              892,
+              273
+            ],
+            [
+              892,
+              309
+            ],
+            [
+              830,
+              309
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              830,
+              274
+            ],
+            [
+              891.3333333333334,
+              274
+            ],
+            [
+              888.6666666666666,
+              299.3333333333333
+            ],
+            [
+              830,
+              299.3333333333333
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        }
+      ]
+    },
+    "130xe": {
+      "source": "atari-130xe-frontal.jpg",
+      "referenceSize": [
+        1000,
+        750
+      ],
+      "keys": [
+        {
+          "id": "key-0-0",
+          "label": "Esc",
+          "kind": "keyboard",
+          "outline": [
+            [
+              128.0382,
+              368.4896
+            ],
+            [
+              166.6667,
+              369.3576
+            ],
+            [
+              161.4583,
+              413.6285
+            ],
+            [
+              122.8299,
+              414.9306
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              128.0382,
+              368.4896
+            ],
+            [
+              166.6667,
+              369.3576
+            ],
+            [
+              161.4583,
+              401.0417
+            ],
+            [
+              122.8299,
+              402.3438
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-0-1",
+          "label": "1",
+          "kind": "keyboard",
+          "outline": [
+            [
+              180.1215,
+              368.9236
+            ],
+            [
+              219.184,
+              369.3576
+            ],
+            [
+              214.4097,
+              414.4965
+            ],
+            [
+              176.6493,
+              415.7986
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              180.1215,
+              368.9236
+            ],
+            [
+              219.184,
+              369.3576
+            ],
+            [
+              214.4097,
+              401.9097
+            ],
+            [
+              176.6493,
+              403.2118
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-0-2",
+          "label": "2",
+          "kind": "keyboard",
+          "outline": [
+            [
+              230.4688,
+              368.9236
+            ],
+            [
+              268.2292,
+              368.9236
+            ],
+            [
+              264.3229,
+              414.9306
+            ],
+            [
+              226.5625,
+              416.2326
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              230.4688,
+              368.9236
+            ],
+            [
+              268.2292,
+              368.9236
+            ],
+            [
+              264.3229,
+              402.3438
+            ],
+            [
+              226.5625,
+              403.6458
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-0-3",
+          "label": "3",
+          "kind": "keyboard",
+          "outline": [
+            [
+              279.9479,
+              368.9236
+            ],
+            [
+              318.5764,
+              368.4896
+            ],
+            [
+              316.4063,
+              414.4965
+            ],
+            [
+              277.7778,
+              416.2326
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              279.9479,
+              368.9236
+            ],
+            [
+              318.5764,
+              368.4896
+            ],
+            [
+              316.4063,
+              401.9097
+            ],
+            [
+              277.7778,
+              403.6458
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-0-4",
+          "label": "4",
+          "kind": "keyboard",
+          "outline": [
+            [
+              332.0313,
+              368.4896
+            ],
+            [
+              370.6597,
+              368.4896
+            ],
+            [
+              367.6215,
+              413.6285
+            ],
+            [
+              329.8611,
+              415.3646
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              332.0313,
+              368.4896
+            ],
+            [
+              370.6597,
+              368.4896
+            ],
+            [
+              367.6215,
+              401.0417
+            ],
+            [
+              329.8611,
+              402.7778
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-0-5",
+          "label": "5",
+          "kind": "keyboard",
+          "outline": [
+            [
+              383.6806,
+              368.9236
+            ],
+            [
+              421.875,
+              368.4896
+            ],
+            [
+              419.7049,
+              413.1944
+            ],
+            [
+              381.5104,
+              414.9306
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              383.6806,
+              368.9236
+            ],
+            [
+              421.875,
+              368.4896
+            ],
+            [
+              419.7049,
+              400.6076
+            ],
+            [
+              381.5104,
+              402.3438
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-0-6",
+          "label": "6",
+          "kind": "keyboard",
+          "outline": [
+            [
+              434.4618,
+              368.9236
+            ],
+            [
+              472.2222,
+              368.0556
+            ],
+            [
+              471.3542,
+              412.7604
+            ],
+            [
+              432.7257,
+              414.4965
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              434.4618,
+              368.9236
+            ],
+            [
+              472.2222,
+              368.0556
+            ],
+            [
+              471.3542,
+              400.1736
+            ],
+            [
+              432.7257,
+              401.9097
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-0-7",
+          "label": "7",
+          "kind": "keyboard",
+          "outline": [
+            [
+              485.6771,
+              368.4896
+            ],
+            [
+              524.3056,
+              368.4896
+            ],
+            [
+              523.4375,
+              413.6285
+            ],
+            [
+              484.375,
+              415.3646
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              485.6771,
+              368.4896
+            ],
+            [
+              524.3056,
+              368.4896
+            ],
+            [
+              523.4375,
+              401.0417
+            ],
+            [
+              484.375,
+              402.7778
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-0-8",
+          "label": "8",
+          "kind": "keyboard",
+          "outline": [
+            [
+              536.0243,
+              368.4896
+            ],
+            [
+              573.3507,
+              368.4896
+            ],
+            [
+              575.0868,
+              413.1944
+            ],
+            [
+              535.1563,
+              415.7986
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              536.0243,
+              368.4896
+            ],
+            [
+              573.3507,
+              368.4896
+            ],
+            [
+              575.0868,
+              400.6076
+            ],
+            [
+              535.1563,
+              403.2118
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-0-9",
+          "label": "9",
+          "kind": "keyboard",
+          "outline": [
+            [
+              586.8056,
+              368.4896
+            ],
+            [
+              623.6979,
+              368.9236
+            ],
+            [
+              627.6042,
+              412.7604
+            ],
+            [
+              588.5417,
+              415.3646
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              586.8056,
+              368.4896
+            ],
+            [
+              623.6979,
+              368.9236
+            ],
+            [
+              627.6042,
+              400.1736
+            ],
+            [
+              588.5417,
+              402.7778
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-0-10",
+          "label": "0",
+          "kind": "keyboard",
+          "outline": [
+            [
+              637.5868,
+              368.9236
+            ],
+            [
+              674.0451,
+              368.9236
+            ],
+            [
+              677.5174,
+              413.1944
+            ],
+            [
+              640.191,
+              415.3646
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              637.5868,
+              368.9236
+            ],
+            [
+              674.0451,
+              368.9236
+            ],
+            [
+              677.5174,
+              400.6076
+            ],
+            [
+              640.191,
+              402.7778
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-0-11",
+          "label": "<",
+          "kind": "keyboard",
+          "outline": [
+            [
+              685.7639,
+              368.4896
+            ],
+            [
+              722.2222,
+              368.4896
+            ],
+            [
+              726.9965,
+              412.7604
+            ],
+            [
+              690.1042,
+              414.9306
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              685.7639,
+              368.4896
+            ],
+            [
+              722.2222,
+              368.4896
+            ],
+            [
+              726.9965,
+              400.1736
+            ],
+            [
+              690.1042,
+              402.3438
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-0-12",
+          "label": ">",
+          "kind": "keyboard",
+          "outline": [
+            [
+              734.809,
+              368.9236
+            ],
+            [
+              770.8333,
+              368.4896
+            ],
+            [
+              776.9097,
+              412.7604
+            ],
+            [
+              740.4514,
+              414.9306
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              734.809,
+              368.9236
+            ],
+            [
+              770.8333,
+              368.4896
+            ],
+            [
+              776.9097,
+              400.1736
+            ],
+            [
+              740.4514,
+              402.3438
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-0-13",
+          "label": "Backspace",
+          "kind": "keyboard",
+          "outline": [
+            [
+              782.1181,
+              368.4896
+            ],
+            [
+              816.8403,
+              368.0556
+            ],
+            [
+              822.9167,
+              411.8924
+            ],
+            [
+              789.0625,
+              413.6285
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              782.1181,
+              368.4896
+            ],
+            [
+              816.8403,
+              368.0556
+            ],
+            [
+              822.9167,
+              399.3056
+            ],
+            [
+              789.0625,
+              401.0417
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-0-14",
+          "label": "Break",
+          "kind": "keyboard",
+          "outline": [
+            [
+              828.9931,
+              368.9236
+            ],
+            [
+              861.1111,
+              368.4896
+            ],
+            [
+              865.8854,
+              411.4583
+            ],
+            [
+              835.0694,
+              413.6285
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              828.9931,
+              368.9236
+            ],
+            [
+              861.1111,
+              368.4896
+            ],
+            [
+              865.8854,
+              398.8715
+            ],
+            [
+              835.0694,
+              401.0417
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-1-0",
+          "label": "Tab",
+          "kind": "keyboard",
+          "outline": [
+            [
+              124.566,
+              419.2708
+            ],
+            [
+              187.5,
+              419.2708
+            ],
+            [
+              184.4618,
+              462.6736
+            ],
+            [
+              119.7917,
+              465.7118
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              124.566,
+              419.2708
+            ],
+            [
+              187.5,
+              419.2708
+            ],
+            [
+              184.4618,
+              450.0868
+            ],
+            [
+              119.7917,
+              453.125
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-1-1",
+          "label": "Q",
+          "kind": "keyboard",
+          "outline": [
+            [
+              202.691,
+              418.8368
+            ],
+            [
+              240.4514,
+              418.8368
+            ],
+            [
+              236.9792,
+              461.8056
+            ],
+            [
+              198.3507,
+              464.8438
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              202.691,
+              418.8368
+            ],
+            [
+              240.4514,
+              418.8368
+            ],
+            [
+              236.9792,
+              449.2188
+            ],
+            [
+              198.3507,
+              452.2569
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-1-2",
+          "label": "W",
+          "kind": "keyboard",
+          "outline": [
+            [
+              253.9063,
+              419.2708
+            ],
+            [
+              290.7986,
+              418.8368
+            ],
+            [
+              288.6285,
+              461.8056
+            ],
+            [
+              250,
+              463.9757
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              253.9063,
+              419.2708
+            ],
+            [
+              290.7986,
+              418.8368
+            ],
+            [
+              288.6285,
+              449.2188
+            ],
+            [
+              250,
+              451.3889
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-1-3",
+          "label": "E",
+          "kind": "keyboard",
+          "outline": [
+            [
+              304.6875,
+              419.2708
+            ],
+            [
+              342.8819,
+              418.8368
+            ],
+            [
+              342.0139,
+              461.3715
+            ],
+            [
+              301.6493,
+              464.8438
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              304.6875,
+              419.2708
+            ],
+            [
+              342.8819,
+              418.8368
+            ],
+            [
+              342.0139,
+              448.7847
+            ],
+            [
+              301.6493,
+              452.2569
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-1-4",
+          "label": "R",
+          "kind": "keyboard",
+          "outline": [
+            [
+              357.2049,
+              418.8368
+            ],
+            [
+              395.3993,
+              418.8368
+            ],
+            [
+              395.3993,
+              461.3715
+            ],
+            [
+              355.4688,
+              464.8438
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              357.2049,
+              418.8368
+            ],
+            [
+              395.3993,
+              418.8368
+            ],
+            [
+              395.3993,
+              448.7847
+            ],
+            [
+              355.4688,
+              452.2569
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-1-5",
+          "label": "T",
+          "kind": "keyboard",
+          "outline": [
+            [
+              409.7222,
+              418.8368
+            ],
+            [
+              448.7847,
+              418.4028
+            ],
+            [
+              448.3507,
+              461.3715
+            ],
+            [
+              408.4201,
+              464.4097
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              409.7222,
+              418.8368
+            ],
+            [
+              448.7847,
+              418.4028
+            ],
+            [
+              448.3507,
+              448.7847
+            ],
+            [
+              408.4201,
+              451.8229
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-1-6",
+          "label": "Y",
+          "kind": "keyboard",
+          "outline": [
+            [
+              462.6736,
+              418.4028
+            ],
+            [
+              500.434,
+              417.9688
+            ],
+            [
+              501.7361,
+              461.3715
+            ],
+            [
+              461.8056,
+              463.9757
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              462.6736,
+              418.4028
+            ],
+            [
+              500.434,
+              417.9688
+            ],
+            [
+              501.7361,
+              448.7847
+            ],
+            [
+              461.8056,
+              451.3889
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-1-7",
+          "label": "U",
+          "kind": "keyboard",
+          "outline": [
+            [
+              514.7569,
+              418.4028
+            ],
+            [
+              551.6493,
+              417.5347
+            ],
+            [
+              555.5556,
+              460.9375
+            ],
+            [
+              515.191,
+              463.5417
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              514.7569,
+              418.4028
+            ],
+            [
+              551.6493,
+              417.5347
+            ],
+            [
+              555.5556,
+              448.3507
+            ],
+            [
+              515.191,
+              450.9549
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-1-8",
+          "label": "I",
+          "kind": "keyboard",
+          "outline": [
+            [
+              566.8403,
+              417.1007
+            ],
+            [
+              603.7326,
+              417.1007
+            ],
+            [
+              606.3368,
+              460.5035
+            ],
+            [
+              569.4444,
+              463.1076
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              566.8403,
+              417.1007
+            ],
+            [
+              603.7326,
+              417.1007
+            ],
+            [
+              606.3368,
+              447.9167
+            ],
+            [
+              569.4444,
+              450.5208
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-1-9",
+          "label": "O",
+          "kind": "keyboard",
+          "outline": [
+            [
+              618.0556,
+              416.6667
+            ],
+            [
+              652.7778,
+              416.6667
+            ],
+            [
+              657.9861,
+              459.6354
+            ],
+            [
+              621.0938,
+              462.2396
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              618.0556,
+              416.6667
+            ],
+            [
+              652.7778,
+              416.6667
+            ],
+            [
+              657.9861,
+              447.0486
+            ],
+            [
+              621.0938,
+              449.6528
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-1-10",
+          "label": "P",
+          "kind": "keyboard",
+          "outline": [
+            [
+              667.1007,
+              416.2326
+            ],
+            [
+              702.691,
+              416.2326
+            ],
+            [
+              709.2014,
+              459.2014
+            ],
+            [
+              673.1771,
+              462.2396
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              667.1007,
+              416.2326
+            ],
+            [
+              702.691,
+              416.2326
+            ],
+            [
+              709.2014,
+              446.6146
+            ],
+            [
+              673.1771,
+              449.6528
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-1-11",
+          "label": "-",
+          "kind": "keyboard",
+          "outline": [
+            [
+              715.7118,
+              416.2326
+            ],
+            [
+              749.566,
+              415.7986
+            ],
+            [
+              756.9444,
+              457.8993
+            ],
+            [
+              722.6563,
+              460.9375
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              715.7118,
+              416.2326
+            ],
+            [
+              749.566,
+              415.7986
+            ],
+            [
+              756.9444,
+              445.3125
+            ],
+            [
+              722.6563,
+              448.3507
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-1-12",
+          "label": "=",
+          "kind": "keyboard",
+          "outline": [
+            [
+              763.0208,
+              415.3646
+            ],
+            [
+              797.309,
+              414.9306
+            ],
+            [
+              804.6875,
+              457.0313
+            ],
+            [
+              769.5313,
+              460.5035
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              763.0208,
+              415.3646
+            ],
+            [
+              797.309,
+              414.9306
+            ],
+            [
+              804.6875,
+              444.4444
+            ],
+            [
+              769.5313,
+              447.9167
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-1-13",
+          "label": "Return",
+          "kind": "keyboard",
+          "outline": [
+            [
+              810.3299,
+              414.9306
+            ],
+            [
+              862.4132,
+              414.9306
+            ],
+            [
+              872.3958,
+              456.5972
+            ],
+            [
+              819.0104,
+              459.6354
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              810.3299,
+              414.9306
+            ],
+            [
+              862.4132,
+              414.9306
+            ],
+            [
+              872.3958,
+              444.0104
+            ],
+            [
+              819.0104,
+              447.0486
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-2-0",
+          "label": "Ctrl",
+          "kind": "keyboard",
+          "outline": [
+            [
+              121.0938,
+              467.4479
+            ],
+            [
+              198.3507,
+              467.0139
+            ],
+            [
+              197.4826,
+              512.5868
+            ],
+            [
+              115.4514,
+              514.7569
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              121.0938,
+              467.4479
+            ],
+            [
+              198.3507,
+              467.0139
+            ],
+            [
+              197.4826,
+              500
+            ],
+            [
+              115.4514,
+              502.1701
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-2-1",
+          "label": "A",
+          "kind": "keyboard",
+          "outline": [
+            [
+              212.6736,
+              467.4479
+            ],
+            [
+              250.434,
+              467.0139
+            ],
+            [
+              248.2639,
+              511.2847
+            ],
+            [
+              207.8993,
+              514.3229
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              212.6736,
+              467.4479
+            ],
+            [
+              250.434,
+              467.0139
+            ],
+            [
+              248.2639,
+              498.6979
+            ],
+            [
+              207.8993,
+              501.7361
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-2-2",
+          "label": "S",
+          "kind": "keyboard",
+          "outline": [
+            [
+              265.625,
+              467.0139
+            ],
+            [
+              302.9514,
+              466.5799
+            ],
+            [
+              301.2153,
+              511.2847
+            ],
+            [
+              260.8507,
+              514.3229
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              265.625,
+              467.0139
+            ],
+            [
+              302.9514,
+              466.5799
+            ],
+            [
+              301.2153,
+              498.6979
+            ],
+            [
+              260.8507,
+              501.7361
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-2-3",
+          "label": "D",
+          "kind": "keyboard",
+          "outline": [
+            [
+              318.5764,
+              466.5799
+            ],
+            [
+              355.9028,
+              466.1458
+            ],
+            [
+              356.3368,
+              511.2847
+            ],
+            [
+              314.6701,
+              513.8889
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              318.5764,
+              466.5799
+            ],
+            [
+              355.9028,
+              466.1458
+            ],
+            [
+              356.3368,
+              498.6979
+            ],
+            [
+              314.6701,
+              501.3021
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-2-4",
+          "label": "F",
+          "kind": "keyboard",
+          "outline": [
+            [
+              371.5278,
+              466.1458
+            ],
+            [
+              409.2882,
+              466.1458
+            ],
+            [
+              410.1563,
+              510.4167
+            ],
+            [
+              369.3576,
+              513.4549
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              371.5278,
+              466.1458
+            ],
+            [
+              409.2882,
+              466.1458
+            ],
+            [
+              410.1563,
+              497.8299
+            ],
+            [
+              369.3576,
+              500.8681
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-2-5",
+          "label": "G",
+          "kind": "keyboard",
+          "outline": [
+            [
+              424.4792,
+              466.1458
+            ],
+            [
+              462.2396,
+              465.7118
+            ],
+            [
+              463.5417,
+              510.4167
+            ],
+            [
+              422.309,
+              512.5868
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              424.4792,
+              466.1458
+            ],
+            [
+              462.2396,
+              465.7118
+            ],
+            [
+              463.5417,
+              497.8299
+            ],
+            [
+              422.309,
+              500
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-2-6",
+          "label": "H",
+          "kind": "keyboard",
+          "outline": [
+            [
+              476.9965,
+              465.7118
+            ],
+            [
+              515.625,
+              465.7118
+            ],
+            [
+              517.7951,
+              509.9826
+            ],
+            [
+              475.6944,
+              512.5868
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              476.9965,
+              465.7118
+            ],
+            [
+              515.625,
+              465.7118
+            ],
+            [
+              517.7951,
+              497.3958
+            ],
+            [
+              475.6944,
+              500
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-2-7",
+          "label": "J",
+          "kind": "keyboard",
+          "outline": [
+            [
+              530.3819,
+              465.2778
+            ],
+            [
+              568.5764,
+              464.8438
+            ],
+            [
+              572.0486,
+              509.1146
+            ],
+            [
+              530.3819,
+              511.7188
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              530.3819,
+              465.2778
+            ],
+            [
+              568.5764,
+              464.8438
+            ],
+            [
+              572.0486,
+              496.5278
+            ],
+            [
+              530.3819,
+              499.1319
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-2-8",
+          "label": "K",
+          "kind": "keyboard",
+          "outline": [
+            [
+              584.2014,
+              464.8438
+            ],
+            [
+              620.6597,
+              463.9757
+            ],
+            [
+              626.7361,
+              508.6806
+            ],
+            [
+              586.8056,
+              511.7188
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              584.2014,
+              464.8438
+            ],
+            [
+              620.6597,
+              463.9757
+            ],
+            [
+              626.7361,
+              496.0938
+            ],
+            [
+              586.8056,
+              499.1319
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-2-9",
+          "label": "L",
+          "kind": "keyboard",
+          "outline": [
+            [
+              636.2847,
+              463.5417
+            ],
+            [
+              671.875,
+              463.5417
+            ],
+            [
+              679.2535,
+              507.3785
+            ],
+            [
+              642.3611,
+              509.9826
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              636.2847,
+              463.5417
+            ],
+            [
+              671.875,
+              463.5417
+            ],
+            [
+              679.2535,
+              494.7917
+            ],
+            [
+              642.3611,
+              497.3958
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-2-10",
+          "label": ";",
+          "kind": "keyboard",
+          "outline": [
+            [
+              688.3681,
+              463.1076
+            ],
+            [
+              723.0903,
+              463.1076
+            ],
+            [
+              729.1667,
+              506.5104
+            ],
+            [
+              694.4444,
+              509.5486
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              688.3681,
+              463.1076
+            ],
+            [
+              723.0903,
+              463.1076
+            ],
+            [
+              729.1667,
+              493.9236
+            ],
+            [
+              694.4444,
+              496.9618
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-2-11",
+          "label": "+",
+          "kind": "keyboard",
+          "outline": [
+            [
+              736.9792,
+              462.6736
+            ],
+            [
+              771.7014,
+              461.8056
+            ],
+            [
+              779.5139,
+              505.6424
+            ],
+            [
+              743.4896,
+              509.1146
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              736.9792,
+              462.6736
+            ],
+            [
+              771.7014,
+              461.8056
+            ],
+            [
+              779.5139,
+              493.0556
+            ],
+            [
+              743.4896,
+              496.5278
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-2-12",
+          "label": "*",
+          "kind": "keyboard",
+          "outline": [
+            [
+              785.5903,
+              461.8056
+            ],
+            [
+              819.8785,
+              461.8056
+            ],
+            [
+              828.125,
+              505.2083
+            ],
+            [
+              792.1007,
+              508.2465
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              785.5903,
+              461.8056
+            ],
+            [
+              819.8785,
+              461.8056
+            ],
+            [
+              828.125,
+              492.6215
+            ],
+            [
+              792.1007,
+              495.6597
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-2-13",
+          "label": "Caps",
+          "kind": "keyboard",
+          "outline": [
+            [
+              832.0313,
+              461.8056
+            ],
+            [
+              876.7361,
+              460.9375
+            ],
+            [
+              885.4167,
+              503.4722
+            ],
+            [
+              840.2778,
+              506.9444
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              832.0313,
+              461.8056
+            ],
+            [
+              876.7361,
+              460.9375
+            ],
+            [
+              885.4167,
+              490.8854
+            ],
+            [
+              840.2778,
+              494.3576
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-3-0",
+          "label": "Shift",
+          "kind": "keyboard",
+          "outline": [
+            [
+              114.1493,
+              516.059
+            ],
+            [
+              220.9201,
+              515.625
+            ],
+            [
+              217.8819,
+              560.7639
+            ],
+            [
+              107.6389,
+              562.934
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              114.1493,
+              516.059
+            ],
+            [
+              220.9201,
+              515.625
+            ],
+            [
+              217.8819,
+              548.1771
+            ],
+            [
+              107.6389,
+              550.3472
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-3-1",
+          "label": "Z",
+          "kind": "keyboard",
+          "outline": [
+            [
+              236.1111,
+              516.4931
+            ],
+            [
+              276.9097,
+              515.625
+            ],
+            [
+              274.3056,
+              559.8958
+            ],
+            [
+              229.6007,
+              562.5
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              236.1111,
+              516.4931
+            ],
+            [
+              276.9097,
+              515.625
+            ],
+            [
+              274.3056,
+              547.309
+            ],
+            [
+              229.6007,
+              549.9132
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-3-2",
+          "label": "X",
+          "kind": "keyboard",
+          "outline": [
+            [
+              290.7986,
+              516.059
+            ],
+            [
+              330.2951,
+              515.625
+            ],
+            [
+              327.691,
+              559.0278
+            ],
+            [
+              286.0243,
+              562.066
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              290.7986,
+              516.059
+            ],
+            [
+              330.2951,
+              515.625
+            ],
+            [
+              327.691,
+              546.441
+            ],
+            [
+              286.0243,
+              549.4792
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-3-3",
+          "label": "C",
+          "kind": "keyboard",
+          "outline": [
+            [
+              343.75,
+              516.059
+            ],
+            [
+              382.8125,
+              515.191
+            ],
+            [
+              381.9444,
+              558.1597
+            ],
+            [
+              340.2778,
+              562.5
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              343.75,
+              516.059
+            ],
+            [
+              382.8125,
+              515.191
+            ],
+            [
+              381.9444,
+              545.5729
+            ],
+            [
+              340.2778,
+              549.9132
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-3-4",
+          "label": "V",
+          "kind": "keyboard",
+          "outline": [
+            [
+              399.3056,
+              515.191
+            ],
+            [
+              437.066,
+              514.7569
+            ],
+            [
+              438.3681,
+              558.5938
+            ],
+            [
+              396.2674,
+              561.6319
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              399.3056,
+              515.191
+            ],
+            [
+              437.066,
+              514.7569
+            ],
+            [
+              438.3681,
+              546.0069
+            ],
+            [
+              396.2674,
+              549.0451
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-3-5",
+          "label": "B",
+          "kind": "keyboard",
+          "outline": [
+            [
+              453.9931,
+              514.7569
+            ],
+            [
+              491.3194,
+              514.3229
+            ],
+            [
+              493.9236,
+              557.7257
+            ],
+            [
+              451.8229,
+              561.1979
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              453.9931,
+              514.7569
+            ],
+            [
+              491.3194,
+              514.3229
+            ],
+            [
+              493.9236,
+              545.1389
+            ],
+            [
+              451.8229,
+              548.6111
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-3-6",
+          "label": "N",
+          "kind": "keyboard",
+          "outline": [
+            [
+              506.5104,
+              513.8889
+            ],
+            [
+              543.8368,
+              513.4549
+            ],
+            [
+              548.1771,
+              556.4236
+            ],
+            [
+              506.0764,
+              559.8958
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              506.5104,
+              513.8889
+            ],
+            [
+              543.8368,
+              513.4549
+            ],
+            [
+              548.1771,
+              543.8368
+            ],
+            [
+              506.0764,
+              547.309
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-3-7",
+          "label": "M",
+          "kind": "keyboard",
+          "outline": [
+            [
+              560.3299,
+              513.4549
+            ],
+            [
+              596.7882,
+              512.5868
+            ],
+            [
+              603.7326,
+              555.9896
+            ],
+            [
+              562.934,
+              559.0278
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              560.3299,
+              513.4549
+            ],
+            [
+              596.7882,
+              512.5868
+            ],
+            [
+              603.7326,
+              543.4028
+            ],
+            [
+              562.934,
+              546.441
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-3-8",
+          "label": ",",
+          "kind": "keyboard",
+          "outline": [
+            [
+              613.7153,
+              512.1528
+            ],
+            [
+              650.1736,
+              511.2847
+            ],
+            [
+              656.25,
+              554.6875
+            ],
+            [
+              619.7917,
+              558.1597
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              613.7153,
+              512.1528
+            ],
+            [
+              650.1736,
+              511.2847
+            ],
+            [
+              656.25,
+              542.1007
+            ],
+            [
+              619.7917,
+              545.5729
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-3-9",
+          "label": ".",
+          "kind": "keyboard",
+          "outline": [
+            [
+              666.2326,
+              510.8507
+            ],
+            [
+              702.2569,
+              509.9826
+            ],
+            [
+              708.7674,
+              553.3854
+            ],
+            [
+              672.7431,
+              556.8576
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              666.2326,
+              510.8507
+            ],
+            [
+              702.2569,
+              509.9826
+            ],
+            [
+              708.7674,
+              540.7986
+            ],
+            [
+              672.7431,
+              544.2708
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-3-10",
+          "label": "/",
+          "kind": "keyboard",
+          "outline": [
+            [
+              718.75,
+              509.5486
+            ],
+            [
+              753.9063,
+              508.6806
+            ],
+            [
+              760.4167,
+              552.0833
+            ],
+            [
+              724.8264,
+              555.1215
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              718.75,
+              509.5486
+            ],
+            [
+              753.9063,
+              508.6806
+            ],
+            [
+              760.4167,
+              539.4965
+            ],
+            [
+              724.8264,
+              542.5347
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-3-11",
+          "label": "Shift",
+          "kind": "keyboard",
+          "outline": [
+            [
+              769.9653,
+              508.2465
+            ],
+            [
+              837.6736,
+              506.9444
+            ],
+            [
+              847.2222,
+              549.9132
+            ],
+            [
+              777.7778,
+              553.8194
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              769.9653,
+              508.2465
+            ],
+            [
+              837.6736,
+              506.9444
+            ],
+            [
+              847.2222,
+              537.3264
+            ],
+            [
+              777.7778,
+              541.2326
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-3-12",
+          "label": "Inverse",
+          "kind": "keyboard",
+          "outline": [
+            [
+              851.1285,
+              506.5104
+            ],
+            [
+              884.1146,
+              505.6424
+            ],
+            [
+              894.0972,
+              548.1771
+            ],
+            [
+              859.375,
+              551.2153
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              851.1285,
+              506.5104
+            ],
+            [
+              884.1146,
+              505.6424
+            ],
+            [
+              894.0972,
+              535.5903
+            ],
+            [
+              859.375,
+              538.6285
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "key-4-0",
+          "label": "Space",
+          "kind": "keyboard",
+          "outline": [
+            [
+              273.4375,
+              564.6701
+            ],
+            [
+              748.2639,
+              557.2917
+            ],
+            [
+              756.0764,
+              607.2049
+            ],
+            [
+              267.3611,
+              615.8854
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              273.4375,
+              564.6701
+            ],
+            [
+              748.2639,
+              557.2917
+            ],
+            [
+              756.0764,
+              589.8438
+            ],
+            [
+              267.3611,
+              598.5243
+            ]
+          ],
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed.",
+          "sourceCapReviewed": true
+        },
+        {
+          "id": "console-help",
+          "label": "Help",
+          "action": "Help",
+          "kind": "console",
+          "outline": [
+            [
+              550.3472222222223,
+              302.9513888888889
+            ],
+            [
+              618.0555555555557,
+              303.3854166666667
+            ],
+            [
+              575.5208333333334,
+              351.12847222222223
+            ],
+            [
+              503.90625000000006,
+              349.8263888888889
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              550.3472222222223,
+              302.9513888888889
+            ],
+            [
+              618.0555555555557,
+              303.3854166666667
+            ],
+            [
+              575.5208333333334,
+              351.12847222222223
+            ],
+            [
+              503.90625000000006,
+              349.8263888888889
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "console-start",
+          "label": "Start",
+          "action": "Start",
+          "kind": "console",
+          "outline": [
+            [
+              621.09375,
+              303.3854166666667
+            ],
+            [
+              687.0659722222223,
+              304.25347222222223
+            ],
+            [
+              647.5694444444445,
+              351.12847222222223
+            ],
+            [
+              578.9930555555555,
+              351.12847222222223
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              621.09375,
+              303.3854166666667
+            ],
+            [
+              687.0659722222223,
+              304.25347222222223
+            ],
+            [
+              647.5694444444445,
+              351.12847222222223
+            ],
+            [
+              578.9930555555555,
+              351.12847222222223
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "console-select",
+          "label": "Select",
+          "action": "Select",
+          "kind": "console",
+          "outline": [
+            [
+              690.5381944444445,
+              304.6875
+            ],
+            [
+              753.0381944444445,
+              305.1215277777778
+            ],
+            [
+              715.7118055555557,
+              351.5625
+            ],
+            [
+              650.1736111111112,
+              351.12847222222223
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              690.5381944444445,
+              304.6875
+            ],
+            [
+              753.0381944444445,
+              305.1215277777778
+            ],
+            [
+              715.7118055555557,
+              351.5625
+            ],
+            [
+              650.1736111111112,
+              351.12847222222223
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "console-option",
+          "label": "Option",
+          "action": "Option",
+          "kind": "console",
+          "outline": [
+            [
+              757.8125000000001,
+              305.5555555555556
+            ],
+            [
+              818.1423611111112,
+              305.98958333333337
+            ],
+            [
+              782.1180555555557,
+              351.9965277777778
+            ],
+            [
+              719.1840277777778,
+              351.9965277777778
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              757.8125000000001,
+              305.5555555555556
+            ],
+            [
+              818.1423611111112,
+              305.98958333333337
+            ],
+            [
+              782.1180555555557,
+              351.9965277777778
+            ],
+            [
+              719.1840277777778,
+              351.9965277777778
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "console-reset",
+          "label": "Reset",
+          "action": "Reset",
+          "kind": "console",
+          "outline": [
+            [
+              822.4826388888889,
+              306.8576388888889
+            ],
+            [
+              884.1145833333334,
+              308.15972222222223
+            ],
+            [
+              850.6944444444445,
+              351.9965277777778
+            ],
+            [
+              785.5902777777778,
+              351.9965277777778
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              822.4826388888889,
+              306.8576388888889
+            ],
+            [
+              884.1145833333334,
+              308.15972222222223
+            ],
+            [
+              850.6944444444445,
+              351.9965277777778
+            ],
+            [
+              785.5902777777778,
+              351.9965277777778
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        }
+      ]
+    },
+    "800xl": {
+      "source": "atari-800xl-front.jpg",
+      "referenceSize": [
+        1000,
+        555.3435
+      ],
+      "keys": [
+        {
+          "id": "key-0-0",
+          "label": "Esc",
+          "kind": "keyboard",
+          "outline": [
+            [
+              62.5,
+              229.1667
+            ],
+            [
+              112.5,
+              229.1667
+            ],
+            [
+              112.5,
+              270
+            ],
+            [
+              61.6667,
+              270
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              64.1667,
+              230.8333
+            ],
+            [
+              110,
+              230.8333
+            ],
+            [
+              109.1667,
+              264.1667
+            ],
+            [
+              63.3333,
+              264.1667
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-0-1",
+          "label": "1",
+          "kind": "keyboard",
+          "outline": [
+            [
+              126.6667,
+              229.1667
+            ],
+            [
+              170,
+              229.1667
+            ],
+            [
+              170,
+              270
+            ],
+            [
+              125.8333,
+              270
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              128.3333,
+              230.8333
+            ],
+            [
+              167.5,
+              230.8333
+            ],
+            [
+              166.6667,
+              264.1667
+            ],
+            [
+              127.5,
+              264.1667
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-0-2",
+          "label": "2",
+          "kind": "keyboard",
+          "outline": [
+            [
+              175.8333,
+              229.1667
+            ],
+            [
+              219.1667,
+              229.1667
+            ],
+            [
+              219.1667,
+              270
+            ],
+            [
+              175,
+              270
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              177.5,
+              230.8333
+            ],
+            [
+              216.6667,
+              230.8333
+            ],
+            [
+              215.8333,
+              264.1667
+            ],
+            [
+              176.6667,
+              264.1667
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-0-3",
+          "label": "3",
+          "kind": "keyboard",
+          "outline": [
+            [
+              226.6667,
+              229.1667
+            ],
+            [
+              268.3333,
+              229.1667
+            ],
+            [
+              268.3333,
+              270
+            ],
+            [
+              225.8333,
+              270
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              228.3333,
+              230.8333
+            ],
+            [
+              265.8333,
+              230.8333
+            ],
+            [
+              265,
+              264.1667
+            ],
+            [
+              227.5,
+              264.1667
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-0-4",
+          "label": "4",
+          "kind": "keyboard",
+          "outline": [
+            [
+              277.5,
+              229.1667
+            ],
+            [
+              319.1667,
+              229.1667
+            ],
+            [
+              319.1667,
+              270
+            ],
+            [
+              276.6667,
+              270
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              279.1667,
+              230.8333
+            ],
+            [
+              316.6667,
+              230.8333
+            ],
+            [
+              315.8333,
+              264.1667
+            ],
+            [
+              278.3333,
+              264.1667
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-0-5",
+          "label": "5",
+          "kind": "keyboard",
+          "outline": [
+            [
+              327.5,
+              229.1667
+            ],
+            [
+              370.8333,
+              229.1667
+            ],
+            [
+              370.8333,
+              270
+            ],
+            [
+              326.6667,
+              270
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              329.1667,
+              230.8333
+            ],
+            [
+              368.3333,
+              230.8333
+            ],
+            [
+              367.5,
+              264.1667
+            ],
+            [
+              328.3333,
+              264.1667
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-0-6",
+          "label": "6",
+          "kind": "keyboard",
+          "outline": [
+            [
+              378.3333,
+              229.1667
+            ],
+            [
+              420.8333,
+              229.1667
+            ],
+            [
+              420.8333,
+              270
+            ],
+            [
+              377.5,
+              270
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              380,
+              230.8333
+            ],
+            [
+              418.3333,
+              230.8333
+            ],
+            [
+              417.5,
+              264.1667
+            ],
+            [
+              379.1667,
+              264.1667
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-0-7",
+          "label": "7",
+          "kind": "keyboard",
+          "outline": [
+            [
+              430,
+              229.1667
+            ],
+            [
+              471.6667,
+              229.1667
+            ],
+            [
+              471.6667,
+              270
+            ],
+            [
+              429.1667,
+              270
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              431.6667,
+              230.8333
+            ],
+            [
+              469.1667,
+              230.8333
+            ],
+            [
+              468.3333,
+              264.1667
+            ],
+            [
+              430.8333,
+              264.1667
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-0-8",
+          "label": "8",
+          "kind": "keyboard",
+          "outline": [
+            [
+              480,
+              229.1667
+            ],
+            [
+              523.3333,
+              229.1667
+            ],
+            [
+              523.3333,
+              270
+            ],
+            [
+              479.1667,
+              270
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              481.6667,
+              230.8333
+            ],
+            [
+              520.8333,
+              230.8333
+            ],
+            [
+              520,
+              264.1667
+            ],
+            [
+              480.8333,
+              264.1667
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-0-9",
+          "label": "9",
+          "kind": "keyboard",
+          "outline": [
+            [
+              532.5,
+              229.1667
+            ],
+            [
+              575,
+              229.1667
+            ],
+            [
+              575,
+              270
+            ],
+            [
+              531.6667,
+              270
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              534.1667,
+              230.8333
+            ],
+            [
+              572.5,
+              230.8333
+            ],
+            [
+              571.6667,
+              264.1667
+            ],
+            [
+              533.3333,
+              264.1667
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-0-10",
+          "label": "0",
+          "kind": "keyboard",
+          "outline": [
+            [
+              582.5,
+              229.1667
+            ],
+            [
+              625,
+              229.1667
+            ],
+            [
+              625,
+              270
+            ],
+            [
+              581.6667,
+              270
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              584.1667,
+              230.8333
+            ],
+            [
+              622.5,
+              230.8333
+            ],
+            [
+              621.6667,
+              264.1667
+            ],
+            [
+              583.3333,
+              264.1667
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-0-11",
+          "label": "<",
+          "kind": "keyboard",
+          "outline": [
+            [
+              632.5,
+              229.1667
+            ],
+            [
+              675,
+              229.1667
+            ],
+            [
+              675,
+              270
+            ],
+            [
+              631.6667,
+              270
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              634.1667,
+              230.8333
+            ],
+            [
+              672.5,
+              230.8333
+            ],
+            [
+              671.6667,
+              264.1667
+            ],
+            [
+              633.3333,
+              264.1667
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-0-12",
+          "label": ">",
+          "kind": "keyboard",
+          "outline": [
+            [
+              683.3333,
+              229.1667
+            ],
+            [
+              726.6667,
+              229.1667
+            ],
+            [
+              726.6667,
+              270
+            ],
+            [
+              682.5,
+              270
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              685,
+              230.8333
+            ],
+            [
+              724.1667,
+              230.8333
+            ],
+            [
+              723.3333,
+              264.1667
+            ],
+            [
+              684.1667,
+              264.1667
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-0-13",
+          "label": "Backspace",
+          "kind": "keyboard",
+          "outline": [
+            [
+              734.1667,
+              229.1667
+            ],
+            [
+              777.5,
+              229.1667
+            ],
+            [
+              777.5,
+              270
+            ],
+            [
+              733.3333,
+              270
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              735.8333,
+              230.8333
+            ],
+            [
+              775,
+              230.8333
+            ],
+            [
+              774.1667,
+              264.1667
+            ],
+            [
+              735,
+              264.1667
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-0-14",
+          "label": "Break",
+          "kind": "keyboard",
+          "outline": [
+            [
+              786.6667,
+              229.1667
+            ],
+            [
+              824.1667,
+              229.1667
+            ],
+            [
+              824.1667,
+              270
+            ],
+            [
+              785.8333,
+              270
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              788.3333,
+              230.8333
+            ],
+            [
+              821.6667,
+              230.8333
+            ],
+            [
+              820.8333,
+              264.1667
+            ],
+            [
+              787.5,
+              264.1667
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-1-0",
+          "label": "Tab",
+          "kind": "keyboard",
+          "outline": [
+            [
+              60,
+              280
+            ],
+            [
+              132.5,
+              280
+            ],
+            [
+              132.5,
+              316.6667
+            ],
+            [
+              59.1667,
+              316.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              61.6667,
+              281.6667
+            ],
+            [
+              130,
+              281.6667
+            ],
+            [
+              129.1667,
+              310.8333
+            ],
+            [
+              60.8333,
+              310.8333
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-1-1",
+          "label": "Q",
+          "kind": "keyboard",
+          "outline": [
+            [
+              147.5,
+              280
+            ],
+            [
+              186.6667,
+              280
+            ],
+            [
+              186.6667,
+              316.6667
+            ],
+            [
+              146.6667,
+              316.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              149.1667,
+              281.6667
+            ],
+            [
+              184.1667,
+              281.6667
+            ],
+            [
+              183.3333,
+              310.8333
+            ],
+            [
+              148.3333,
+              310.8333
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-1-2",
+          "label": "W",
+          "kind": "keyboard",
+          "outline": [
+            [
+              200,
+              280
+            ],
+            [
+              239.1667,
+              280
+            ],
+            [
+              239.1667,
+              316.6667
+            ],
+            [
+              199.1667,
+              316.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              201.6667,
+              281.6667
+            ],
+            [
+              236.6667,
+              281.6667
+            ],
+            [
+              235.8333,
+              310.8333
+            ],
+            [
+              200.8333,
+              310.8333
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-1-3",
+          "label": "E",
+          "kind": "keyboard",
+          "outline": [
+            [
+              250.8333,
+              280
+            ],
+            [
+              290,
+              280
+            ],
+            [
+              290,
+              316.6667
+            ],
+            [
+              250,
+              316.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              252.5,
+              281.6667
+            ],
+            [
+              287.5,
+              281.6667
+            ],
+            [
+              286.6667,
+              310.8333
+            ],
+            [
+              251.6667,
+              310.8333
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-1-4",
+          "label": "R",
+          "kind": "keyboard",
+          "outline": [
+            [
+              301.6667,
+              280
+            ],
+            [
+              340,
+              280
+            ],
+            [
+              340,
+              316.6667
+            ],
+            [
+              300.8333,
+              316.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              303.3333,
+              281.6667
+            ],
+            [
+              337.5,
+              281.6667
+            ],
+            [
+              336.6667,
+              310.8333
+            ],
+            [
+              302.5,
+              310.8333
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-1-5",
+          "label": "T",
+          "kind": "keyboard",
+          "outline": [
+            [
+              352.5,
+              280
+            ],
+            [
+              391.6667,
+              280
+            ],
+            [
+              391.6667,
+              316.6667
+            ],
+            [
+              351.6667,
+              316.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              354.1667,
+              281.6667
+            ],
+            [
+              389.1667,
+              281.6667
+            ],
+            [
+              388.3333,
+              310.8333
+            ],
+            [
+              353.3333,
+              310.8333
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-1-6",
+          "label": "Y",
+          "kind": "keyboard",
+          "outline": [
+            [
+              404.1667,
+              280
+            ],
+            [
+              442.5,
+              280
+            ],
+            [
+              442.5,
+              316.6667
+            ],
+            [
+              403.3333,
+              316.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              405.8333,
+              281.6667
+            ],
+            [
+              440,
+              281.6667
+            ],
+            [
+              439.1667,
+              310.8333
+            ],
+            [
+              405,
+              310.8333
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-1-7",
+          "label": "U",
+          "kind": "keyboard",
+          "outline": [
+            [
+              456.6667,
+              280
+            ],
+            [
+              495,
+              280
+            ],
+            [
+              495,
+              316.6667
+            ],
+            [
+              455.8333,
+              316.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              458.3333,
+              281.6667
+            ],
+            [
+              492.5,
+              281.6667
+            ],
+            [
+              491.6667,
+              310.8333
+            ],
+            [
+              457.5,
+              310.8333
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-1-8",
+          "label": "I",
+          "kind": "keyboard",
+          "outline": [
+            [
+              507.5,
+              280
+            ],
+            [
+              545,
+              280
+            ],
+            [
+              545,
+              316.6667
+            ],
+            [
+              506.6667,
+              316.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              509.1667,
+              281.6667
+            ],
+            [
+              542.5,
+              281.6667
+            ],
+            [
+              541.6667,
+              310.8333
+            ],
+            [
+              508.3333,
+              310.8333
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-1-9",
+          "label": "O",
+          "kind": "keyboard",
+          "outline": [
+            [
+              557.5,
+              280
+            ],
+            [
+              596.6667,
+              280
+            ],
+            [
+              596.6667,
+              316.6667
+            ],
+            [
+              556.6667,
+              316.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              559.1667,
+              281.6667
+            ],
+            [
+              594.1667,
+              281.6667
+            ],
+            [
+              593.3333,
+              310.8333
+            ],
+            [
+              558.3333,
+              310.8333
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-1-10",
+          "label": "P",
+          "kind": "keyboard",
+          "outline": [
+            [
+              608.3333,
+              280
+            ],
+            [
+              647.5,
+              280
+            ],
+            [
+              647.5,
+              316.6667
+            ],
+            [
+              607.5,
+              316.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              610,
+              281.6667
+            ],
+            [
+              645,
+              281.6667
+            ],
+            [
+              644.1667,
+              310.8333
+            ],
+            [
+              609.1667,
+              310.8333
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-1-11",
+          "label": "-",
+          "kind": "keyboard",
+          "outline": [
+            [
+              659.1667,
+              280
+            ],
+            [
+              697.5,
+              280
+            ],
+            [
+              697.5,
+              316.6667
+            ],
+            [
+              658.3333,
+              316.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              660.8333,
+              281.6667
+            ],
+            [
+              695,
+              281.6667
+            ],
+            [
+              694.1667,
+              310.8333
+            ],
+            [
+              660,
+              310.8333
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-1-12",
+          "label": "=",
+          "kind": "keyboard",
+          "outline": [
+            [
+              710,
+              280
+            ],
+            [
+              749.1667,
+              280
+            ],
+            [
+              749.1667,
+              316.6667
+            ],
+            [
+              709.1667,
+              316.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              711.6667,
+              281.6667
+            ],
+            [
+              746.6667,
+              281.6667
+            ],
+            [
+              745.8333,
+              310.8333
+            ],
+            [
+              710.8333,
+              310.8333
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-1-13",
+          "label": "Return",
+          "kind": "keyboard",
+          "outline": [
+            [
+              760,
+              280
+            ],
+            [
+              824.1667,
+              280
+            ],
+            [
+              824.1667,
+              316.6667
+            ],
+            [
+              759.1667,
+              316.6667
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              761.6667,
+              281.6667
+            ],
+            [
+              821.6667,
+              281.6667
+            ],
+            [
+              820.8333,
+              310.8333
+            ],
+            [
+              760.8333,
+              310.8333
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-2-0",
+          "label": "Ctrl",
+          "kind": "keyboard",
+          "outline": [
+            [
+              60,
+              329.1667
+            ],
+            [
+              145,
+              329.1667
+            ],
+            [
+              145,
+              368.3333
+            ],
+            [
+              59.1667,
+              368.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              61.6667,
+              330.8333
+            ],
+            [
+              142.5,
+              330.8333
+            ],
+            [
+              141.6667,
+              362.5
+            ],
+            [
+              60.8333,
+              362.5
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-2-1",
+          "label": "A",
+          "kind": "keyboard",
+          "outline": [
+            [
+              160,
+              329.1667
+            ],
+            [
+              197.5,
+              329.1667
+            ],
+            [
+              197.5,
+              368.3333
+            ],
+            [
+              159.1667,
+              368.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              161.6667,
+              330.8333
+            ],
+            [
+              195,
+              330.8333
+            ],
+            [
+              194.1667,
+              362.5
+            ],
+            [
+              160.8333,
+              362.5
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-2-2",
+          "label": "S",
+          "kind": "keyboard",
+          "outline": [
+            [
+              210,
+              329.1667
+            ],
+            [
+              247.5,
+              329.1667
+            ],
+            [
+              247.5,
+              368.3333
+            ],
+            [
+              209.1667,
+              368.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              211.6667,
+              330.8333
+            ],
+            [
+              245,
+              330.8333
+            ],
+            [
+              244.1667,
+              362.5
+            ],
+            [
+              210.8333,
+              362.5
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-2-3",
+          "label": "D",
+          "kind": "keyboard",
+          "outline": [
+            [
+              260.8333,
+              329.1667
+            ],
+            [
+              298.3333,
+              329.1667
+            ],
+            [
+              298.3333,
+              368.3333
+            ],
+            [
+              260,
+              368.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              262.5,
+              330.8333
+            ],
+            [
+              295.8333,
+              330.8333
+            ],
+            [
+              295,
+              362.5
+            ],
+            [
+              261.6667,
+              362.5
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-2-4",
+          "label": "F",
+          "kind": "keyboard",
+          "outline": [
+            [
+              311.6667,
+              329.1667
+            ],
+            [
+              350,
+              329.1667
+            ],
+            [
+              350,
+              368.3333
+            ],
+            [
+              310.8333,
+              368.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              313.3333,
+              330.8333
+            ],
+            [
+              347.5,
+              330.8333
+            ],
+            [
+              346.6667,
+              362.5
+            ],
+            [
+              312.5,
+              362.5
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-2-5",
+          "label": "G",
+          "kind": "keyboard",
+          "outline": [
+            [
+              364.1667,
+              329.1667
+            ],
+            [
+              401.6667,
+              329.1667
+            ],
+            [
+              401.6667,
+              368.3333
+            ],
+            [
+              363.3333,
+              368.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              365.8333,
+              330.8333
+            ],
+            [
+              399.1667,
+              330.8333
+            ],
+            [
+              398.3333,
+              362.5
+            ],
+            [
+              365,
+              362.5
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-2-6",
+          "label": "H",
+          "kind": "keyboard",
+          "outline": [
+            [
+              415.8333,
+              329.1667
+            ],
+            [
+              453.3333,
+              329.1667
+            ],
+            [
+              453.3333,
+              368.3333
+            ],
+            [
+              415,
+              368.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              417.5,
+              330.8333
+            ],
+            [
+              450.8333,
+              330.8333
+            ],
+            [
+              450,
+              362.5
+            ],
+            [
+              416.6667,
+              362.5
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-2-7",
+          "label": "J",
+          "kind": "keyboard",
+          "outline": [
+            [
+              468.3333,
+              329.1667
+            ],
+            [
+              505,
+              329.1667
+            ],
+            [
+              505,
+              368.3333
+            ],
+            [
+              467.5,
+              368.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              470,
+              330.8333
+            ],
+            [
+              502.5,
+              330.8333
+            ],
+            [
+              501.6667,
+              362.5
+            ],
+            [
+              469.1667,
+              362.5
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-2-8",
+          "label": "K",
+          "kind": "keyboard",
+          "outline": [
+            [
+              519.1667,
+              329.1667
+            ],
+            [
+              557.5,
+              329.1667
+            ],
+            [
+              557.5,
+              368.3333
+            ],
+            [
+              518.3333,
+              368.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              520.8333,
+              330.8333
+            ],
+            [
+              555,
+              330.8333
+            ],
+            [
+              554.1667,
+              362.5
+            ],
+            [
+              520,
+              362.5
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-2-9",
+          "label": "L",
+          "kind": "keyboard",
+          "outline": [
+            [
+              572.5,
+              329.1667
+            ],
+            [
+              609.1667,
+              329.1667
+            ],
+            [
+              609.1667,
+              368.3333
+            ],
+            [
+              571.6667,
+              368.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              574.1667,
+              330.8333
+            ],
+            [
+              606.6667,
+              330.8333
+            ],
+            [
+              605.8333,
+              362.5
+            ],
+            [
+              573.3333,
+              362.5
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-2-10",
+          "label": ";",
+          "kind": "keyboard",
+          "outline": [
+            [
+              623.3333,
+              329.1667
+            ],
+            [
+              661.6667,
+              329.1667
+            ],
+            [
+              661.6667,
+              368.3333
+            ],
+            [
+              622.5,
+              368.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              625,
+              330.8333
+            ],
+            [
+              659.1667,
+              330.8333
+            ],
+            [
+              658.3333,
+              362.5
+            ],
+            [
+              624.1667,
+              362.5
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-2-11",
+          "label": "+",
+          "kind": "keyboard",
+          "outline": [
+            [
+              675,
+              329.1667
+            ],
+            [
+              712.5,
+              329.1667
+            ],
+            [
+              712.5,
+              368.3333
+            ],
+            [
+              674.1667,
+              368.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              676.6667,
+              330.8333
+            ],
+            [
+              710,
+              330.8333
+            ],
+            [
+              709.1667,
+              362.5
+            ],
+            [
+              675.8333,
+              362.5
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-2-12",
+          "label": "*",
+          "kind": "keyboard",
+          "outline": [
+            [
+              726.6667,
+              329.1667
+            ],
+            [
+              765,
+              329.1667
+            ],
+            [
+              765,
+              368.3333
+            ],
+            [
+              725.8333,
+              368.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              728.3333,
+              330.8333
+            ],
+            [
+              762.5,
+              330.8333
+            ],
+            [
+              761.6667,
+              362.5
+            ],
+            [
+              727.5,
+              362.5
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-2-13",
+          "label": "Caps",
+          "kind": "keyboard",
+          "outline": [
+            [
+              778.3333,
+              329.1667
+            ],
+            [
+              825,
+              329.1667
+            ],
+            [
+              825,
+              368.3333
+            ],
+            [
+              777.5,
+              368.3333
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              780,
+              330.8333
+            ],
+            [
+              822.5,
+              330.8333
+            ],
+            [
+              821.6667,
+              362.5
+            ],
+            [
+              779.1667,
+              362.5
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-3-0",
+          "label": "Shift",
+          "kind": "keyboard",
+          "outline": [
+            [
+              56.6667,
+              380.8333
+            ],
+            [
+              172.5,
+              380.8333
+            ],
+            [
+              172.5,
+              420
+            ],
+            [
+              55.8333,
+              420
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              58.3333,
+              382.5
+            ],
+            [
+              170,
+              382.5
+            ],
+            [
+              169.1667,
+              414.1667
+            ],
+            [
+              57.5,
+              414.1667
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-3-1",
+          "label": "Z",
+          "kind": "keyboard",
+          "outline": [
+            [
+              185,
+              380.8333
+            ],
+            [
+              222.5,
+              380.8333
+            ],
+            [
+              222.5,
+              420
+            ],
+            [
+              184.1667,
+              420
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              186.6667,
+              382.5
+            ],
+            [
+              220,
+              382.5
+            ],
+            [
+              219.1667,
+              414.1667
+            ],
+            [
+              185.8333,
+              414.1667
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-3-2",
+          "label": "X",
+          "kind": "keyboard",
+          "outline": [
+            [
+              235.8333,
+              380.8333
+            ],
+            [
+              273.3333,
+              380.8333
+            ],
+            [
+              273.3333,
+              420
+            ],
+            [
+              235,
+              420
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              237.5,
+              382.5
+            ],
+            [
+              270.8333,
+              382.5
+            ],
+            [
+              270,
+              414.1667
+            ],
+            [
+              236.6667,
+              414.1667
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-3-3",
+          "label": "C",
+          "kind": "keyboard",
+          "outline": [
+            [
+              287.5,
+              380.8333
+            ],
+            [
+              324.1667,
+              380.8333
+            ],
+            [
+              324.1667,
+              420
+            ],
+            [
+              286.6667,
+              420
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              289.1667,
+              382.5
+            ],
+            [
+              321.6667,
+              382.5
+            ],
+            [
+              320.8333,
+              414.1667
+            ],
+            [
+              288.3333,
+              414.1667
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-3-4",
+          "label": "V",
+          "kind": "keyboard",
+          "outline": [
+            [
+              340,
+              380.8333
+            ],
+            [
+              376.6667,
+              380.8333
+            ],
+            [
+              376.6667,
+              420
+            ],
+            [
+              339.1667,
+              420
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              341.6667,
+              382.5
+            ],
+            [
+              374.1667,
+              382.5
+            ],
+            [
+              373.3333,
+              414.1667
+            ],
+            [
+              340.8333,
+              414.1667
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-3-5",
+          "label": "B",
+          "kind": "keyboard",
+          "outline": [
+            [
+              391.6667,
+              380.8333
+            ],
+            [
+              428.3333,
+              380.8333
+            ],
+            [
+              428.3333,
+              420
+            ],
+            [
+              390.8333,
+              420
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              393.3333,
+              382.5
+            ],
+            [
+              425.8333,
+              382.5
+            ],
+            [
+              425,
+              414.1667
+            ],
+            [
+              392.5,
+              414.1667
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-3-6",
+          "label": "N",
+          "kind": "keyboard",
+          "outline": [
+            [
+              444.1667,
+              380.8333
+            ],
+            [
+              480,
+              380.8333
+            ],
+            [
+              480,
+              420
+            ],
+            [
+              443.3333,
+              420
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              445.8333,
+              382.5
+            ],
+            [
+              477.5,
+              382.5
+            ],
+            [
+              476.6667,
+              414.1667
+            ],
+            [
+              445,
+              414.1667
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-3-7",
+          "label": "M",
+          "kind": "keyboard",
+          "outline": [
+            [
+              495.8333,
+              380.8333
+            ],
+            [
+              531.6667,
+              380.8333
+            ],
+            [
+              531.6667,
+              420
+            ],
+            [
+              495,
+              420
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              497.5,
+              382.5
+            ],
+            [
+              529.1667,
+              382.5
+            ],
+            [
+              528.3333,
+              414.1667
+            ],
+            [
+              496.6667,
+              414.1667
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-3-8",
+          "label": ",",
+          "kind": "keyboard",
+          "outline": [
+            [
+              547.5,
+              380.8333
+            ],
+            [
+              583.3333,
+              380.8333
+            ],
+            [
+              583.3333,
+              420
+            ],
+            [
+              546.6667,
+              420
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              549.1667,
+              382.5
+            ],
+            [
+              580.8333,
+              382.5
+            ],
+            [
+              580,
+              414.1667
+            ],
+            [
+              548.3333,
+              414.1667
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-3-9",
+          "label": ".",
+          "kind": "keyboard",
+          "outline": [
+            [
+              599.1667,
+              380.8333
+            ],
+            [
+              635.8333,
+              380.8333
+            ],
+            [
+              635.8333,
+              420
+            ],
+            [
+              598.3333,
+              420
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              600.8333,
+              382.5
+            ],
+            [
+              633.3333,
+              382.5
+            ],
+            [
+              632.5,
+              414.1667
+            ],
+            [
+              600,
+              414.1667
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-3-10",
+          "label": "/",
+          "kind": "keyboard",
+          "outline": [
+            [
+              650.8333,
+              380.8333
+            ],
+            [
+              685.8333,
+              380.8333
+            ],
+            [
+              685.8333,
+              420
+            ],
+            [
+              650,
+              420
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              652.5,
+              382.5
+            ],
+            [
+              683.3333,
+              382.5
+            ],
+            [
+              682.5,
+              414.1667
+            ],
+            [
+              651.6667,
+              414.1667
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-3-11",
+          "label": "Shift",
+          "kind": "keyboard",
+          "outline": [
+            [
+              698.3333,
+              380.8333
+            ],
+            [
+              775.8333,
+              380.8333
+            ],
+            [
+              775.8333,
+              420
+            ],
+            [
+              697.5,
+              420
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              700,
+              382.5
+            ],
+            [
+              773.3333,
+              382.5
+            ],
+            [
+              772.5,
+              414.1667
+            ],
+            [
+              699.1667,
+              414.1667
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-3-12",
+          "label": "Inverse",
+          "kind": "keyboard",
+          "outline": [
+            [
+              789.1667,
+              380.8333
+            ],
+            [
+              824.1667,
+              380.8333
+            ],
+            [
+              824.1667,
+              420
+            ],
+            [
+              788.3333,
+              420
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              790.8333,
+              382.5
+            ],
+            [
+              821.6667,
+              382.5
+            ],
+            [
+              820.8333,
+              414.1667
+            ],
+            [
+              790,
+              414.1667
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "key-4-0",
+          "label": "Space",
+          "kind": "keyboard",
+          "outline": [
+            [
+              206.6667,
+              436.6667
+            ],
+            [
+              659.1667,
+              436.6667
+            ],
+            [
+              659.1667,
+              475
+            ],
+            [
+              205.8333,
+              475
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              208.3333,
+              438.3333
+            ],
+            [
+              656.6667,
+              438.3333
+            ],
+            [
+              655.8333,
+              469.1667
+            ],
+            [
+              207.5,
+              469.1667
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "console-reset",
+          "label": "Reset",
+          "action": "Reset",
+          "kind": "console",
+          "outline": [
+            [
+              880,
+              228
+            ],
+            [
+              930,
+              228
+            ],
+            [
+              932,
+              273
+            ],
+            [
+              881,
+              273
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              882.5,
+              230
+            ],
+            [
+              924.1666666666667,
+              230
+            ],
+            [
+              925,
+              266.6666666666667
+            ],
+            [
+              883.3333333333334,
+              266.6666666666667
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "console-option",
+          "label": "Option",
+          "action": "Option",
+          "kind": "console",
+          "outline": [
+            [
+              882,
+              277
+            ],
+            [
+              934,
+              277
+            ],
+            [
+              936,
+              322
+            ],
+            [
+              883,
+              322
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              885,
+              279.1666666666667
+            ],
+            [
+              927.5,
+              279.1666666666667
+            ],
+            [
+              928.3333333333334,
+              317.5
+            ],
+            [
+              885.8333333333334,
+              317.5
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "console-select",
+          "label": "Select",
+          "action": "Select",
+          "kind": "console",
+          "outline": [
+            [
+              884,
+              327
+            ],
+            [
+              936,
+              327
+            ],
+            [
+              938,
+              372
+            ],
+            [
+              885,
+              372
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              887.5,
+              330.83333333333337
+            ],
+            [
+              930,
+              330.83333333333337
+            ],
+            [
+              930.8333333333334,
+              368.33333333333337
+            ],
+            [
+              888.3333333333334,
+              368.33333333333337
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "console-start",
+          "label": "Start",
+          "action": "Start",
+          "kind": "console",
+          "outline": [
+            [
+              886,
+              377
+            ],
+            [
+              938,
+              377
+            ],
+            [
+              940,
+              422
+            ],
+            [
+              887,
+              422
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              889.1666666666667,
+              383.33333333333337
+            ],
+            [
+              933.3333333333334,
+              383.33333333333337
+            ],
+            [
+              934.1666666666667,
+              421.6666666666667
+            ],
+            [
+              890,
+              421.6666666666667
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        },
+        {
+          "id": "console-help",
+          "label": "Help",
+          "action": "Help",
+          "kind": "console",
+          "outline": [
+            [
+              888,
+              427
+            ],
+            [
+              940,
+              427
+            ],
+            [
+              944,
+              471
+            ],
+            [
+              889,
+              472
+            ]
+          ],
+          "visuallyReviewed": true,
+          "capOutline": [
+            [
+              892.5,
+              436.6666666666667
+            ],
+            [
+              935.8333333333334,
+              436.6666666666667
+            ],
+            [
+              936.6666666666667,
+              474.1666666666667
+            ],
+            [
+              893.3333333333334,
+              474.1666666666667
+            ]
+          ],
+          "sourceCapReviewed": true,
+          "calibration": "Individually measured against the actual photographed key top. Source overlay and both projected views reviewed."
+        }
+      ]
+    }
+  }
+}

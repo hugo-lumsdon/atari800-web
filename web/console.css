@@ -313,7 +313,6 @@ main:not([data-view="room"]) #keyboard {
   display: block;
 }
 
-
 #tube.standby {
   background: #111;
 }
@@ -501,7 +500,9 @@ main:has(#panel[open]) #tube::after {
   border-radius: 50%;
   background: transparent;
 }
-#panel [hidden] { display: none; }
+#panel [hidden] {
+  display: none;
+}
 
 #settingsFlyout {
   position: fixed;
@@ -512,7 +513,9 @@ main:has(#panel[open]) #tube::after {
   background: #152655;
   border: 1px solid #93bded;
 }
-#settingsFlyout[hidden] { display: none; }
+#settingsFlyout[hidden] {
+  display: none;
+}
 
 /* Small CRTs can still scroll through every setting with wheel, touch or focus. */
 #panel,
@@ -538,10 +541,25 @@ main:has(#panel[open]) #tube::after {
   background: #182b56;
   border-bottom: 1px solid #7895be;
 }
-#panel .settingsHeader h2 { margin: 0; text-align: center; }
-#panel .settingsHeader > button { justify-self: start; }
-#panel .settingsHeader form { position: static; float: none; margin: 0; justify-self: end; }
-#panel .settingsHeader button { position: static; float: none; margin: 0; padding: 3px 6px; }
+#panel .settingsHeader h2 {
+  margin: 0;
+  text-align: center;
+}
+#panel .settingsHeader > button {
+  justify-self: start;
+}
+#panel .settingsHeader form {
+  position: static;
+  float: none;
+  margin: 0;
+  justify-self: end;
+}
+#panel .settingsHeader button {
+  position: static;
+  float: none;
+  margin: 0;
+  padding: 3px 6px;
+}
 
 /* Saved model and view determine the photograph's final framing. */
 #stage:not([data-scene]) {
@@ -551,7 +569,12 @@ main:has(#panel[open]) #tube::after {
 /* Photographed key tops keep the room lighting as they move. Darken only the slim
    strip of keyboard well revealed above the descending cap. */
 main :is(#keyboard, #consoleKeys) button::before {
-  background: linear-gradient(to bottom, #201c18 0%, #342d26 var(--travel-y), transparent var(--travel-y));
+  background: linear-gradient(
+    to bottom,
+    #201c18 0%,
+    #342d26 var(--travel-y),
+    transparent var(--travel-y)
+  );
 }
 
 main :is(#keyboard, #consoleKeys) button::after {
@@ -566,7 +589,32 @@ main:has(#stage[data-scene^="130xe-"]) #keyboard {
 }
 
 /* Keep the stationary XE photograph on its own layer while a slanted cap moves. */
-#stage[data-scene="130xe-ntsc-tv"] #scene,
-main:has(#stage[data-scene="130xe-ntsc-tv"]) #keyPhoto {
+#scene,
+#keyPhoto {
   transform: translateZ(0);
+}
+
+/* A traced cap is a separate surface; the skirt and neighbours stay still. */
+main :is(#keyboard, #consoleKeys) button::before {
+  clip-path: var(--surface);
+  background: #242320;
+}
+main :is(#keyboard, #consoleKeys) button::after {
+  background-image: var(--feedback);
+}
+main[data-view="screen"] #tube {
+  transform: translate(-50%, -50%) !important;
+}
+
+#tube.no-signal canvas {
+  visibility: hidden;
+}
+.dial[data-motion="rock"][aria-pressed="true"]::after {
+  transform: translateY(5%) scaleY(0.9);
+}
+#credits details {
+  max-width: 560px;
+}
+#credits li {
+  margin: 0.6em 0;
 }

@@ -1,3 +1,4 @@
+import { loadHardware } from "./hardware-scene.mjs";
 import { el, canvas, panel, consoleKeys } from "./elements.mjs";
 import { createKeyboard } from "./keyboard.mjs";
 import { createReceiver } from "./receiver.mjs";
@@ -25,9 +26,13 @@ let playing = false,
   frameId,
   audio,
   config,
-  controls;
+  controls,
+  activeEmulator;
 const keyboard = createKeyboard(() => playing && !paused);
-const refreshReceiver = createReceiver(keyboard.mapPhotoKeys);
+const refreshReceiver = createReceiver(
+  keyboard.mapPhotoKeys,
+  keyboard.setJoystick,
+);
 const displayStyle = () => refreshReceiver(controls);
 el("video").onchange = displayStyle;
 el("about").onclick = () => el("credits").showModal();
@@ -122,7 +127,9 @@ chooser.onchange = async () => {
     if (bytes.length <= 512 * 1024) {
       let raw = "";
       for (const byte of bytes) raw += String.fromCharCode(byte);
-      try { localStorage.setItem(robotKey, btoa(raw)); } catch {}
+      try {
+        localStorage.setItem(robotKey, btoa(raw));
+      } catch {}
     }
     launchMedia(selected);
   } catch (error) {
@@ -285,6 +292,7 @@ button.onclick = async () => {
         ? await load(config.disk)
         : null;
     const emu = await createEmulator();
+    activeEmulator = emu;
     const bytesToBoot = disk && new Uint8Array(disk);
     const media = bytesToBoot ? mediaType(bytesToBoot) : 0;
     if (media)
@@ -298,6 +306,7 @@ button.onclick = async () => {
       )
     )
       throw new Error("Atari800 failed to initialise");
+    document.dispatchEvent(new Event("emulatorboot"));
     const palette = emu._palette() >>> 2;
     const screen = emu._libatari800_get_screen_ptr();
     const channels = emu._libatari800_get_num_sound_channels();
@@ -412,11 +421,7 @@ button.onclick = async () => {
 try {
   [config, controls] = await Promise.all([
     load("./player.json", true),
-    load(
-      "./controls.json?revision=" +
-        document.querySelector('meta[name="player-revision"]').content,
-      true,
-    ),
+    loadHardware(),
   ]);
   if (!(config.machine in models) || !["pal", "ntsc"].includes(config.video))
     throw new Error("Invalid player configuration");
@@ -437,3 +442,8 @@ function unlockAudio() {
 window.addEventListener("pointerdown", unlockAudio, true);
 
 window.addEventListener("keydown", unlockAudio, true);
+
+// The photographed drive switch changes the actual Atari SIO unit status.
+document.addEventListener("drivepower", (event) =>
+  activeEmulator?._drive_power(Number(event.detail)),
+);
