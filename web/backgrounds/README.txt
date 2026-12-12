@@ -4,3 +4,5 @@ Composite scenes for local review. Hardware details and leads include generated 
 https://commons.wikimedia.org/wiki/File:Atari_130XE.jpg
 https://commons.wikimedia.org/wiki/File:Atari_XF551-7936_Fertig_1500.jpg
 https://commons.wikimedia.org/wiki/File:RCA_XL-100_20110627.jpg
+
+800XL scenes use a masked keyboard from a user-supplied angled photograph. The source photographer and redistribution licence have not been confirmed.
