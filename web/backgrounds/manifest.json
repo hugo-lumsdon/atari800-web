@@ -50,8 +50,8 @@
   },
   "130xe-pal-tv": {
     "native_size": [
-      1536,
-      1024
+      1672,
+      941
     ],
     "file": "130xe-pal-tv.webp"
   },
@@ -81,7 +81,6 @@
       1672,
       941
     ],
-    "file": "800-ntsc-monitor.webp",
-    "draft_contact_sheet_crop": true
+    "file": "800-ntsc-monitor.webp"
   }
 }

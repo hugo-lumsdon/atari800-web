@@ -199,7 +199,7 @@ try {
                 image.left + x * image.width / photo.naturalWidth,
                 image.top + y * image.height / photo.naturalHeight,
               )?.textContent;
-              return [keyAt(1148, 732), keyAt(1145, 707)];
+              return [keyAt(1148, 732), keyAt(1112, 699)];
             });
             assert.deepEqual(landmarks, ["Return", "Backspace"],
               "The two photographed legends have independent key targets");
