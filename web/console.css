@@ -429,9 +429,9 @@ main:has(#panel[open]) #tube::after {
 :is(#keyboard, #consoleKeys) button::after {
   /* Reclip the source as well as the destination. A sloping side must
      never pull pixels from the neighbouring key into the opening. */
-  clip-path: inherit;
+  clip-path: var(--cap);
   background: var(--feedback) center / 100% 100% no-repeat;
-  filter: brightness(0.94);
+  filter: brightness(0.98);
 }
 :is(#keyboard, #consoleKeys)
   button:is(.pressedPhoto, .down, :active, [aria-pressed="true"])::before,
