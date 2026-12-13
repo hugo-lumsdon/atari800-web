@@ -289,7 +289,7 @@ try {
                     new DOMMatrix(style.transform).m42 >= 0.5
                   );
                 }),
-                name + " top face should move at least half a display pixel",
+                path + " " + root + " " + name + " top face should move at least half a display pixel",
               );
               await verifyTravel(
                 page,

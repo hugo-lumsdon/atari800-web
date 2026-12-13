@@ -679,20 +679,25 @@ export function placeKeyCap(button, points, clearance) {
     top = Math.min(...ys);
   const width = Math.max(...xs) - left,
     faceHeight = Math.max(...ys) - top;
-  // A stepped Return spans two rows. Clip its full concave silhouette so
-  // the neighbouring punctuation key remains visible in the inset corner.
-  if (points.length > 4) {
+  const scene = document.getElementById("stage").dataset.scene;
+  const isXL = scene.startsWith("800xl-");
+  const insetSwitch = isXL && button.dataset.bit;
+  // XL console switches sink into fixed openings. Their narrow seams do
+  // not determine travel. Stepped Return also needs a fixed silhouette.
+  if (insetSwitch || points.length > 4) {
+    // Console buttons survive machine changes. Discard any previous skirt.
+    delete button.dataset.stroke;
+    button.style.removeProperty("--pressed-cap");
     placeOutline(button, points);
     button.dataset.surface = JSON.stringify(
       points.map(([x, y]) => [(x - left) / width, (y - top) / faceHeight]),
     );
     button.style.setProperty("--travel-x", "0%");
-    button.style.setProperty("--travel-y", "5%");
+    button.style.setProperty("--travel-y", insetSwitch ? "6%" : "5%");
     return;
   }
-  const xeSpace = button.textContent === "Space" && document.getElementById("stage").dataset.scene.startsWith("130xe-");
+  const xeSpace = button.textContent === "Space" && scene.startsWith("130xe-");
   const depth = xeSpace ? faceHeight * 0.56 : Math.min(faceHeight * (button.dataset.bit ? 0.35 : 0.65), Math.max(0.1, clearance - 0.18));
-  const isXL = document.getElementById("stage").dataset.scene.startsWith("800xl-");
   const space = button.textContent === "Space";
   // The long front edge makes the same displacement more visible on Space.
   const stroke = space ? (isXL ? 0.32 : 0.42) : (isXL ? 0.49 : 0.56);
