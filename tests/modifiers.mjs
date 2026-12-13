@@ -20,7 +20,7 @@ async function check(engine) {
   const screen = page.locator("canvas").first();
   const cap = name => page.locator("#keyboard").getByRole("button", { name, exact: true });
   const keys = page.keyboard;
-  const type = text => keys.type(text, { delay: 105 });
+  const type = text => keys.type(text, { delay: 150 });
   const border = () => document.querySelector("canvas").getContext("2d")
     .getImageData(3, 110, 1, 1).data.slice(0, 3).join(",");
 
@@ -39,6 +39,8 @@ async function check(engine) {
     await keys.press("Shift+Equal");
     await page.waitForTimeout(150);
     await cap("=").click({ modifiers: ["Shift"] });
+    // Separate repeated presses of the same Atari key on fast browser runners.
+    await page.waitForTimeout(150);
     await cap("Shift").last().click();
     await keys.press("Equal");
     await page.waitForTimeout(150);
@@ -56,7 +58,13 @@ async function check(engine) {
     await page.waitForTimeout(150);
     await type('l"="+|||=l" then poke 712,' + (view === "room" ? 190 : 198));
     await keys.press("Enter");
-    await page.waitForTimeout(900);
+    await page.waitForFunction(previous => {
+      const pixel = document.querySelector("canvas").getContext("2d")
+        .getImageData(3, 110, 1, 1).data;
+      return pixel.slice(0, 3).join(",") !== previous;
+    }, before, { timeout: 8000 }).catch(error => {
+      throw new Error(engine + " " + view + " BASIC did not change the border", { cause: error });
+    });
     if (process.env.PREVIEW) await screen.screenshot({path: process.env.PREVIEW + "/" + engine + "-" + view + ".png"});
     assert.notEqual(await page.evaluate(border), before, engine + " " + view);
     console.log(engine, view, "Shift and Ctrl passed");
