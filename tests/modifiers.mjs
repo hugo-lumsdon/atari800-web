@@ -75,13 +75,20 @@ try {
 // recording core. BASIC tests above check the end-to-end character semantics.
 async function checkMatrix() {
   const page = await browser.newPage();
+  // The build stamps all modules together. Resolve the keyboard from the
+  // shipped entry point so this fixture also works with unversioned sources.
+  const root = process.env.PLAYER_URL || "http://127.0.0.1:8080/";
+  const html = await (await page.request.get(root)).text();
+  const entry = html.match(/src="(player(?:-[a-f0-9]+)?\.mjs)"/);
+  assert.ok(entry, "Missing player module in index.html");
+  const keyboardModule = "./" + entry[1].replace(/^player/, "keyboard");
   await page.route("**/matrix.html", route => route.fulfill({
     contentType: "text/html",
     body: '<div id="stage"></div><canvas tabindex="0"></canvas><div id="keyboard"></div><div id="consoleKeys"></div><select id="inputMode"></select>',
   }));
-  await page.goto(new URL("matrix.html", process.env.PLAYER_URL || "http://127.0.0.1:8080/").href);
-  const count = await page.evaluate(async () => {
-    const { createKeyboard } = await import("./keyboard.mjs");
+  await page.goto(new URL("matrix.html", root).href);
+  const count = await page.evaluate(async modulePath => {
+    const { createKeyboard } = await import(modulePath);
     const keyboard = createKeyboard(() => true);
     const scenes = await (await fetch("controls.json")).json();
     let checks = 0;
@@ -124,7 +131,7 @@ async function checkMatrix() {
       }
     }
     return checks;
-  });
+  }, keyboardModule);
   console.log(count, "keyboard matrix checks passed");
   await page.close();
 }
