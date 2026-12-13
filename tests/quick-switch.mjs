@@ -13,11 +13,15 @@ try {
   await page.goto(process.env.PLAYER_URL || "http://127.0.0.1:8080/");
   const open = () => page.click("#quickSwitch", { timeout: 8000 });
   const pick = value => page.check('#switchPanel input[value="' + value + '"]');
-  await open();
+  await page.waitForSelector("#switchPanel[open]");
   if (process.env.PREVIEW) await page.screenshot({path: process.env.PREVIEW});
   await pick("xe");
   await page.keyboard.press("Escape");
   assert.equal(await page.inputValue("#machine"), "xl");
+
+  await page.reload();
+  await page.waitForFunction(() => document.querySelector("#status").textContent === "Running");
+  assert.equal(await page.isVisible("#switchPanel"), false);
 
   for (const engine of ["atari800", "altirra"]) {
     for (const model of ["xl", "800", "xe"]) {

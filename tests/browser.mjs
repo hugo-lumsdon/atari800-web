@@ -143,6 +143,7 @@ try {
   await page.waitForFunction(
     () => document.getElementById("status").textContent === "Running",
   );
+  await page.click("#cancelSwitch");
   async function changeSettings(name) {
     await page.locator("#settingsBack").click();
     await page.locator("#settingsFlyout").getByRole("button", { name, exact: true }).click();
@@ -160,7 +161,7 @@ try {
   const alternate = await browser.newPage();
   alternate.on("pageerror", error => errors.push(error.message));
   await alternate.goto(page.url());
-  await alternate.click("#quickSwitch");
+  await alternate.waitForSelector("#switchPanel[open]");
   await alternate.check('#switchPanel input[value="altirra"]');
   await alternate.check('#switchPanel input[value="xe"]');
   await alternate.click("#applySwitch");
@@ -520,6 +521,7 @@ try {
   assert.equal(await newcomer.locator("#machine").inputValue(), "xl");
   assert.equal(await newcomer.locator("#ram").textContent(), "64 KB");
   assert.equal(await newcomer.locator("#inputMode").inputValue(), "keyboard");
+  await newcomer.click("#cancelSwitch");
   const [picker] = await Promise.all([
     newcomer.waitForEvent("filechooser"),
     newcomer.getByRole("button", { name: "Load Atari file" }).click(),

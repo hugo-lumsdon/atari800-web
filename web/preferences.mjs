@@ -3,6 +3,18 @@ const storageKey = "atari800.preferences.v1:" + new URL(".", location.href).path
 const fields = "engine machine memory video basic view inputMode scan brightness contrast colour tint hhold vhold volume".split(" ");
 const field = (id) => document.getElementById(id);
 
+// Existing users already have a machine profile. Only welcome new visitors.
+export function firstVisit() {
+  try {
+    const seen = storageKey + ":welcomed";
+    if (localStorage.getItem(storageKey) || localStorage.getItem(seen)) return false;
+    localStorage.setItem(seen, "1");
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function restorePreferences(refreshMemory) {
   let saved;
   try {
