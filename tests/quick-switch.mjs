@@ -16,12 +16,21 @@ try {
   await page.waitForSelector("#switchPanel[open]");
   if (process.env.PREVIEW) await page.screenshot({path: process.env.PREVIEW});
   await pick("xe");
+  await pick("screen");
   await page.keyboard.press("Escape");
   assert.equal(await page.inputValue("#machine"), "xl");
+  assert.equal(await page.inputValue("#view"), "room");
 
   await page.reload();
   await page.waitForFunction(() => document.querySelector("#status").textContent === "Running");
   assert.equal(await page.isVisible("#switchPanel"), false);
+  for (const view of ["receiver", "room", "screen"]) {
+    await open();
+    await pick(view);
+    assert.equal(await page.textContent("#applySwitch"), "Apply");
+    await page.click("#applySwitch");
+    assert.equal(await page.getAttribute("main", "data-view"), view);
+  }
 
   for (const engine of ["atari800", "altirra"]) {
     for (const model of ["xl", "800", "xe"]) {
@@ -59,7 +68,7 @@ try {
   }
   await page.reload();
   await open();
-  for (const value of ["altirra", "xe", "ntsc", "tv"])
+  for (const value of ["altirra", "xe", "ntsc", "tv", "screen"])
     assert.ok(await page.isChecked('#switchPanel input[value="' + value + '"]'));
   assert.deepEqual(errors, []);
 } finally {

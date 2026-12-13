@@ -6,8 +6,8 @@ export function createQuickSwitch() {
   const open = el("quickSwitch");
   const dialog = el("switchPanel");
   const form = el("switchForm");
-  const fields = ["engine", "machine", "video", "scan"];
-  const labels = ["Engine", "Computer", "Region", "Display"];
+  const fields = ["engine", "machine", "video", "scan", "view"];
+  const labels = ["Engine", "Computer", "Region", "Display", "Zoom"];
   const hint = el("switchHint");
   const apply = el("applySwitch");
   let running;
@@ -47,7 +47,7 @@ export function createQuickSwitch() {
     apply.textContent = reboot ? "Switch and restart" : "Apply";
     hint.textContent = reboot
       ? "Cold restart with the current file. Unsaved progress will be lost."
-      : "TV uses scanlines. Monitor switches them off. Play continues.";
+      : "Only TV uses scanlines. Display and zoom changes keep play running.";
   }
 
   open.onclick = () => {

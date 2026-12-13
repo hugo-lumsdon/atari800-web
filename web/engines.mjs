@@ -15,6 +15,8 @@ export async function startEngine(engine, { model, pal, media, data, basic }) {
 function altirra(core) {
   const screen = core._screen();
   return {
+    // Allow BASIC to consume the previous POKEY interrupt during catch-up frames.
+    keyInterval: 4,
     step: core._step,
     fps: core._fps(),
     rate: core._rate(),
