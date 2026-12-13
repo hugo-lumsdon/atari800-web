@@ -59,7 +59,21 @@ export function createKeyboard(acceptsInput) {
     "Shift Z X C V B N M , . / Shift Inverse",
     "Space",
   ];
-  const rawKey = { Caps: 0x3c, Inverse: 0x27 };
+  // Atari matrix positions from akey.h. Both cores accept the Shift and
+  // Control bits directly, including for editing keys with no ASCII form.
+  const matrix = {
+    Esc: 0x1c, Backspace: 0x34, Tab: 0x2c, Return: 0x0c, Space: 0x21,
+    Caps: 0x3c, Inverse: 0x27,
+    "<": 0x36, ">": 0x37, "-": 0x0e, "=": 0x0f, ";": 0x02,
+    "+": 0x06, "*": 0x07, ",": 0x20, ".": 0x22, "/": 0x26,
+  };
+  function bindRow(labels, codes) {
+    [...labels].forEach((label, i) => { matrix[label] = codes[i]; });
+  }
+  bindRow("1234567890", [31, 30, 26, 24, 29, 27, 51, 53, 48, 50]);
+  bindRow("QWERTYUIOP", [47, 46, 42, 40, 45, 43, 11, 13, 8, 10]);
+  bindRow("ASDFGHJKL", [63, 62, 58, 56, 61, 57, 1, 5, 0]);
+  bindRow("ZXCVBNM", [23, 22, 18, 16, 21, 35, 37]);
   let virtualShift = false,
     virtualCtrl = false;
 
@@ -70,6 +84,16 @@ export function createKeyboard(acceptsInput) {
         key === virtualShift || key === virtualCtrl,
       );
   }
+  function typeCap(label, shift, control) {
+    if (label === "Break") interruptProgram();
+    else {
+      const code = matrix[label] | (shift ? 0x40 : 0) | (control ? 0x80 : 0);
+      // Unmodified L has matrix code zero, reserved for key release.
+      typed.push([code ? 0 : 108, code, 0], [0, 0, 0]);
+    }
+    virtualCtrl = virtualShift = false;
+  }
+
   for (const row of keyRows) {
     const line = document.createElement("div");
     line.className = "keyrow";
@@ -86,51 +110,7 @@ export function createKeyboard(acceptsInput) {
         else if (label === "Ctrl")
           virtualCtrl = virtualCtrl ? false : event.currentTarget;
         else {
-          const plain = {
-            Esc: 27,
-            Return: 10,
-            Tab: 9,
-            Backspace: 8,
-            Space: 32,
-          };
-          const shifted = {
-            1: "!",
-            2: '"',
-            3: "#",
-            4: "$",
-            5: "%",
-            6: "&",
-            7: "'",
-            8: "@",
-            9: "(",
-            0: ")",
-            ",": "[",
-            ".": "]",
-            "/": "?",
-            ";": ":",
-            "+": "\\",
-            "*": "^",
-            "-": "_",
-            "=": "|",
-            "<": "Clear",
-            ">": "Insert",
-          };
-          const c = virtualShift
-            ? shifted[label] || label
-            : label.toLowerCase();
-          const code =
-            c === "Clear" ? 0x76 : c === "Insert" ? 0x77 : rawKey[label] || 0;
-          if (label === "Break") interruptProgram();
-          else
-            typed.push(
-              [
-                plain[label] || (c.length === 1 ? c.charCodeAt(0) : 0),
-                code,
-                Number(Boolean(virtualCtrl)),
-              ],
-              [0, 0, 0],
-            );
-          virtualCtrl = virtualShift = false;
+          typeCap(label, virtualShift || event.shiftKey, virtualCtrl || event.ctrlKey);
         }
         paintModifiers();
         canvas.focus();
@@ -139,6 +119,10 @@ export function createKeyboard(acceptsInput) {
     }
     el("keyboard").append(line);
   }
+  // Keep focus on the canvas between clicks. Blurring it discards queued
+  // keystrokes before the next emulator frame can consume them.
+  el("keyboard").onmousedown = event => event.preventDefault();
+
   const keyTemplates = new Map();
   for (const key of el("keyboard").querySelectorAll("button"))
     keyTemplates.set(key.textContent, key);
@@ -253,13 +237,20 @@ export function createKeyboard(acceptsInput) {
       (e.code in directions || e.code === "Space")
     ) {
       keys.add(e.code);
+    } else if (
+      (virtualShift || virtualCtrl || e.ctrlKey || (e.shiftKey && e.key.length > 1)) &&
+      Object.hasOwn(matrix, legends[0])
+    ) {
+      // A latched photo modifier also applies to the next physical Atari key.
+      typeCap(legends[0], virtualShift || e.shiftKey, virtualCtrl || e.ctrlKey);
+      paintModifiers();
     } else {
       const ch =
         ascii[e.key] ||
         (e.key.length === 1 && e.key.charCodeAt(0) < 128
           ? e.key.charCodeAt(0)
           : 0);
-      const raw = special[e.key] || (e.key === "CapsLock" ? rawKey.Caps : 0);
+      const raw = special[e.key] || (e.key === "CapsLock" ? matrix.Caps : 0);
       if (!ch && !raw) return;
       typed.push([ch, raw, Number(e.ctrlKey)], [0, 0, 0]);
     }
@@ -288,7 +279,11 @@ export function createKeyboard(acceptsInput) {
   };
   canvas.onblur = clearInput;
 
-  window.addEventListener("blur", clearInput);
+  window.addEventListener("blur", () => {
+    clearInput();
+    virtualShift = virtualCtrl = false;
+    paintModifiers();
+  });
 
   function step(emu) {
     let stick = 0;
