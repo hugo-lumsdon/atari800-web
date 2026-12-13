@@ -1,6 +1,6 @@
 // Each hosted player keeps its own preferences on a shared GitHub Pages origin.
 const storageKey = "atari800.preferences.v1:" + new URL(".", location.href).pathname;
-const fields = "engine machine memory video basic view inputMode scan brightness contrast colour tint hhold vhold volume".split(" ");
+const fields = "engine machine memory video basic view inputMode inputMode2 scan brightness contrast colour tint hhold vhold volume".split(" ");
 const field = (id) => document.getElementById(id);
 
 // Existing users already have a machine profile. Only welcome new visitors.

@@ -29,11 +29,16 @@ index 44f93f7..0cd0c48 100644
 +++ b/src/AltirraLibretro/libretro.cpp
 @@ -65,0 +66 @@ extern bool ATLoadDefaultProfiles();
 +#include "debugger.h"
-@@ -4898,0 +4900,3 @@ bool InitSimulator() {
+@@ -3913,1 +3914,3 @@
+-			if (IsJoystickPortEnabled(port)
++			if (IsJoystickPortEnabled(port)
++				// Skip the catch-all map that also routes player two to port one.
++				&& map->GetSpecificInputUnit() == (int)port
+@@ -4898,0 +4902,3 @@ bool InitSimulator() {
 +	// Single-file web uploads have no debugger sidecars.
 +	ATGetDebugger()->SetSymbolLoadMode(false, ATDebuggerSymbolLoadMode::Disabled);
 +	ATGetDebugger()->SetSymbolLoadMode(true, ATDebuggerSymbolLoadMode::Disabled);
-@@ -5372 +5375,0 @@ RETRO_API void retro_run(void) {
+@@ -5372 +5377,0 @@ RETRO_API void retro_run(void) {
 -		RefreshSystemRam();
-@@ -5556,0 +5560 @@ RETRO_API size_t retro_get_memory_size(unsigned id) {
+@@ -5556,0 +5562 @@ RETRO_API size_t retro_get_memory_size(unsigned id) {
 +#include "altirra.inc"

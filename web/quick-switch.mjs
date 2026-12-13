@@ -34,7 +34,7 @@ export function createQuickSwitch() {
       label.append(radio, caption);
       group.append(label);
     }
-    hint.before(group);
+    el("quickInput").before(group);
   }
 
   const read = id => id === "scan" ? (el(id).checked ? "tv" : "monitor") : el(id).value;

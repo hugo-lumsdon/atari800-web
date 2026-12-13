@@ -2,9 +2,7 @@ import { el, canvas, consoleKeys } from "./elements.mjs";
 import { place, placeKeyCap } from "./scene-geometry.mjs";
 import { showKeyTravel } from "./photo-feedback.mjs";
 
-const keys = new Set(),
-  typed = [];
-const directions = { ArrowUp: 1, ArrowDown: 2, ArrowLeft: 4, ArrowRight: 8 };
+const typed = [];
 const special = {
   ArrowUp: 0x8e,
   ArrowDown: 0x8f,
@@ -17,7 +15,7 @@ const hostConsole = { F2: 4, F3: 2, F4: 1, F5: 8, F6: 16 };
 
 // Latch console presses until the next emulated frame, even for a quick tap.
 
-export function createKeyboard(acceptsInput) {
+export function createKeyboard(acceptsInput, controllers) {
   // Break is a POKEY interrupt. Deliver the press on the next emulated frame,
   // before any buffered typing, including on a keyboard without a Pause key.
   const breakBit = 32;
@@ -182,14 +180,13 @@ export function createKeyboard(acceptsInput) {
       delete key.dataset.host;
       key.classList.remove("down");
     }
-    keys.clear();
+    controllers?.clear();
     keyDelay = 0;
     typed.length = 0;
     heldPanel = pendingPanel = 0;
   }
   el("inputMode").onchange = () => {
     clearInput();
-    el("mapping").hidden = el("inputMode").value !== "joystick";
     if (acceptsInput()) canvas.focus();
   };
   canvas.onkeydown = (e) => {
@@ -216,8 +213,11 @@ export function createKeyboard(acceptsInput) {
       }
       return;
     }
-    const keyboardMode = el("inputMode").value === "keyboard";
-    const cursor = keyboardMode && cursorCaps[e.key];
+    if (controllers?.press(e.code)) {
+      e.preventDefault();
+      return;
+    }
+    const cursor = cursorCaps[e.key];
     const legends = cursor ? ["Ctrl", cursor] : [
       { Enter: "Return", Escape: "Esc", Control: "Ctrl", " ": "Space", CapsLock: "Caps" }[e.key]
         || (e.code.startsWith("Digit") ? e.code.slice(5) : "")
@@ -235,11 +235,6 @@ export function createKeyboard(acceptsInput) {
       cap.dataset.host = [...owners].join(" ");
     }
     if (
-      el("inputMode").value === "joystick" &&
-      (e.code in directions || e.code === "Space")
-    ) {
-      keys.add(e.code);
-    } else if (
       (virtualShift || virtualCtrl || e.ctrlKey || (e.shiftKey && e.key.length > 1)) &&
       Object.hasOwn(matrix, legends[0])
     ) {
@@ -259,7 +254,7 @@ export function createKeyboard(acceptsInput) {
     e.preventDefault();
   };
   canvas.onkeyup = (e) => {
-    keys.delete(e.code);
+    controllers?.release(e.code);
     if (isBreak(e)) {
       for (const cap of el("keyboard").querySelectorAll("button.down")) {
         if (cap.textContent === "Break") cap.classList.remove("down");
@@ -288,15 +283,18 @@ export function createKeyboard(acceptsInput) {
   });
 
   function step(emu) {
-    let stick = 0;
-    for (const key of keys) stick |= directions[key] || 0;
+    // Each port has four direction bits and a fire bit. Both WASM cores
+    // receive the two nibbles in PORTA order and two separate trigger bits.
+    const ports = controllers?.poll() ?? 0;
+    const directions = (ports & 15) | ((ports >> 1) & 240);
+    const triggers = ((ports >> 4) & 1) | ((ports >> 8) & 2);
     // Only pace queued typing. Panel buttons and joystick still run every field.
     const input = keyDelay ? undefined : typed.shift();
     if (keyDelay) keyDelay--;
     if (input) keyDelay = (emu.keyInterval ?? 2) - 1;
     emu.step(
-      stick,
-      keys.has("Space"),
+      directions,
+      triggers,
       ...(input || [0, 0, 0]),
       pendingPanel | (heldPanel & ~8),
     );

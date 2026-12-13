@@ -1,3 +1,4 @@
+import { positionStick } from "./controllers.mjs";
 import { createPortrait } from "./portraits.mjs";
 import { el, tube, canvas, panel, consoleKeys } from "./elements.mjs";
 import { place, placeOutline, sceneMaps } from "./scene-geometry.mjs";
@@ -393,9 +394,11 @@ export function createReceiver(mapPhotoKeys) {
       photo = el("scene");
     stage.dataset.scene = id;
     showPortrait(id);
+    positionStick(model);
     if (lamps[id]) place(el("standbyLamp"), controls[id].standbyBox);
     const url = "backgrounds/" + id + ".webp";
     photo.src = controls[id].photoVersion ? url + "?v=" + controls[id].photoVersion : url;
+    el("stickPhoto").style.setProperty("--room-photo", `url("${photo.src}")`);
     photo.alt =
       el("machine").selectedOptions[0].textContent +
       " · " +

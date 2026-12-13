@@ -44,6 +44,9 @@
           <button data-bit="1">Start</button>
         </fieldset>
         <button id="robotLamp" title="Launch Atari Robot Demo" aria-label="Launch Atari Robot Demo"></button>
+        <button id="stickPhoto" type="button" title="Configure joysticks" aria-label="Configure joysticks" aria-haspopup="dialog">
+          <span class="stickShaft"></span><span class="stickFire"></span>
+        </button>
         <button id="drive" aria-label="Load Atari file"></button>
       </section>
       <button id="quickSwitch" disabled aria-haspopup="dialog" aria-controls="switchPanel"><span aria-hidden="true">⇄</span> Quick switch</button>
@@ -52,8 +55,24 @@
           <button id="cancelSwitch" aria-label="Cancel quick switch">×</button>
         </header>
         <form id="switchForm">
+          <button type="button" id="quickInput" aria-haspopup="dialog">Input · Configure joysticks…</button>
           <p id="switchHint" aria-live="polite"></p>
           <button id="applySwitch" aria-describedby="switchHint">Apply</button>
+        </form>
+      </dialog>
+      <dialog id="controllers" aria-labelledby="controllerTitle">
+        <header>
+          <h2 id="controllerTitle">Joysticks</h2>
+          <button id="closeControllers" aria-label="Cancel joystick settings">×</button>
+        </header>
+        <p id="padStatus" role="status"></p>
+        <form id="controllerForm">
+          <div id="ports"></div>
+          <p id="bindHint" aria-live="polite"></p>
+          <footer>
+            <button type="button" id="resetBindings">Default keys</button>
+            <button id="saveControllers">Save joysticks</button>
+          </footer>
         </form>
       </dialog>
       <nav id="displayMenu" hidden aria-label="Monitor menu">
@@ -172,12 +191,13 @@
         </section>
         <section data-settings="Input" hidden>
           <label>
-          Input
-          <select aria-label="Input" id="inputMode">
-            <option value="keyboard">Atari keyboard</option>
-            <option value="joystick">Keyboard joystick · port 1</option>
-          </select>
-        </label><p>PC arrows move the Atari cursor. Pause/Break or F7 interrupts BASIC.</p><p id="mapping" hidden>Joystick mode uses the arrows for direction and Space to fire.</p>
+          Port 1
+          <select aria-label="Input" id="inputMode"></select>
+          </label>
+          <label>Port 2 <select id="inputMode2"></select></label>
+          <button id="setupInput" type="button" aria-haspopup="dialog">Configure joysticks…</button>
+          <p>Unassigned keys still type on the Atari. Pause/Break or F7 interrupts BASIC.</p>
+          <p id="mapping"></p>
         </section>
         <section data-settings="Media" hidden>
           <label class="disk">
