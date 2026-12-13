@@ -570,3 +570,20 @@ main:has(#stage[data-scene^="130xe-"]) #keyboard {
 main:has(#stage[data-scene="130xe-ntsc-tv"]) #keyPhoto {
   transform: translateZ(0);
 }
+main:not([data-view="screen"]) #stage[data-scene="800xl-pal-tv"] #tube {
+  clip-path: ellipse(68% 68% at center);
+  box-shadow: inset 0 0 22px 2px #000a;
+  border-radius: 13% / 11%;
+}
+
+/* The powered computer and drive have separate indicators from the activity lamp. */
+#stage[data-scene^="800xl-"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 71.17% 89.65%, #ffc173 0.1%, #ee2014 0.21%, #fa240269 0.35%, transparent 0.75%),
+    radial-gradient(circle at 82.42% 80.92%, #ffc485 0.09%, #ff2914 0.18%, #fb150252 0.36%, transparent 0.65%);
+}
+main[data-view="screen"] #stage::after { display: none; }

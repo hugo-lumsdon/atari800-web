@@ -390,7 +390,7 @@ export function createReceiver(mapPhotoKeys) {
     const stage = el("stage"),
       photo = el("scene");
     stage.dataset.scene = id;
-    if (lamps[id]) place(el("standbyLamp"), lamps[id]);
+    if (lamps[id]) place(el("standbyLamp"), controls[id].standbyBox);
     const url = "backgrounds/" + id + ".webp";
     photo.src = controls[id].photoVersion ? url + "?v=" + controls[id].photoVersion : url;
     photo.alt =
@@ -399,7 +399,7 @@ export function createReceiver(mapPhotoKeys) {
       standard.toUpperCase() +
       " " +
       style;
-    const ratio = id === "130xe-pal-tv" ? 1.5 : 1672 / 941;
+    const ratio = 1672 / 941;
     stage.style.setProperty("--ratio", ratio);
     const [gx, gy, gw, gh] = glass;
     const right = Math.max(gx + gw + 8, ...dials.map(([x]) => x + 8));
@@ -486,8 +486,8 @@ export function createReceiver(mapPhotoKeys) {
         dial.dataset.motion =
           target === "standby"
             ? "rock"
-            : id === "800xl-pal-tv"
-              ? "slide"
+            : id === "800xl-pal-tv" && target === "tune"
+              ? "push"
               : id === "800-pal-tv" && target === "tune" && points[0][1] < 85
                 ? "push"
                 : "turn";
