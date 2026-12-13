@@ -1,6 +1,6 @@
 // Each hosted player keeps its own preferences on a shared GitHub Pages origin.
 const storageKey = "atari800.preferences.v1:" + new URL(".", location.href).pathname;
-const fields = "machine memory video basic view inputMode scan brightness contrast colour tint hhold vhold volume".split(" ");
+const fields = "engine machine memory video basic view inputMode scan brightness contrast colour tint hhold vhold volume".split(" ");
 const field = (id) => document.getElementById(id);
 
 export function restorePreferences(refreshMemory) {

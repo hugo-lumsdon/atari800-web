@@ -15,13 +15,13 @@ export async function checkBasicBreak(page) {
   const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   async function line(source) {
     await screen.focus();
-    await page.keyboard.type(source, { delay: 58 });
+    await page.keyboard.type(source, { delay: 105 });
     await page.keyboard.press("Enter");
-    await delay(180);
+    await delay(550);
   }
 
   // Allow the replacement OS to finish its cold start before typing.
-  await delay(3500);
+  await delay(5000);
   await page.locator("#tube").click({ button: "right" });
   await page.locator("#displayMenu [data-view=receiver]").click();
   await page.locator("#tube").click({ button: "right" });
@@ -32,7 +32,7 @@ export async function checkBasicBreak(page) {
   assert.ok(await cap("U").evaluate((node) => node.classList.contains("down")));
   await page.keyboard.up("u");
   await page.keyboard.press("Backspace");
-  await page.keyboard.type("poke 712,190", { delay: 60 });
+  await page.keyboard.type("poke 712,190", { delay: 105 });
   for (const [arrow, legend] of [
     ["ArrowUp", "-"], ["ArrowDown", "="], ["ArrowLeft", "+"], ["ArrowRight", "*"], ["ArrowLeft", "+"],
   ]) {
@@ -46,23 +46,26 @@ export async function checkBasicBreak(page) {
   // The last Left positions the editor on the zero. Replace it with eight.
   await page.keyboard.type("8");
   await page.keyboard.press("Enter");
-  await delay(350);
+  await delay(550);
+  // POKE 712,70 is red on Atari800 and purple on Altirra. Both have red above green.
+  // Wait for the emulated editor to consume the queue on slower runners.
+  const waitForBorder = green => page.waitForFunction(expectGreen => {
+    const [r, g, b] = document.querySelector("canvas").getContext("2d")
+      .getImageData(3, 110, 1, 1).data;
+    return expectGreen ? g > r + 15 && g > b + 10 : r > g + 15;
+  }, green);
+  await waitForBorder(true);
   const edited = await page.evaluate(border);
   await line("poke 712,70");
-  assert.notEqual(await page.evaluate(border), edited);
+  await waitForBorder(false);
   await line("poke 712,198");
+  await waitForBorder(true);
   assert.equal(await page.evaluate(border), edited);
   await page.locator("#tube").click({ button: "right" });
   await page.locator("#displayMenu [data-view=room]").click();
   await line("10 poke 712,70:goto 10");
   await line("run");
-  await page.waitForFunction(() => {
-    const [r, g, b] = document
-      .querySelector("canvas")
-      .getContext("2d")
-      .getImageData(3, 110, 1, 1).data;
-    return r > g + 15 && r > b + 10;
-  });
+  await waitForBorder(false);
   const running = await page.evaluate(border);
   for (const trigger of ["photo", "floating", "Pause", "F7"]) {
     if (trigger === "floating") {
@@ -88,13 +91,7 @@ export async function checkBasicBreak(page) {
     }
     await delay(200);
     await line("poke 712,198");
-    await page.waitForFunction(() => {
-      const [r, g, b] = document
-        .querySelector("canvas")
-        .getContext("2d")
-        .getImageData(3, 110, 1, 1).data;
-      return g > r + 15 && g > b + 10;
-    });
+    await waitForBorder(true);
     assert.notEqual(await page.evaluate(border), running);
     await line("run");
     await page.waitForFunction(
