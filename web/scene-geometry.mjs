@@ -689,20 +689,32 @@ export function placeKeyCap(button, points, clearance) {
   // next row, including the space bar sitting close to the bottom letters.
   const skirt = inset || points.length !== 4 ? 0 :
     Math.min(face * 0.48, Math.max(0, clearance - 0.24));
-  const opening = skirt ? [tl, tr, br, [br[0], br[1] + skirt],
-    [bl[0], bl[1] + skirt], bl] : points;
+  // Sweep the side edges vertically through the stroke. Clipping a
+  // translated trapezoid to itself used to shave off its leading corners.
+  const travel = Math.min(face * 0.16, panel ? 0.60 : space ? 0.72 : 1.08);
+  const drop = Math.min(travel, skirt);
+  const opening = skirt ? [
+    tl, tr,
+    tr[0] > br[0] ? [tr[0], tr[1] + drop] : br,
+    [br[0], br[1] + skirt], [bl[0], bl[1] + skirt],
+    tl[0] < bl[0] ? [tl[0], tl[1] + drop] : bl,
+  ] : points;
   placeOutline(button, opening);
 
   // The XE switches are flush diagonal strips. Follow both seams rather
   // than moving a rectangular crop across an adjacent switch.
-  const travel = Math.min(face * 0.15, panel ? 0.60 : space ? 0.68 : 0.94);
   const slope = inset ? (bl[0] - tl[0] + br[0] - tr[0]) / (2 * face) : 0;
   button.style.setProperty("--travel-x", (100 * travel * slope) / width + "%");
   button.style.setProperty("--travel-y", (100 * travel) / (face + skirt) + "%");
 
   const x = Math.min(...points.map(p => p[0]));
   const y = Math.min(...points.map(p => p[1]));
-  button.dataset.surface = JSON.stringify(
-    points.map(([px, py]) => [(px - x) / width, (py - y) / (face + skirt)]),
-  );
+  const relative = ([px, py]) => [(px - x) / width, (py - y) / (face + skirt)];
+  button.dataset.surface = JSON.stringify(points.map(relative));
+  // Keep the photographic source inside the original cap. The swept
+  // area belongs to the socket and must never sample adjacent plastic.
+  const source = skirt ? [tl, tr, br, [br[0], br[1] + skirt],
+    [bl[0], bl[1] + skirt], bl] : points;
+  const polygon = source.map(relative).map(([u, v]) => u * 100 + "% " + v * 100 + "%");
+  button.style.setProperty("--cap", "polygon(" + polygon.join(",") + ")");
 }

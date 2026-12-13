@@ -16,13 +16,15 @@ export function prepareFeedback() {
     cell.width = key ? Math.round(w) : Math.ceil(w);
     cell.height = key ? Math.round(h) : Math.ceil(h);
     const ctx = cell.getContext("2d");
-    // Continue the actual shading from behind the cap into the narrow
-    // strip revealed by the press. This keeps bright XE rows continuous.
+    // Blur the narrow sample horizontally so seams from the previous
+    // row cannot extend down into the exposed socket.
     if (key) {
       const lip = document.createElement("canvas");
-      lip.width = cell.width;
+      lip.width = Math.max(1, Math.round(cell.width / 10));
       lip.height = 2;
-      lip.getContext("2d").drawImage(photo, x, y - 2, w, 2, 0, 0, lip.width, 2);
+      const sample = lip.getContext("2d");
+      sample.imageSmoothingQuality = "high";
+      sample.drawImage(photo, x, y - 2, w, 2, 0, 0, lip.width, 2);
       button.style.setProperty("--well", "url(" + lip.toDataURL() + ")");
     }
     ctx.drawImage(photo, x, y, w, h, 0, 0, cell.width, cell.height);

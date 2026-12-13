@@ -189,6 +189,22 @@ try {
             ).split(" ");
             assert.deepEqual(labels.sort(), physical.sort(), root + " 130XE key inventory");
           }
+          if (path.includes("130xe-")) {
+            // Native photo landmarks just inside each Shift's rear bevel.
+            // Centre clicks still work when the moving crop misses this strip.
+            const targets = await caps.filter({ hasText: /^Shift$/ }).evaluateAll(keys =>
+              keys.map(key => {
+                const photo = key.closest("#keyScene, #stage").querySelector("img");
+                const rect = photo.getBoundingClientRect();
+                const left = key.getBoundingClientRect().left < rect.left + rect.width / 2;
+                return document.elementFromPoint(
+                  rect.left + (left ? 480 : 1123) * rect.width / photo.naturalWidth,
+                  rect.top + (left ? 784.5 : 783.5) * rect.height / photo.naturalHeight,
+                ) === key;
+              }),
+            );
+            assert.deepEqual(targets, [true, true], root + " XE Shift rear rims");
+          }
           if (path.endsWith("130xe-ntsc-monitor.webp")) {
             const enter = caps.filter({ hasText: /^Return$/ });
             assert.equal(await enter.count(), 1, "Single-row XE Return");
