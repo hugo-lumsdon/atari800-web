@@ -683,3 +683,78 @@ main[data-view="screen"] #stage::after { display: none; }
   box-shadow: inset 1px 1px 3px #2b160856;
 }
 main:not([data-view="room"]) #portrait { display: none; }
+
+/* Only the shaft and red button react. The desk and base remain stationary. */
+#stickPhoto {
+  position: absolute;
+  border: none;
+  padding: 0;
+  background: transparent;
+}
+main:not([data-view="room"]) #stickPhoto { display: none; }
+#stickPhoto span {
+  position: absolute;
+  pointer-events: none;
+}
+.stickShaft {
+  transform-origin: center bottom;
+  transform: rotate(var(--tilt, 0deg)) scaleY(var(--reach, 1));
+  transition: transform 65ms ease-out;
+  border-radius: 45% 45% 24% 24% / 6% 6% 4% 4%;
+}
+#stickPhoto.moving .stickShaft {
+  background: var(--room-photo) var(--shaft-pos) / var(--shaft-size);
+  box-shadow: 0 0 3px #ffd99a80;
+}
+#stickPhoto.moving::before {
+  content: "";
+  position: absolute;
+  inset: var(--shaft-mask);
+  background: var(--room-photo) var(--patch-pos) / var(--shaft-size);
+}
+.stickFire {
+  width: 14%;
+  aspect-ratio: 2;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+#stickPhoto.firing .stickFire {
+  background: #ff4a18;
+  box-shadow: inset 0 2px 3px #8b1000, 0 0 10px #ff5228;
+}
+#controllers { width: min(456px, 95vw); }
+#controllers header, #controllers footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#controllers h2 { margin: 0; }
+#controllers fieldset {
+  margin: 12px 0;
+  text-align: left;
+  border: 1px solid #60594e;
+  border-radius: 8px;
+}
+#controllers legend, #controllers output { color: #ffc997; }
+#controllers output { float: right; padding: 6px 0; }
+#controllers select { max-width: 65%; }
+#controllers p, #controllers fieldset, #mapping {
+  font-size: 13px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.bindings:not([hidden]) {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.bindings button { flex: auto; }
+#quickInput { width: 100%; color: #ffc997; }
+#saveControllers { background: #ffc997; color: #241c12; }
+#saveControllers:disabled { opacity: .5; }
+@media (max-height: 720px) {
+  #switchPanel { padding: 12px; max-height: 96dvh; }
+  #switchPanel fieldset { margin: 6px 0; }
+  #switchPanel label { padding: 5px 0; }
+}

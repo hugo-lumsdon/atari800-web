@@ -1,3 +1,4 @@
+import { createControllers } from "./controllers.mjs";
 import { createQuickSwitch } from "./quick-switch.mjs";
 import { el, canvas, panel, consoleKeys } from "./elements.mjs";
 import { createKeyboard } from "./keyboard.mjs";
@@ -28,7 +29,8 @@ let playing = false,
   config,
   controls;
 const quickSwitch = createQuickSwitch();
-const keyboard = createKeyboard(() => playing && !paused);
+const controllers = createControllers();
+const keyboard = createKeyboard(() => playing && !paused, controllers);
 const refreshReceiver = createReceiver(keyboard.mapPhotoKeys);
 const displayStyle = () => refreshReceiver(controls);
 el("video").onchange = displayStyle;

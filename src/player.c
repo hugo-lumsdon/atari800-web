@@ -33,8 +33,10 @@ int boot(int machine, int pal, int media, int basic) {
 
 /* Apply one frame of host input. Reset and Break take priority over typed keys. */
 void step(int joystick, int fire, int character, int code, int control, int panel) {
-    input.joy0 = joystick;
-    input.trig0 = fire;
+    input.joy0 = joystick & 15;
+    input.joy1 = (joystick >> 4) & 15;
+    input.trig0 = fire & 1;
+    input.trig1 = (fire >> 1) & 1;
     input.start = !!(panel & PANEL_START);
     input.select = !!(panel & PANEL_SELECT);
     input.option = !!(panel & PANEL_OPTION);

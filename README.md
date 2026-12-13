@@ -10,7 +10,7 @@ Docker downloads the versioned Emscripten SDK image. The script downloads and ve
 
     busybox httpd -f -p 8080 -h dist
 
-Open http://localhost:8080 to start the emulator. With an empty drive, Auto starts BASIC. Select an ATR before powering on to boot from disk. Click the display to type on the Atari keyboard. The optional keyboard joystick maps arrows and Space to port 1. To boot a bundled game, copy its ATR into dist/ and set player.json to:
+Open http://localhost:8080 to start the emulator. With an empty drive, Auto starts BASIC. Select an ATR before powering on to boot from disk. Click the display to type on the Atari keyboard. Click the photographed joystick for [two-player controls](#joysticks-and-gamepads). To boot a bundled game, copy its ATR into dist/ and set player.json to:
 
     {"machine":"xe","video":"pal","disk":"game-levels.atr"}
 
@@ -52,6 +52,25 @@ includes the host adapter and skips the per-frame debugger RAM snapshot.
 On the first successful start, **Quick switch** opens automatically. Choose your setup or press Escape to keep the defaults. Returning visitors with saved settings go straight to the emulator. If browser storage is blocked, open the selector manually.
 
 Use **Quick switch** in the top right to choose an engine, computer, region, display and zoom together. TV enables scanlines and Monitor disables them. Under **Zoom**, choose **Whole setup**, **TV / monitor** or **Screen only**. Display and zoom changes apply without restarting. The browser remembers the view for your next visit. Engine, model and region changes cold-boot the current file once when you confirm. Escape cancels the draft. Full settings remain available by right-clicking the screen.
+
+## Joysticks and gamepads
+
+Click the **joystick in the photograph** in Whole setup. In any zoom view, open **Quick switch → Input · Configure joysticks** or right-click the display and choose **Settings → Input → Configure joysticks**. Both Atari800 and Altirra support two independent ports.
+
+1. Choose a source for each player. Choose **Keyboard joystick** on both ports for two players sharing one keyboard, or mix a keyboard and a gamepad.
+2. For USB or Bluetooth, connect the controller to your computer and press a button with the page active. Select the detected gamepad on the desired port. Try the D-pad, left stick and first face button. Each port shows its own live direction and fire status.
+3. Click **Save joysticks**. The change takes effect immediately, independently of Quick switch. Click the display to resume keyboard play.
+
+| Keyboard joystick | Up / down / left / right | Fire |
+| --- | --- | --- |
+| Port 1 | Arrow keys | Space |
+| Port 2 | W / S / A / D | F |
+
+Click an action and press a new key to reassign it. Choosing an occupied key swaps the two bindings. **Default keys** restores both layouts when saved. To type normally in BASIC, select **Atari keyboard** on port 1 and **Off** on port 2. Only keys assigned to active keyboard joysticks are intercepted.
+
+The photographed stick follows the active player, giving port 1 priority when both move. Its red button lights up on fire. Browser storage remembers bindings and source slots across reloads. If controllers reconnect in a different order, check the assignments. Disconnecting a controller releases its inputs.
+
+Gamepads require browser Gamepad API access, normally over HTTPS or localhost. The selector lists the first four browser slots. Non-standard devices may report different button numbers. The browser regression test injects simulated controllers and boots a small Atari executable that reads PORTA, TRIG0 and TRIG1 on both cores.
 
 ## A familiar face in the room
 

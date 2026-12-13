@@ -7,7 +7,7 @@ constexpr unsigned width = 336, height = 240;
 uint32_t pixels[width * height];
 int16_t pcm[4096 * 2];
 size_t frames;
-unsigned buttons;
+unsigned buttons[2];
 retro_system_av_info av;
 const char *systemName, *ram, *standard, *basicMode;
 
@@ -25,6 +25,7 @@ bool environment(unsigned command, void *data) {
             {"altirra_video_standard", standard}, {"altirra_basic", basicMode},
             {"altirra_os_firmware", "internal"}, {"altirra_basic_firmware", "internal"},
             {"altirra_vkbd_toggle", "none"}, {"altirra_input_port1", "joystick"},
+            {"altirra_input_port2", "joystick"},
             {"altirra_performance_tier", "performance"}, {"altirra_artifacting", "none"},
         };
         for (const auto &value : settings) {
@@ -59,7 +60,7 @@ size_t audio(const int16_t *samples, size_t count) {
 }
 
 int16_t input(unsigned port, unsigned device, unsigned, unsigned id) {
-    return !port && device == RETRO_DEVICE_JOYPAD && id < 16 && (buttons & (1u << id));
+    return port < 2 && device == RETRO_DEVICE_JOYPAD && id < 16 && (buttons[port] & (1u << id));
 }
 }
 
@@ -92,7 +93,10 @@ EMSCRIPTEN_KEEPALIVE int boot(int model, int pal, int media, int basic) {
 }
 
 EMSCRIPTEN_KEEPALIVE void step(int stick, int fire, int ch, int code, int ctrl, int panel) {
-    web::buttons = ((stick & 15) << RETRO_DEVICE_ID_JOYPAD_UP) | (fire ? 1 : 0);
+    for (unsigned port = 0; port < 2; ++port) {
+        const unsigned directions = (stick >> (4 * port)) & 15;
+        web::buttons[port] = (directions << RETRO_DEVICE_ID_JOYPAD_UP) | ((fire >> port) & 1);
+    }
     SetKeyboardConsoleSwitch(kATUIKeyScanCode_Start, panel & 1);
     SetKeyboardConsoleSwitch(kATUIKeyScanCode_Select, panel & 2);
     SetKeyboardConsoleSwitch(kATUIKeyScanCode_Option, panel & 4);
