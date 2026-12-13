@@ -129,7 +129,12 @@ async function check(engine) {
   // Keep player one on the physical pad while player two switches to keys.
   await page.click("#stickPhoto");
   await port(2).selectOption("joystick");
-  await page.click("#saveControllers");
+  // Save and check focus in the same browser task, before a queued close event.
+  const focused = await page.evaluate(() => {
+    document.querySelector("#saveControllers").click();
+    return document.activeElement === document.querySelector("canvas");
+  });
+  assert.ok(focused, engine + " must accept keys immediately after Save");
   await page.keyboard.down("KeyA");
   await page.keyboard.down("KeyG");
   await border(true);
