@@ -16,6 +16,15 @@ export function prepareFeedback() {
     cell.width = key ? Math.round(w) : Math.ceil(w);
     cell.height = key ? Math.round(h) : Math.ceil(h);
     const ctx = cell.getContext("2d");
+    // Continue the actual shading from behind the cap into the narrow
+    // strip revealed by the press. This keeps bright XE rows continuous.
+    if (key) {
+      const lip = document.createElement("canvas");
+      lip.width = cell.width;
+      lip.height = 2;
+      lip.getContext("2d").drawImage(photo, x, y - 2, w, 2, 0, 0, lip.width, 2);
+      button.style.setProperty("--well", "url(" + lip.toDataURL() + ")");
+    }
     ctx.drawImage(photo, x, y, w, h, 0, 0, cell.width, cell.height);
     button.style.setProperty("--feedback", "url(" + cell.toDataURL() + ")");
   }

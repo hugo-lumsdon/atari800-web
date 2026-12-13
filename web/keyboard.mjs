@@ -150,7 +150,24 @@ export function createKeyboard(acceptsInput) {
     for (const duplicate of consoleKeys.querySelectorAll("[data-duplicate]"))
       duplicate.remove();
     for (const key of consoleKeys.children) key.hidden = true;
-    for (const [name, points] of outlines) {
+    // The traces stop just inside the rounded rear rim. Include it in the
+    // moving face and in the clearance calculation for the row above.
+    // Measurements are in native 1672 x 941 photograph pixels.
+    const model = el("stage").dataset.scene.split("-")[0];
+    const rim = (model === "130xe" ? 2 : 1) * 305 / 941;
+    const side = (model === "800" ? 0.5 : 1) * 330 / 1672;
+    const switches = new Set(Array.from(consoleKeys.children, key => key.textContent));
+    const faces = outlines.map(([name, points]) => {
+      if (switches.has(name) || name === "Space" || points.length !== 4) {
+        return [name, points];
+      }
+      const face = points.map(([x, y], i) => [
+        x + (i === 0 || i === 3 ? -side : side),
+        i < 2 ? y - rim : y,
+      ]);
+      return [name, face];
+    });
+    for (const [name, points] of faces) {
       let key = Array.from(consoleKeys.children).find(
         (k) => k.textContent === name,
       );
@@ -178,7 +195,7 @@ export function createKeyboard(acceptsInput) {
       // The next row occludes the key skirt. Stop at that row in this photo.
       const x = (points[0][0] + points[1][0]) / 2;
       const rim = Math.max(points[2][1], points[3][1]);
-      const nextRow = outlines.filter(([, corners]) =>
+      const nextRow = faces.filter(([, corners]) =>
         corners[0][1] > (points[0][1] + rim) / 2 && corners[0][0] <= x && corners[1][0] >= x
       ).map(([, corners]) => corners[0][1]);
       placeKeyCap(key, points, Math.min(...nextRow) - rim);

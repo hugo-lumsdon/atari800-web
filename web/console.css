@@ -423,7 +423,8 @@ main:has(#panel[open]) #tube::after {
   transition: opacity 25ms 40ms ease-out, transform 65ms ease-out;
 }
 :is(#keyboard, #consoleKeys) button::before {
-  background: linear-gradient(#171311ed, #302621bd var(--travel-y), #251d1826);
+  background: linear-gradient(#17131120, #221c1660 var(--travel-y), transparent var(--travel-y)),
+    var(--well) top / 100% var(--travel-y) no-repeat;
 }
 :is(#keyboard, #consoleKeys) button::after {
   /* Reclip the source as well as the destination. A sloping side must
