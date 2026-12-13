@@ -575,3 +575,85 @@ main:not([data-view="screen"]) #stage[data-scene="800xl-pal-tv"] #tube {
     radial-gradient(circle at 82.42% 80.92%, #ffc485 0.09%, #ff2914 0.18%, #fb150252 0.36%, transparent 0.65%);
 }
 main[data-view="screen"] #stage::after { display: none; }
+
+#quickSwitch {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 6;
+  border: 1px solid #ffffff40;
+  border-radius: 20px;
+  padding: 6px 13px;
+  color: #fff5e4;
+  background: #181715cf;
+  font: 600 13px system-ui;
+}
+#quickSwitch span {
+  color: #ffc184;
+  font-size: 17px;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+#quickSwitch:hover, #switchPanel label:hover {
+  background: #504a41;
+}
+#switchPanel header, #switchPanel fieldset {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+#switchPanel h2 { margin: 0; font-size: 18px; }
+#cancelSwitch { border: none; background: transparent; font-size: 21px; }
+#switchPanel form { text-align: left; }
+#switchPanel fieldset {
+  margin: 12px 0;
+  padding: 0;
+  border: none;
+}
+#switchPanel legend {
+  padding: 0 0 5px;
+  font-size: 12px;
+  color: #d5c8b8;
+}
+#switchPanel label {
+  position: relative;
+  flex: 1;
+  justify-content: center;
+  margin: 0;
+  padding: 9px 0;
+  background: #383630;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+#switchPanel input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  max-width: none;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+#switchPanel label:has(:checked) {
+  color: #ffd5a8;
+  background: #503c29;
+  border-color: #e9ac70;
+}
+#switchPanel label:has(:focus-visible) { outline: 2px solid white; }
+#switchHint { font-size: 13px; line-height: 1.4; color: #d5c8b8; }
+#applySwitch {
+  width: 100%;
+  padding: 10px;
+  background: #ffc184;
+  color: #25190d;
+  font-weight: 650;
+}
+@media (max-height: 540px) {
+  #switchPanel { padding: 10px; max-height: 98dvh; }
+  #switchPanel fieldset { margin: 5px 0; }
+  #switchPanel label { padding: 4px 0; }
+}

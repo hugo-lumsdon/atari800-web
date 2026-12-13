@@ -20,18 +20,21 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - run: bash build.sh
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
-          node-version: 22
+          node-version: 24
       - run: npm install --no-save --package-lock=false playwright@1.56.1
       - name: Boot a real ATR and check joystick fire in Chromium
         run: |
+          # Validate the shipped, fingerprinted Altirra module.
           node tests/boot-disk.mjs /tmp/test.atr
+          node tests/altirra.mjs dist /tmp/test.atr
           python3 -m http.server 8080 --bind 127.0.0.1 --directory dist >/tmp/player-http.log 2>&1 &
           trap 'kill $!' EXIT
           curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8080/ >/dev/null
+          node tests/quick-switch.mjs
           node tests/browser.mjs /tmp/test.atr
       - name: Package player and corresponding source
         run: |
@@ -41,13 +44,13 @@ jobs:
           cp .cache/*-src.tgz /tmp/web-source/
           tar czf atari800-web-source.tgz -C /tmp/web-source .
           sha256sum atari800-web*.tgz > SHA256SUMS
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: atari800-web
           path: |
             atari800-web*.tgz
             SHA256SUMS
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main'
         with:
           path: dist
@@ -65,16 +68,16 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
   verify-pages:
     name: Exercise the published emulator
     needs: pages
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
-          node-version: 22
+          node-version: 24
       - run: npm install --no-save --package-lock=false playwright@1.56.1
       - name: Check all twelve hosted scenes, then boot real ATR and XEX media
         env:
@@ -90,7 +93,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: atari800-web
       - run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes atari800-web*.tgz SHA256SUMS

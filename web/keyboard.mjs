@@ -293,7 +293,7 @@ export function createKeyboard(acceptsInput) {
   function step(emu) {
     let stick = 0;
     for (const key of keys) stick |= directions[key] || 0;
-    emu._step(
+    emu.step(
       stick,
       keys.has("Space"),
       ...(typed.shift() || [0, 0, 0]),

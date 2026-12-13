@@ -1,0 +1,39 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 9ca19fa..7a41b49 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1 +1 @@
+-cmake_minimum_required(VERSION 3.24)
++cmake_minimum_required(VERSION 3.22)
+diff --git a/src/AltirraLibretro/CMakeLists.txt b/src/AltirraLibretro/CMakeLists.txt
+index afc442a..631fefc 100644
+--- a/src/AltirraLibretro/CMakeLists.txt
++++ b/src/AltirraLibretro/CMakeLists.txt
+@@ -6 +6 @@
+-add_library(AltirraLibretro SHARED
++add_executable(AltirraLibretro
+@@ -167 +167 @@ endif()
+-if(UNIX AND NOT APPLE)
++if(UNIX AND NOT APPLE AND NOT EMSCRIPTEN)
+@@ -246,0 +247,7 @@ endif()
++
++set_target_properties(AltirraLibretro PROPERTIES OUTPUT_NAME "altirra" SUFFIX ".mjs")
++target_link_options(AltirraLibretro PRIVATE
++    --no-entry -sMODULARIZE=1 -sEXPORT_ES6=1 -sENVIRONMENT=web,node
++    -sEXPORTED_RUNTIME_METHODS=FS,HEAPU8
++    -sALLOW_MEMORY_GROWTH=1 -sINITIAL_MEMORY=128MB -sSTACK_SIZE=1MB
++    -sFORCE_FILESYSTEM=1 -sNO_DISABLE_EXCEPTION_CATCHING=1)
+diff --git a/src/AltirraLibretro/libretro.cpp b/src/AltirraLibretro/libretro.cpp
+index 44f93f7..0cd0c48 100644
+--- a/src/AltirraLibretro/libretro.cpp
++++ b/src/AltirraLibretro/libretro.cpp
+@@ -65,0 +66 @@ extern bool ATLoadDefaultProfiles();
++#include "debugger.h"
+@@ -4898,0 +4900,3 @@ bool InitSimulator() {
++	// Single-file web uploads have no debugger sidecars.
++	ATGetDebugger()->SetSymbolLoadMode(false, ATDebuggerSymbolLoadMode::Disabled);
++	ATGetDebugger()->SetSymbolLoadMode(true, ATDebuggerSymbolLoadMode::Disabled);
+@@ -5372 +5375,0 @@ RETRO_API void retro_run(void) {
+-		RefreshSystemRam();
+@@ -5556,0 +5560 @@ RETRO_API size_t retro_get_memory_size(unsigned id) {
++#include "altirra.inc"

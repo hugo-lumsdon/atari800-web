@@ -2,15 +2,15 @@
 
 **[Launch the Atari800 emulator](https://hugo-lumsdon.github.io/atari800-web/)**
 
-Build a static Atari 800XL / 130XE player from Atari800 source. Run the following from the checkout with Bash, Docker and network access. Linux, macOS and Windows with WSL2 can use the same build command.
+Build a static Atari 800, 800XL and 130XE player with two selectable WebAssembly engines. Run the following from the checkout with Bash, Docker and network access. Linux, macOS and Windows with WSL2 can use the same build command.
 
     bash build.sh
 
-Docker downloads the versioned Emscripten SDK image. The script downloads and verifies the Atari800 release archive, builds the library and browser wrapper, and writes the player into dist/. Serve that folder over HTTP. For example, with BusyBox installed:
+Docker downloads the versioned Emscripten SDK image. The script downloads and verifies the pinned Atari800 and AltirraSDL sources, compiles both cores and the browser wrappers, and writes the player into dist/. Serve that folder over HTTP. For example, with BusyBox installed:
 
     busybox httpd -f -p 8080 -h dist
 
-Open http://localhost:8080 and click Power on. With an empty drive, Auto starts BASIC. Select an ATR before powering on to boot from disk. Click the display to type on the Atari keyboard. The optional keyboard joystick maps arrows and Space to port 1. To boot a bundled game, copy its ATR into dist/ and set player.json to:
+Open http://localhost:8080 to start the emulator. With an empty drive, Auto starts BASIC. Select an ATR before powering on to boot from disk. Click the display to type on the Atari keyboard. The optional keyboard joystick maps arrows and Space to port 1. To boot a bundled game, copy its ATR into dist/ and set player.json to:
 
     {"machine":"xe","video":"pal","disk":"game-levels.atr"}
 
@@ -18,8 +18,35 @@ Machine options are 800 (48 KB), xl (64 KB) and xe (128 KB by default). The XE m
 
 ## Upgrades and releases
 
-Edit versions.env to update the Atari800 release number, the SHA-256 of its official source archive, or the emscripten/emsdk image version. A cached archive is verified on each build. To build from the corresponding-source bundle offline with the SDK image already cached, put its upstream tarball inside .cache/ first.
+Edit versions.env to update the Atari800 release number, the SHA-256 of its official source archive, or the emscripten/emsdk image version. A cached archive is verified on each build. To build from the corresponding-source bundle offline with the SDK image already cached, put both upstream tarballs inside .cache/ first.
 
 GitHub Actions runs the same script, boots a generated test disk in Chromium and checks that the emulated screen responds to joystick fire. Push a v-prefixed tag to publish the player, corresponding source and checksums after the test passes. A game site can extract the player archive into its static assets and ship its own player.json and ATR beside it.
 
 Atari800 and this wrapper use GPL-2.0-or-later. See LICENSE and the separate Altirra notice shipped alongside the player.
+
+## Choosing an engine
+
+Right-click the display and open Settings → Machine → Emulation engine.
+Select Atari800 (default) or Altirra (experimental), then Restart with settings.
+Only the selected engine loads. The model, RAM, television standard, BASIC
+setting and selected file carry over on restart. This performs a cold boot.
+Save your work first. RAM, CPU state and unsaved disk changes do not transfer.
+The browser remembers the preference, but a local file must be selected again
+after a page reload. Set `"engine":"altirra"` in player.json to change the
+default for new visitors.
+
+Altirra is by Avery Lee. We build the [AltirraSDL Libretro core](https://github.com/ilmenit/AltirraSDL)
+without SDL or RetroArch, using its internal replacement firmware.
+The browser supplies video, audio, input and the in-memory filesystem.
+The source archive and GPL licence are linked from the credits dialog.
+The core requires WebAssembly SIMD. If a browser cannot run it, choose
+Atari800 and restart.
+
+To upgrade, pin the AltirraSDL commit and archive SHA-256 in versions.env,
+check src/altirra.patch against that revision and rerun the build and tests.
+The patch builds a module instead of a shared library, uses the SDK's CMake,
+includes the host adapter and skips the per-frame debugger RAM snapshot.
+
+## Quick switch
+
+Use **Quick switch** in the top right to choose an engine, computer, region and display together. TV enables scanlines and Monitor disables them. Display changes take effect without restarting. Engine, model and region changes cold-boot the current file once when you confirm. Escape cancels the draft. Full settings remain available by right-clicking the screen.

@@ -38,6 +38,7 @@ emcc -O2 --no-entry -I"$work/src" src/player.c "$work/src/libatari800.a" \
   -sEXPORTED_RUNTIME_METHODS=FS,HEAPU8,HEAP32 \
   -sEXPORTED_FUNCTIONS=_boot,_step,_palette,_libatari800_get_screen_ptr,_libatari800_get_fps,_libatari800_get_sound_buffer,_libatari800_get_sound_buffer_len,_libatari800_get_sound_frequency,_libatari800_get_num_sound_channels,_libatari800_get_sound_sample_size \
   -o "$work/out/atari800.mjs"
+bash build-altirra.sh "$work/out"
 cp -R web/. "$work/out/"
 # Version the browser module graph together so cached releases cannot mix ABIs.
 (
@@ -45,9 +46,9 @@ cp -R web/. "$work/out/"
   # Every ES module must resolve siblings from the same release, including cached loads.
   sed -i "s/BUILD_REVISION/$revision/g" index.html
   modules=(*.mjs)
-  stamp=$(sha256sum atari800.wasm console.css "${modules[@]}" | sha256sum | cut -c1-16)
+  stamp=$(sha256sum atari800.wasm altirra.wasm console.css "${modules[@]}" | sha256sum | cut -c1-16)
   for module in "${modules[@]}"; do
-    for dependency in "${modules[@]}" atari800.wasm; do
+    for dependency in "${modules[@]}" atari800.wasm altirra.wasm; do
       stem=${dependency%.*}
       extension=${dependency##*.}
       sed -i "s/${stem}\.${extension}/${stem}-$stamp.${extension}/g" "$module"
@@ -55,9 +56,11 @@ cp -R web/. "$work/out/"
     mv "$module" "${module%.mjs}-$stamp.mjs"
   done
   mv atari800.wasm "atari800-$stamp.wasm"
+  mv altirra.wasm "altirra-$stamp.wasm"
   mv console.css "console-$stamp.css"
   sed -i "s/player\.mjs/player-$stamp.mjs/g;s/console\.css/console-$stamp.css/g" index.html
 )
 cp "$work/COPYING" "$work/out/Atari800-LICENSE"
+cp "$work/DOC/CREDITS" "$work/out/Atari800-CREDITS.txt"
 cp "$work/emuos/LICENSE" "$work/out/Altirra-LICENSE"
 cp -R "$work/out/." dist/

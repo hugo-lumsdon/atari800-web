@@ -1,15 +1,16 @@
+import { createQuickSwitch } from "./quick-switch.mjs";
 import { el, canvas, panel, consoleKeys } from "./elements.mjs";
 import { createKeyboard } from "./keyboard.mjs";
 import { createReceiver } from "./receiver.mjs";
 import { restorePreferences } from "./preferences.mjs";
-import createEmulator from "./atari800.mjs";
+import { startEngine } from "./engines.mjs";
 
 const context = canvas.getContext("2d");
 const image = context.createImageData(canvas.width, canvas.height);
 const button = el("power"),
   file = el("file"),
   status = el("status");
-const hardware = ["machine", "memory", "video", "basic", "file"].map(el);
+const hardware = ["engine", "machine", "memory", "video", "basic", "file"].map(el);
 const models = {
   xl: [[64, 0]],
   xe: [
@@ -26,6 +27,7 @@ let playing = false,
   audio,
   config,
   controls;
+const quickSwitch = createQuickSwitch();
 const keyboard = createKeyboard(() => playing && !paused);
 const refreshReceiver = createReceiver(keyboard.mapPhotoKeys);
 const displayStyle = () => refreshReceiver(controls);
@@ -258,6 +260,7 @@ async function load(url, json = false) {
 button.onclick = async () => {
   if (booting) return;
   booting = button.disabled = true;
+  quickSwitch.starting();
   status.textContent = "Starting";
   if (playing) {
     playing = false;
@@ -284,26 +287,16 @@ button.onclick = async () => {
       : config.disk
         ? await load(config.disk)
         : null;
-    const emu = await createEmulator();
-    const bytesToBoot = disk && new Uint8Array(disk);
-    const media = bytesToBoot ? mediaType(bytesToBoot) : 0;
-    if (media)
-      emu.FS.writeFile(media === 2 ? "/boot.xex" : "/boot.atr", bytesToBoot);
-    if (
-      !emu._boot(
-        Number(el("memory").value),
-        el("video").value === "pal",
-        media,
-        el("basic").value === "auto" ? !disk : el("basic").value === "on",
-      )
-    )
-      throw new Error("Atari800 failed to initialise");
-    const palette = emu._palette() >>> 2;
-    const screen = emu._libatari800_get_screen_ptr();
-    const channels = emu._libatari800_get_num_sound_channels();
-    const bytes = emu._libatari800_get_sound_sample_size();
-    const rate = emu._libatari800_get_sound_frequency();
-    const interval = 1000 / emu._libatari800_get_fps();
+    const data = disk && new Uint8Array(disk);
+    const emu = await startEngine(el("engine").value, {
+      model: Number(el("memory").value),
+      pal: el("video").value === "pal",
+      media: data ? mediaType(data) : 0,
+      data,
+      basic: el("basic").value === "auto" ? !disk : el("basic").value === "on",
+    });
+    const { channels, bytes, rate } = emu;
+    const interval = 1000 / emu.fps;
     let due = performance.now();
     let audioTime = 0,
       frames = 0,
@@ -326,14 +319,9 @@ button.onclick = async () => {
 
     function queueAudio() {
       if (audio.state !== "running") return;
-      const count =
-        emu._libatari800_get_sound_buffer_len() / (channels * bytes);
+      const samples = emu.samples();
+      const count = samples.length / channels;
       if (!count) return;
-      const ptr = emu._libatari800_get_sound_buffer();
-      const samples =
-        bytes === 2
-          ? new Int16Array(emu.HEAPU8.buffer, ptr, count * channels)
-          : emu.HEAPU8.subarray(ptr, ptr + count * channels);
       const buffer = audio.createBuffer(channels, count, rate);
       for (let c = 0; c < channels; c++) {
         const out = buffer.getChannelData(c);
@@ -368,16 +356,7 @@ button.onclick = async () => {
           queueAudio();
           due += interval;
         } while (due <= now);
-        for (let y = 0, p = 0; y < canvas.height; y++) {
-          for (let x = 0; x < canvas.width; x++) {
-            const rgb =
-              emu.HEAP32[palette + emu.HEAPU8[screen + y * 384 + x + 24]];
-            image.data[p++] = (rgb >> 16) & 255;
-            image.data[p++] = (rgb >> 8) & 255;
-            image.data[p++] = rgb & 255;
-            image.data[p++] = 255;
-          }
-        }
+        emu.render(image);
         context.putImageData(image, 0, 0);
       }
       if (now - measured >= 1000) {
@@ -406,6 +385,7 @@ button.onclick = async () => {
     for (const field of hardware) field.disabled = false;
   } finally {
     booting = false;
+    quickSwitch.ready(playing);
   }
 };
 
@@ -420,6 +400,7 @@ try {
   ]);
   if (!(config.machine in models) || !["pal", "ntsc"].includes(config.video))
     throw new Error("Invalid player configuration");
+  if (config.engine === "altirra") el("engine").value = "altirra";
   el("machine").value = config.machine;
   el("video").value = config.video;
   if (config.disk) el("inputMode").value = "joystick";

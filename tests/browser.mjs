@@ -59,8 +59,57 @@ async function verifyTravel(page, raised, pressed, polygon, label) {
   );
 }
 
+async function verifyDiskInput(page) {
+  // Sample blank border pixels written by the boot sector on every scanline.
+  const pixel = () =>
+    [
+      ...document
+        .querySelector("canvas")
+        .getContext("2d")
+        .getImageData(5, 110, 1, 1).data,
+    ].join(",");
+  await page.keyboard.down("ArrowRight");
+  await page.waitForFunction(() => {
+    const data = document
+      .querySelector("canvas")
+      .getContext("2d")
+      .getImageData(5, 110, 1, 1).data;
+    return Math.max(...data.slice(0, 3)) > 30;
+  });
+
+  // Wait for the boot loop by requiring input changes to repeat reversibly.
+  await page.waitForTimeout(2500);
+  const right = await page.evaluate(pixel);
+  await page.keyboard.down("Space");
+  await page.waitForFunction(
+    ({ old }) => {
+      const value = [
+        ...document
+          .querySelector("canvas")
+          .getContext("2d")
+          .getImageData(5, 110, 1, 1).data,
+      ].join(",");
+      return value !== old;
+    },
+    { old: right },
+  );
+  await page.keyboard.up("Space");
+  await page.waitForFunction(
+    (old) =>
+      [
+        ...document
+          .querySelector("canvas")
+          .getContext("2d")
+          .getImageData(5, 110, 1, 1).data,
+      ].join(",") === old,
+    right,
+  );
+  await page.keyboard.up("ArrowRight");
+}
+
 const browser = await chromium.launch({
   channel: process.env.PLAYWRIGHT_CHANNEL,
+  executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH,
 });
 try {
   const page = await browser.newPage();
@@ -108,6 +157,17 @@ try {
   await page.getByRole("button", { name: "Restart with settings" }).click();
   await page.waitForFunction(() => document.getElementById("status").textContent === "Running");
   await checkBasicBreak(page);
+  const alternate = await browser.newPage();
+  alternate.on("pageerror", error => errors.push(error.message));
+  await alternate.goto(page.url());
+  await alternate.click("#quickSwitch");
+  await alternate.check('#switchPanel input[value="altirra"]');
+  await alternate.check('#switchPanel input[value="xe"]');
+  await alternate.click("#applySwitch");
+  await alternate.waitForFunction(() => document.getElementById("status").textContent === "Running");
+  await checkBasicBreak(alternate);
+  await verifyExecutable(alternate);
+  await alternate.close();
   await page.locator("#tube").click({ button: "right" });
   await page.locator("#viewSettings").click();
   await page.locator("#settingsFlyout").getByRole("button", { name: "Machine", exact: true }).click();
@@ -152,6 +212,12 @@ try {
         assert.ok(mapped > 45);
         assert.equal(await page.locator("#keyPhoto").getAttribute("src"), photoPath);
         await page.locator("#panel form button").click();
+        const controls = page.locator("#dials button");
+        assert.ok(await controls.count() > 0, path);
+        for (const control of await controls.all()) {
+          assert.ok(await control.getAttribute("aria-label"), path);
+          await control.click({ trial: true, timeout: 4000 });
+        }
         const expected = await page.evaluate(async (path) => {
           const maps = await (
             await fetch(
@@ -439,71 +505,9 @@ try {
   await page.locator("#hideKeys").click();
   await page.locator("canvas").first().focus();
 
-  // Sample blank border pixels written by the boot sector on every scanline.
-  const pixel = () =>
-    [
-      ...document
-        .querySelector("canvas")
-        .getContext("2d")
-        .getImageData(5, 110, 1, 1).data,
-    ].join(",");
-  await page.keyboard.down("ArrowRight");
-  await page.waitForFunction(() => {
-    const data = document
-      .querySelector("canvas")
-      .getContext("2d")
-      .getImageData(5, 110, 1, 1).data;
-    return Math.max(...data.slice(0, 3)) > 30;
-  });
+  await verifyDiskInput(page);
 
-  // Wait for the boot loop by requiring input changes to repeat reversibly.
-  await page.waitForTimeout(2500);
-  const right = await page.evaluate(pixel);
-  await page.keyboard.down("Space");
-  await page.waitForFunction(
-    ({ old }) => {
-      const value = [
-        ...document
-          .querySelector("canvas")
-          .getContext("2d")
-          .getImageData(5, 110, 1, 1).data,
-      ].join(",");
-      return value !== old;
-    },
-    { old: right },
-  );
-  await page.keyboard.up("Space");
-  await page.waitForFunction(
-    (old) =>
-      [
-        ...document
-          .querySelector("canvas")
-          .getContext("2d")
-          .getImageData(5, 110, 1, 1).data,
-      ].join(",") === old,
-    right,
-  );
-
-  // Drop a segmented Atari executable. It continuously paints the border
-  // bright grey, independent of BASIC, the disk loader and joystick state.
-  const program = [
-    255, 255, 0, 32, 7, 32, 0xa9, 0x0e, 0x8d, 0x1a, 0xd0, 0x4c, 0, 32, 0xe0, 2,
-    0xe1, 2, 0, 32,
-  ];
-  await page.locator("#drive").dispatchEvent("drop", {
-    dataTransfer: await page.evaluateHandle((bytes) => {
-      const transfer = new DataTransfer();
-      transfer.items.add(new File([new Uint8Array(bytes)], "border.xex"));
-      return transfer;
-    }, program),
-  });
-  await page.waitForFunction(() => {
-    const [r, g, b] = document
-      .querySelector("canvas")
-      .getContext("2d")
-      .getImageData(5, 110, 1, 1).data;
-    return r > 200 && g > 200 && b > 200;
-  });
+  await verifyExecutable(page);
   // The test visitor chose the XE and joystick earlier in the real UI.
   await page.reload();
   await page.waitForFunction(() => document.getElementById("status").textContent === "Running");
@@ -524,8 +528,60 @@ try {
   await newcomer.waitForFunction(() =>
     document.getElementById("file").files.length === 1 &&
     document.getElementById("status").textContent === "Running");
+  // Reboot the mounted ATR through the other core, with no ROM picker.
+  const selectEngine = async (engine) => {
+    await newcomer.locator("#tube").click({ button: "right" });
+    await newcomer.locator("#viewSettings").click();
+    await newcomer.locator("#settingsFlyout").getByRole("button", {name:"Machine", exact:true}).click();
+    await newcomer.locator("#engine").selectOption(engine);
+    if (engine === "altirra") {
+      await newcomer.locator("#settingsBack").click();
+      await newcomer.locator("#settingsFlyout").getByRole("button", { name: "Input", exact: true }).click();
+      await newcomer.locator("#inputMode").selectOption("joystick");
+      await newcomer.locator("#settingsBack").click();
+      await newcomer.locator("#settingsFlyout").getByRole("button", { name: "Machine", exact: true }).click();
+    }
+    await newcomer.getByRole("button", { name: "Restart with settings" }).click();
+    await newcomer.waitForFunction(() => document.getElementById("status").textContent === "Running");
+    assert.equal(await newcomer.locator("#file").evaluate(node => node.files.length), engine === "altirra" ? 1 : 0);
+    assert.equal(await newcomer.locator("#machine").inputValue(), "xl");
+  };
+  assert.equal(await newcomer.locator("#engine").inputValue(), "atari800");
+  await selectEngine("altirra");
+  await newcomer.waitForFunction(() => performance.getEntriesByType("resource")
+    .some(entry => /\/altirra-[a-f0-9]+\.wasm/.test(entry.name)));
+  await newcomer.locator("canvas").first().focus();
+  await verifyDiskInput(newcomer);
+  await newcomer.reload();
+  await newcomer.waitForFunction(() => document.getElementById("status").textContent === "Running");
+  assert.equal(await newcomer.locator("#engine").inputValue(), "altirra");
+  await newcomer.waitForFunction(() => !document.getElementById("fps").textContent.includes("—"));
+  await selectEngine("atari800");
   await newcomer.close();
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();
+}
+
+async function verifyExecutable(page) {
+  // Drop a segmented Atari executable. It continuously paints the border
+  // bright grey, independent of BASIC, the disk loader and joystick state.
+  const program = [
+    255, 255, 0, 32, 7, 32, 0xa9, 0x0e, 0x8d, 0x1a, 0xd0, 0x4c, 0, 32, 0xe0, 2,
+    0xe1, 2, 0, 32,
+  ];
+  await page.locator("#drive").dispatchEvent("drop", {
+    dataTransfer: await page.evaluateHandle((bytes) => {
+      const transfer = new DataTransfer();
+      transfer.items.add(new File([new Uint8Array(bytes)], "border.xex"));
+      return transfer;
+    }, program),
+  });
+  await page.waitForFunction(() => {
+    const [r, g, b] = document
+      .querySelector("canvas")
+      .getContext("2d")
+      .getImageData(5, 110, 1, 1).data;
+    return r > 200 && g > 200 && b > 200;
+  });
 }

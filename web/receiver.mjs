@@ -452,6 +452,9 @@ export function createReceiver(mapPhotoKeys) {
       top: (-cy / ch) * 100 + "%",
     });
     el("keyPhoto").src = photo.getAttribute("src");
+    // Label only what can be read on the current panel. The PAL sets
+    // have numbered station keys, while the US sets use two tuning dials.
+    let station = 0;
     el("dials").replaceChildren(
       ...map.dials.map(([target, points]) => {
         const dial = document.createElement("button");
@@ -491,6 +494,11 @@ export function createReceiver(mapPhotoKeys) {
               : id === "800-pal-tv" && target === "tune" && points[0][1] < 85
                 ? "push"
                 : "turn";
+        if (target === "tune" && dial.dataset.motion === "push") {
+          dial.setAttribute("aria-label", "Station preset " + ++station);
+        } else if (target === "tune" && id.endsWith("-ntsc-tv")) {
+          dial.setAttribute("aria-label", ++station === 1 ? "VHF tuner" : "UHF tuner");
+        }
         dial.addEventListener("pointerdown", () => {
           dial.classList.add("touching");
           clearTimeout(dial.touchTimer);
