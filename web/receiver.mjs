@@ -1,3 +1,4 @@
+import { createPortrait } from "./portraits.mjs";
 import { el, tube, canvas, panel, consoleKeys } from "./elements.mjs";
 import { place, placeOutline, sceneMaps } from "./scene-geometry.mjs";
 import { prepareFeedback, knobAngle } from "./photo-feedback.mjs";
@@ -5,6 +6,7 @@ import { prepareFeedback, knobAngle } from "./photo-feedback.mjs";
 // Bind the photographed hardware once. Changing machine swaps the image and its interaction map together.
 
 export function createReceiver(mapPhotoKeys) {
+  const showPortrait = createPortrait();
   let snowTimer = 0,
     snowFrame = 0,
     receiverAudio,
@@ -390,6 +392,7 @@ export function createReceiver(mapPhotoKeys) {
     const stage = el("stage"),
       photo = el("scene");
     stage.dataset.scene = id;
+    showPortrait(id);
     if (lamps[id]) place(el("standbyLamp"), controls[id].standbyBox);
     const url = "backgrounds/" + id + ".webp";
     photo.src = controls[id].photoVersion ? url + "?v=" + controls[id].photoVersion : url;

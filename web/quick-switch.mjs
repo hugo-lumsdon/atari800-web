@@ -1,3 +1,4 @@
+import { firstVisit } from "./preferences.mjs";
 import { el, canvas } from "./elements.mjs";
 
 // Keep draft choices separate until Apply so Escape never changes the machine.
@@ -79,7 +80,9 @@ export function createQuickSwitch() {
     },
     ready(success) {
       open.disabled = false;
-      if (success) running = profile(read);
+      if (!success) return;
+      running = profile(read);
+      if (firstVisit()) open.click();
     },
   };
 }
