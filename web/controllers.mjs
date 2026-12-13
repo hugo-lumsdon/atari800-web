@@ -220,16 +220,24 @@ export function createControllers() {
   }
 
   for (const id of ["stickPhoto", "quickInput", "setupInput"]) el(id).onclick = open;
-  el("closeControllers").onclick = () => dialog.close();
+  el("closeControllers").onclick = closeControllers;
+  dialog.oncancel = event => {
+    event.preventDefault();
+    closeControllers();
+  };
   el("resetBindings").onclick = () => {
     draft = defaults.map(row => row.slice());
     refresh();
   };
-  dialog.onclose = () => {
+
+  // The native close event runs later and could clear fresh gameplay input.
+  function closeControllers() {
     cancelAnimationFrame(animation);
+    dialog.close();
     clear();
     if (!document.querySelector("dialog[open]")) canvas.focus();
-  };
+  }
+
   dialog.onkeydown = event => {
     if (listening) {
       event.preventDefault();
@@ -262,7 +270,7 @@ export function createControllers() {
     try { localStorage.setItem(storage, JSON.stringify(bindings)); } catch {}
     modes.forEach((mode, i) => { mode.value = selects[i].value; });
     modes[0].dispatchEvent(new Event("change", { bubbles: true }));
-    dialog.close();
+    closeControllers();
   };
   update();
   window.addEventListener("gamepadconnected", detect);
