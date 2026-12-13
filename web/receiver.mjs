@@ -486,8 +486,8 @@ export function createReceiver(mapPhotoKeys) {
         dial.dataset.motion =
           target === "standby"
             ? "rock"
-            : id === "800xl-pal-tv"
-              ? "slide"
+            : id === "800xl-pal-tv" && target === "tune"
+              ? "push"
               : id === "800-pal-tv" && target === "tune" && points[0][1] < 85
                 ? "push"
                 : "turn";

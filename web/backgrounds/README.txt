@@ -5,4 +5,6 @@ https://commons.wikimedia.org/wiki/File:Atari_130XE.jpg
 https://commons.wikimedia.org/wiki/File:Atari_XF551-7936_Fertig_1500.jpg
 https://commons.wikimedia.org/wiki/File:RCA_XL-100_20110627.jpg
 
-800XL scenes use a masked keyboard from a user-supplied angled photograph. The source photographer and redistribution licence have not been confirmed.
+800XL scenes use cropped, masked and colour-matched photographs of the computer and 1050 by McCormick and the joystick by Evan-Amos (public domain). The rooms, displays, cables and shadows are composite artwork.
+https://commons.wikimedia.org/wiki/File:Atari_800XL_mit_1050_und_1090.jpg
+https://commons.wikimedia.org/wiki/File:Atari-2600-Joystick.jpg
