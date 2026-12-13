@@ -20,7 +20,7 @@ Machine options are 800 (48 KB), xl (64 KB) and xe (128 KB by default). The XE m
 
 Edit versions.env to update the Atari800 release number, the SHA-256 of its official source archive, or the emscripten/emsdk image version. A cached archive is verified on each build. To build from the corresponding-source bundle offline with the SDK image already cached, put both upstream tarballs inside .cache/ first.
 
-GitHub Actions runs the same script, boots a generated test disk in Chromium and checks that the emulated screen responds to joystick fire. Push a v-prefixed tag to publish the player, corresponding source and checksums after the test passes. A game site can extract the player archive into its static assets and ship its own player.json and ATR beside it.
+GitHub Actions runs the same script, boots a generated test disk in Chromium and checks that the emulated screen responds to joystick fire. Browser tests also exercise Quick switch across both engines and cycle the portraits in all 12 rooms. Push a v-prefixed tag to publish the player, corresponding source and checksums after the test passes. A game site can extract the player archive into its static assets and ship its own player.json and ATR beside it.
 
 Atari800 and this wrapper use GPL-2.0-or-later. See LICENSE and the separate Altirra notice shipped alongside the player.
 
@@ -49,4 +49,20 @@ includes the host adapter and skips the per-frame debugger RAM snapshot.
 
 ## Quick switch
 
+On the first successful start, **Quick switch** opens automatically. Choose your setup or press Escape to keep the defaults. Returning visitors with saved settings go straight to the emulator. If browser storage is blocked, open the selector manually.
+
 Use **Quick switch** in the top right to choose an engine, computer, region and display together. TV enables scanlines and Monitor disables them. Display changes take effect without restarting. Engine, model and region changes cold-boot the current file once when you confirm. Escape cancels the draft. Full settings remain available by right-clicking the screen.
+
+## A familiar face in the room
+
+In the full setup, click the framed picture to change the portrait. Two clicks from the default reveal the comedian. A third brings back the original. The frame disappears when you zoom in.
+
+| Computer | US (NTSC) | UK (PAL) |
+| --- | --- | --- |
+| 800 | Jimmy Carter → Ronald Reagan → Steve Martin | Margaret Thatcher → James Callaghan → Eric Morecambe |
+| 800XL | Ronald Reagan → Walter Mondale → Chevy Chase | Margaret Thatcher → Neil Kinnock → Rowan Atkinson |
+| 130XE | Ronald Reagan → Walter Mondale → Bill Murray | Margaret Thatcher → Neil Kinnock → Rik Mayall |
+
+Your browser remembers a separate portrait for each computer and region. TV and monitor share the choice, as do both emulator engines. With storage blocked, the choice lasts until you reload.
+
+The [period portraits](web/portraits/README.txt) are AI-generated. To place the frame in your own room, see the [custom scene guide](web/CUSTOM-SCENES.md#position-the-framed-portrait).
