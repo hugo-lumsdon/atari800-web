@@ -670,56 +670,39 @@ export function placeOutline(node, points) {
     ")";
 }
 
-// The cap can travel into its own front bevel. Include this short sweep in the
-// button clip so the front edge stays visible as it descends.
+// Keep the opening stationary. The photographed key slides behind its front
+// edge, so the visible skirt shortens without stretching the cap or legend.
 export function placeKeyCap(button, points, clearance) {
-  const xs = points.map(([x]) => x),
-    ys = points.map(([, y]) => y);
-  const left = Math.min(...xs),
-    top = Math.min(...ys);
-  const width = Math.max(...xs) - left,
-    faceHeight = Math.max(...ys) - top;
   const scene = document.getElementById("stage").dataset.scene;
-  const isXL = scene.startsWith("800xl-");
-  const insetSwitch = isXL && button.dataset.bit;
-  // XL console switches sink into fixed openings. Their narrow seams do
-  // not determine travel. Stepped Return also needs a fixed silhouette.
-  if (insetSwitch || points.length > 4) {
-    // Console buttons survive machine changes. Discard any previous skirt.
-    delete button.dataset.stroke;
-    button.style.removeProperty("--pressed-cap");
-    placeOutline(button, points);
-    button.dataset.surface = JSON.stringify(
-      points.map(([x, y]) => [(x - left) / width, (y - top) / faceHeight]),
-    );
-    button.style.setProperty("--travel-x", "0%");
-    button.style.setProperty("--travel-y", insetSwitch ? "6%" : "5%");
-    return;
-  }
-  const xeSpace = button.textContent === "Space" && scene.startsWith("130xe-");
-  const depth = xeSpace ? faceHeight * 0.56 : Math.min(faceHeight * (button.dataset.bit ? 0.35 : 0.65), Math.max(0.1, clearance - 0.18));
+  const panel = Boolean(button.dataset.bit);
+  const inset = panel && !scene.startsWith("800-");
   const space = button.textContent === "Space";
-  // The long front edge makes the same displacement more visible on Space.
-  const stroke = space ? (isXL ? 0.32 : 0.42) : (isXL ? 0.49 : 0.56);
-  button.dataset.stroke = String(stroke);
-  const travel = depth * stroke;
-  const height = faceHeight + depth;
-  // Console keys follow the slanted seam into their recessed front lip.
-  const lean = button.dataset.bit ? (points[3][0] - points[0][0]) * 0.16 : 0;
-  const origin = Math.min(left, ...points.slice(2).map(([x]) => x + lean));
-  const span = Math.max(left + width, ...points.slice(2).map(([x]) => x + lean)) - origin;
   const [tl, tr, br, bl] = points;
-  const shifted = ([x, y]) => [x + lean * stroke, y + travel];
-  const outline = [tl, tr];
-  if (tr[0] > br[0]) outline.push(shifted(tr));
-  else outline.push(br);
-  outline.push([br[0] + lean, br[1] + depth], [bl[0] + lean, bl[1] + depth]);
-  if (bl[0] < tl[0]) outline.push(bl);
-  else outline.push(shifted(tl));
-  placeOutline(button, outline);
+  const bounds = axis => {
+    const values = points.map(p => p[axis]);
+    return Math.max(...values) - Math.min(...values);
+  };
+  const face = bounds(1);
+  const width = bounds(0);
+
+  // Outlines use the 330 x 305 scene grid. Allow a small reveal before the
+  // next row, including the space bar sitting close to the bottom letters.
+  const skirt = inset || points.length !== 4 ? 0 :
+    Math.min(face * 0.48, Math.max(0, clearance - 0.24));
+  const opening = skirt ? [tl, tr, br, [br[0], br[1] + skirt],
+    [bl[0], bl[1] + skirt], bl] : points;
+  placeOutline(button, opening);
+
+  // The XE switches are flush diagonal strips. Follow both seams rather
+  // than moving a rectangular crop across an adjacent switch.
+  const travel = Math.min(face * 0.15, panel ? 0.60 : space ? 0.68 : 0.94);
+  const slope = inset ? (bl[0] - tl[0] + br[0] - tr[0]) / (2 * face) : 0;
+  button.style.setProperty("--travel-x", (100 * travel * slope) / width + "%");
+  button.style.setProperty("--travel-y", (100 * travel) / (face + skirt) + "%");
+
+  const x = Math.min(...points.map(p => p[0]));
+  const y = Math.min(...points.map(p => p[1]));
   button.dataset.surface = JSON.stringify(
-    points.map(([x, y]) => [(x - origin) / span, (y - top) / height]),
+    points.map(([px, py]) => [(px - x) / width, (py - y) / (face + skirt)]),
   );
-  button.style.setProperty("--travel-x", (100 * lean * stroke) / span + "%");
-  button.style.setProperty("--travel-y", (100 * travel) / height + "%");
 }
