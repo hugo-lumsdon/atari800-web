@@ -30,6 +30,7 @@ export function createKeyboard(acceptsInput) {
     typed.length = 0;
     pendingPanel |= breakBit;
   }
+  let keyDelay = 0;
   let heldPanel = 0,
     pendingPanel = 0;
   function bindConsoleKey(key) {
@@ -89,7 +90,7 @@ export function createKeyboard(acceptsInput) {
     else {
       const code = matrix[label] | (shift ? 0x40 : 0) | (control ? 0x80 : 0);
       // Unmodified L has matrix code zero, reserved for key release.
-      typed.push([code ? 0 : 108, code, 0], [0, 0, 0]);
+      typed.push([code ? 0 : 108, code, 0]);
     }
     virtualCtrl = virtualShift = false;
   }
@@ -182,6 +183,7 @@ export function createKeyboard(acceptsInput) {
       key.classList.remove("down");
     }
     keys.clear();
+    keyDelay = 0;
     typed.length = 0;
     heldPanel = pendingPanel = 0;
   }
@@ -252,7 +254,7 @@ export function createKeyboard(acceptsInput) {
           : 0);
       const raw = special[e.key] || (e.key === "CapsLock" ? matrix.Caps : 0);
       if (!ch && !raw) return;
-      typed.push([ch, raw, Number(e.ctrlKey)], [0, 0, 0]);
+      typed.push([ch, raw, Number(e.ctrlKey)]);
     }
     e.preventDefault();
   };
@@ -288,10 +290,14 @@ export function createKeyboard(acceptsInput) {
   function step(emu) {
     let stick = 0;
     for (const key of keys) stick |= directions[key] || 0;
+    // Only pace queued typing. Panel buttons and joystick still run every field.
+    const input = keyDelay ? undefined : typed.shift();
+    if (keyDelay) keyDelay--;
+    if (input) keyDelay = (emu.keyInterval ?? 2) - 1;
     emu.step(
       stick,
       keys.has("Space"),
-      ...(typed.shift() || [0, 0, 0]),
+      ...(input || [0, 0, 0]),
       pendingPanel | (heldPanel & ~8),
     );
     pendingPanel = 0;
