@@ -408,8 +408,11 @@ main:has(#panel[open]) #tube::after {
   font-size: 14px;
 }
 
-/* Only the extracted top moves. Its transparent silhouette also masks the
-   shadow in the well, including the slanted faces of the XE console keys. */
+/* The button clips the whole stroke in both views. Use the same photo
+   throughout the press and return. Hover leaves the resting pixels intact. */
+:is(#keyboard, #consoleKeys) button {
+  border-radius: 0;
+}
 :is(#keyboard, #consoleKeys) button::before,
 :is(#keyboard, #consoleKeys) button::after {
   content: "";
@@ -417,36 +420,32 @@ main:has(#panel[open]) #tube::after {
   inset: 0;
   pointer-events: none;
   opacity: 0;
+  transition: opacity 25ms 40ms ease-out, transform 65ms ease-out;
 }
 :is(#keyboard, #consoleKeys) button::before {
-  background: linear-gradient(to bottom, #201c18, #342d26);
+  background: linear-gradient(#17131120, #221c1660 var(--travel-y), transparent var(--travel-y)),
+    var(--well) top / 100% var(--travel-y) no-repeat;
 }
 :is(#keyboard, #consoleKeys) button::after {
+  /* Reclip the source as well as the destination. A sloping side must
+     never pull pixels from the neighbouring key into the opening. */
+  clip-path: inherit;
   background: var(--feedback) center / 100% 100% no-repeat;
-  transition:
-    transform 65ms ease-out,
-    opacity 65ms;
-  transform-origin: 50% 80%;
+  filter: brightness(0.94);
 }
-:is(#keyboard, #consoleKeys) button:is(:hover, :focus-visible)::after {
-  opacity: 1;
-  filter: brightness(1.14);
-}
-
-.dial:hover::after {
-  filter: brightness(1.15);
-}
-
 :is(#keyboard, #consoleKeys)
-  button:is(.pressedPhoto, .down, :active, [aria-pressed="true"])::before {
-  opacity: 1;
-}
+  button:is(.pressedPhoto, .down, :active, [aria-pressed="true"])::before,
 :is(#keyboard, #consoleKeys)
   button:is(.pressedPhoto, .down, :active, [aria-pressed="true"])::after {
   opacity: 1;
-  background-image: var(--pressed-cap, var(--feedback));
-  filter: brightness(0.97);
+  transition: opacity 12ms ease-out, transform 45ms ease-out;
+}
+:is(#keyboard, #consoleKeys)
+  button:is(.pressedPhoto, .down, :active, [aria-pressed="true"])::after {
   transform: translate(var(--travel-x), var(--travel-y));
+}
+.dial:hover::after {
+  filter: brightness(1.15);
 }
 .dial::after {
   content: "";
@@ -546,17 +545,6 @@ main:has(#panel[open]) #tube::after {
 /* Saved model and view determine the photograph's final framing. */
 #stage:not([data-scene]) {
   visibility: hidden;
-}
-
-/* Photographed key tops keep the room lighting as they move. Darken only the slim
-   strip of keyboard well revealed above the descending cap. */
-main :is(#keyboard, #consoleKeys) button::before {
-  background: linear-gradient(to bottom, #201c18 0%, #342d26 var(--travel-y), transparent var(--travel-y));
-}
-
-main :is(#keyboard, #consoleKeys) button::after {
-  filter: none;
-  transition: transform 35ms ease-out;
 }
 
 /* On the XE the console row sits behind the typing row. Its sloping front

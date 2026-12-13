@@ -246,8 +246,7 @@ try {
                     ],
               );
             }, clip);
-            // Hover has its own face highlight. Sample a stable baseline after nearby
-            // released keys have risen and the current hover has finished fading in.
+            // Wait for neighbouring keys to return before sampling the photo.
             await page.waitForFunction(
               (rect) =>
                 !Array.from(document.querySelectorAll(".pressedPhoto")).some(
@@ -271,6 +270,12 @@ try {
                   .map((animation) => animation.finished),
               );
             });
+            const label = [path, root, name, index].join(" ");
+            assert.equal(
+              await cap.evaluate((b) => getComputedStyle(b, "::after").opacity),
+              "0",
+              label + " should leave the photo untouched on hover",
+            );
             const raised = await page.screenshot({ clip });
             await page.mouse.down();
             try {
@@ -289,19 +294,28 @@ try {
                     new DOMMatrix(style.transform).m42 >= 0.5
                   );
                 }),
-                path + " " + root + " " + name + " top face should move at least half a display pixel",
+                label + " top face should move at least half a display pixel",
               );
               await verifyTravel(
                 page,
                 raised,
                 await page.screenshot({ clip }),
                 polygon,
-                path + " " + name + " " + root,
+                label,
               );
             } finally {
               await page.mouse.up();
             }
           }
+          // Check every released cap, including the last key in the view.
+          await page.waitForFunction(
+            (root) => [...document.querySelectorAll(
+              root + " #keyboard button, " + root + " #consoleKeys button:not([hidden])",
+            )].every((b) => getComputedStyle(b, "::after").opacity === "0" &&
+              getComputedStyle(b, "::before").opacity === "0"),
+            root,
+            { timeout: 2000 },
+          );
           if (prefix === "130xe") {
             const consoleInputs = { F2: 4, F3: 2, F4: 1, F5: 8, F6: 16 };
             for (const [hostKey, bit] of Object.entries(consoleInputs)) {
