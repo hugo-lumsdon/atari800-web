@@ -1,4 +1,5 @@
 import { el } from "./elements.mjs";
+import { drawLegend, hasLegend } from "./legends.mjs";
 
 export function prepareFeedback() {
   const photo = el("scene");
@@ -13,8 +14,10 @@ export function prepareFeedback() {
     if (!(w > 0 && h > 0)) continue;
     const cell = document.createElement("canvas");
     const key = Boolean(button.dataset.surface);
-    cell.width = key ? Math.round(w) : Math.ceil(w);
-    cell.height = key ? Math.round(h) : Math.ceil(h);
+    const printed = key && el("stage").dataset.scene.startsWith("800-") && hasLegend(button);
+    const scale = printed ? 4 : 1;
+    cell.width = key ? Math.round(w) * scale : Math.ceil(w);
+    cell.height = key ? Math.round(h) * scale : Math.ceil(h);
     const ctx = cell.getContext("2d");
     // Blur the narrow sample horizontally so seams from the previous
     // row cannot extend down into the exposed socket.
@@ -28,6 +31,11 @@ export function prepareFeedback() {
       button.style.setProperty("--well", "url(" + lip.toDataURL() + ")");
     }
     ctx.drawImage(photo, x, y, w, h, 0, 0, cell.width, cell.height);
+    if (printed) {
+      ctx.scale(scale, scale);
+      drawLegend(ctx, button.textContent, cell.width / scale, cell.height / scale);
+      button.style.background = "var(--feedback) center / 100% 100% no-repeat";
+    }
     button.style.setProperty("--feedback", "url(" + cell.toDataURL() + ")");
   }
 }
