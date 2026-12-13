@@ -51,7 +51,7 @@ includes the host adapter and skips the per-frame debugger RAM snapshot.
 
 On the first successful start, **Quick switch** opens automatically. Choose your setup or press Escape to keep the defaults. Returning visitors with saved settings go straight to the emulator. If browser storage is blocked, open the selector manually.
 
-Use **Quick switch** in the top right to choose an engine, computer, region and display together. TV enables scanlines and Monitor disables them. Display changes take effect without restarting. Engine, model and region changes cold-boot the current file once when you confirm. Escape cancels the draft. Full settings remain available by right-clicking the screen.
+Use **Quick switch** in the top right to choose an engine, computer, region, display and zoom together. TV enables scanlines and Monitor disables them. Under **Zoom**, choose **Whole setup**, **TV / monitor** or **Screen only**. Display and zoom changes apply without restarting. The browser remembers the view for your next visit. Engine, model and region changes cold-boot the current file once when you confirm. Escape cancels the draft. Full settings remain available by right-clicking the screen.
 
 ## A familiar face in the room
 
