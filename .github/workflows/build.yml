@@ -37,6 +37,7 @@ jobs:
           node tests/quick-switch.mjs
           node tests/altirra-settings.mjs
           node tests/portraits.mjs
+          node tests/guide.mjs
           node tests/modifiers.mjs
           node tests/joysticks.mjs
           node tests/browser.mjs /tmp/test.atr
