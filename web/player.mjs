@@ -35,11 +35,18 @@ const quickSwitch = createQuickSwitch();
 const guide = createGuide();
 const controllers = createControllers();
 const keyboard = createKeyboard(() => playing && !paused, controllers);
-const refreshReceiver = createReceiver(keyboard.mapPhotoKeys);
+let runningModel;
+function applyMachineChange() {
+  if (playing && !booting && runningModel !== el("machine").value) button.click();
+}
+const refreshReceiver = createReceiver(keyboard.mapPhotoKeys, applyMachineChange);
 const displayStyle = () => refreshReceiver(controls);
 el("video").onchange = displayStyle;
 el("about").onclick = () => el("credits").showModal();
 panel.addEventListener("close", () => {
+  // Back opens the category menu. Wait until the user leaves settings.
+  if (!el("displayMenu").hidden || panel.open) return;
+  applyMachineChange();
   if (playing && !paused) canvas.focus();
 });
 let captureAudio,
@@ -378,6 +385,7 @@ button.onclick = async () => {
     const era = { 800: "Late 1970s", xl: "Early 1980s", xe: "Mid 1980s" }[el("machine").value];
     const region = el("video").value === "pal" ? "British" : "American";
     document.title = engine + " · " + era + " " + region;
+    runningModel = el("machine").value;
     playing = true;
     guide.boot(Boolean(data));
     el("shot").disabled = false;

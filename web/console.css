@@ -832,9 +832,7 @@ main:has(dialog[open],#displayMenu:not([hidden])) #comicGuide { visibility: hidd
 }
 .above #tour::after { top: auto; bottom: -9px; transform: translateX(-50%) rotate(225deg); }
 .tourTarget { outline: 3px dashed #ffed62 !important; outline-offset: 3px; }
-@media (prefers-reduced-motion: no-preference) {
-  #comicGuide.guiding { transition: left .38s ease-in-out, top .38s ease-in-out; }
-}
+
 
 @media (max-width: 740px), (max-height: 480px) {
   #tour p { margin-bottom: 12px; }
@@ -849,16 +847,23 @@ main:has(dialog[open],#displayMenu:not([hidden])) #comicGuide { visibility: hidd
 #tour h2 { text-wrap: balance; }
 #tour small { text-transform: uppercase; }
 
+/* Keep the face and its text in one layer, including in zoomed views. */
+#comicGuide.loadingFace { visibility: hidden; }
 #guideBadge {
-  position: fixed;
+  position: absolute;
+  inset: 0 auto auto 0;
   width: var(--diameter);
-  z-index: 5;
+  height: var(--diameter);
   pointer-events: none;
-  text-align: center;
-  filter: drop-shadow(1px 3px 2px #14090473);
 }
-main:has(dialog[open],#displayMenu:not([hidden])) #guideBadge { visibility: hidden; }
-#guideBadge div { position: relative; height: var(--diameter); }
+.guiding #guideBadge {
+  --diameter: 52px;
+  top: 10px;
+  left: 14px;
+  z-index: 1;
+}
+#tour small { margin-left: 62px; }
+#tour h2 { padding-left: 62px; min-height: 36px; }
 #guideBadge img { position: absolute; max-width: none; aspect-ratio: 1; height: auto; object-fit: contain; }
 @media (prefers-reduced-motion: no-preference) {
   #tour::after { animation: point .8s ease-in-out infinite alternate; }

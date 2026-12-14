@@ -22,7 +22,14 @@ const topics = [
 ];
 
 export function createGuide() {
-  const key = "atari800.guide.v1:" + new URL(".", location.href).pathname;
+  // The v1 flag had no character identity. Give each guide a fresh introduction.
+  const prefix = "atari800.guide.v2:" + new URL(".", location.href).pathname + ":";
+  const dismissed = new Set();
+  try {
+    for (const id of Object.keys(guides)) {
+      if (localStorage.getItem(prefix + id) === "dismissed") dismissed.add(id);
+    }
+  } catch { /* Keep dismissals in memory when storage is unavailable. */ }
   const host = document.createElement("aside");
   host.id = "comicGuide";
   host.hidden = true;
@@ -34,19 +41,23 @@ export function createGuide() {
       <div aria-live="polite"><small></small><h2></h2><p></p></div>
       <footer><button id="prevTip">Back</button><button id="nextTip">Next</button></footer>
     </section>`;
-  // Keep the still portrait outside the moving speech bubble.
   const badge = document.createElement("div");
   badge.id = "guideBadge";
-  badge.hidden = true;
-  badge.innerHTML = '<div><img referrerpolicy="no-referrer" alt=""></div>';
-  document.querySelector("main").append(badge, host);
+  const img = new Image();
+  img.alt = "";
+  img.onload = () => {
+    if (img.naturalWidth) host.classList.remove("loadingFace");
+  };
+  badge.append(img);
+  host.prepend(badge);
+  document.querySelector("main").append(host);
   const tab = el("helpTab"), tour = el("tour");
-  let dismissed = false, game = false, current = -1, target, previousView;
-  try { dismissed = localStorage.getItem(key) === "dismissed"; } catch {}
+  let game = false, current = -1, target, previousView;
 
   function finish() {
-    dismissed = true;
-    try { localStorage.setItem(key, "dismissed"); } catch {}
+    const id = badge.dataset.guide;
+    dismissed.add(id);
+    try { localStorage.setItem(prefix + id, "dismissed"); } catch {}
     target?.classList.remove("tourTarget");
     current = -1;
     if (previousView) {
@@ -62,8 +73,10 @@ export function createGuide() {
     const model = el("machine").value;
     const screenOnly = el("view").value === "screen";
     const active = current >= 0;
-    host.hidden = !active && (dismissed || game || screenOnly || !el("stage").dataset.scene);
-    badge.hidden = host.hidden;
+    const scene = el("stage").dataset.scene;
+    const id = scene?.split("-").slice(0, 2).join("-");
+    const guide = guides[id];
+    host.hidden = !guide || (!active && (dismissed.has(id) || game || screenOnly));
     if (host.hidden) return;
     host.dataset.model = model;
     host.dataset.region = el("video").value;
@@ -71,19 +84,16 @@ export function createGuide() {
     tour.hidden = !active;
     tab.disabled = active;
     el("hideHint").hidden = active;
-    const guide = guides[el("stage").dataset.scene.split("-").slice(0, 2).join("-")];
     const stage = el("stage").getBoundingClientRect();
-    const [edgeX, edgeY] = cabinet[el("stage").dataset.scene];
+    const [edgeX, edgeY] = cabinet[scene];
     const edge = stage.left + stage.width * edgeX / 400;
     const place = width => Math.max(30, Math.min(innerWidth - width - 30, edgeX > 200 ? edge + 8 : edge - width - 8));
     const topEdge = Math.max(38, Math.min(innerHeight - badge.offsetHeight - 12, stage.top + stage.height * edgeY / 225));
     host.classList.toggle("rightSide", edgeX > 200);
-    badge.style.left = place(badge.offsetWidth) + "px";
-    badge.style.top = topEdge + "px";
-    if (badge.dataset.name !== guide.name) {
-      badge.dataset.name = guide.name;
+    if (badge.dataset.guide !== id) {
+      badge.dataset.guide = id;
+      host.classList.add("loadingFace");
       // Trace each silhouette on a 200-unit square with the source centred.
-      const img = badge.querySelector("img");
       const [cx, top, height] = guide.crop;
       const points = guide.outline.split(" ").map(Number);
       const vertices = [];
@@ -95,14 +105,13 @@ export function createGuide() {
       img.style.left = 50 - cx * 100 / height + "%";
       img.style.top = -top * 100 / height + "%";
       img.src = guide.image;
-      img.alt = "";
     }
     if (!active) {
       tab.querySelector("span").textContent = guide.invite;
       tab.title = "Show me around";
       tab.setAttribute("aria-label", "Show me around with " + guide.name);
-      host.style.left = badge.style.left;
-      host.style.top = badge.style.top;
+      host.style.left = place(host.offsetWidth) + "px";
+      host.style.top = topEdge + "px";
       return;
     }
 
@@ -137,9 +146,6 @@ export function createGuide() {
     el("prevTip").disabled = !current;
     el("nextTip").textContent = current === topics.length - 1 ? "Done" : "Next →";
     layout();
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      tour.animate([{scale: .92}, {scale: 1.025}, {scale: 1}], 340);
-    }
     el("nextTip").focus({ preventScroll: true });
   }
 
@@ -153,6 +159,7 @@ export function createGuide() {
   };
 
   function start() {
+    if (img.complete && !img.naturalWidth) delete badge.dataset.guide;
     if (el("view").value !== "room") {
       previousView = el("view").value;
       el("view").value = "room";

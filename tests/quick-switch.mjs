@@ -32,6 +32,10 @@ try {
     assert.equal(await page.getAttribute("main", "data-view"), view);
   }
 
+  await page.evaluate(() => {
+    window.restarts = 0;
+    document.querySelector("#power").addEventListener("click", () => window.restarts++);
+  });
   for (const engine of ["atari800", "altirra"]) {
     for (const model of ["xl", "800", "xe"]) {
       for (const region of ["pal", "ntsc"]) {
@@ -68,6 +72,22 @@ try {
           console.log(engine, scene);
         }
       }
+    }
+
+    await page.evaluate(() => { window.restarts = 0; });
+    for (const [index, model] of ["xl", "800", "xe"].entries()) {
+      await page.click("#tube", { button: "right" });
+      await page.click("#viewSettings");
+      await page.locator("#settingsFlyout").getByRole("button", { name: "Machine", exact: true }).click();
+      await page.selectOption("#machine", model);
+      if (index === 2) await page.click("#settingsBack");
+      assert.equal(await page.evaluate(() => window.restarts), index);
+      if (index === 0) await page.click('[aria-label="Close settings"]');
+      else await page.keyboard.press("Escape");
+      await page.waitForFunction(count => window.restarts === count &&
+        document.querySelector("#status").textContent === "Running", index + 1, {timeout: 5000});
+      assert.ok((await page.title()).includes(["Early 1980s", "Late 1970s", "Mid 1980s"][index]));
+      console.log(engine, "restart on close", model);
     }
   }
   await page.reload();
