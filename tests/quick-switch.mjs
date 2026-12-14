@@ -61,12 +61,18 @@ try {
             const image = document.querySelector("#scene");
             return image.src.includes(id + ".webp") && image.complete && image.naturalWidth;
           }, scene);
+          const core = engine === "altirra" ? "Altirra" : "Atari800";
+          const era = { xl: "Early 1980s", 800: "Late 1970s", xe: "Mid 1980s" }[model];
+          const country = region === "pal" ? "British" : "American";
+          assert.equal(await page.title(), core + " · " + era + " " + country);
           console.log(engine, scene);
         }
       }
     }
   }
   await page.reload();
+  await page.waitForFunction(() => document.querySelector("#status").textContent === "Running");
+  assert.equal(await page.title(), "Altirra · Mid 1980s American");
   await open();
   for (const value of ["altirra", "xe", "ntsc", "tv", "screen"])
     assert.ok(await page.isChecked('#switchPanel input[value="' + value + '"]'));
