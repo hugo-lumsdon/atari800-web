@@ -9,7 +9,7 @@ TV and film stills — redistribution rights unverified
 ----------------------------------------------------
 Source links identify where the images appeared. They do not grant
 permission to redistribute them. No permission has been obtained for
-these three stills.
+these six stills.
 
 morecambe-show.jpg — Eric Morecambe and Ernie Wise, BBC News.
 https://www.bbc.com/news/entertainment-arts-59599741
@@ -22,16 +22,14 @@ doc-brown.jpg — Christopher Lloyd as Doc Brown, Back to the Future.
 Published via TODAY / Yahoo. Exact still rights holder unconfirmed.
 https://www.yahoo.com/lifestyle/great-scott-christopher-lloyd-initially-161104239.html
 
-Other portraits
----------------
-atkinson.jpg — Rowan Atkinson, Gerhard Heeke, CC BY-SA 3.0.
-The displayed crop is offered under the same licence.
-https://commons.wikimedia.org/wiki/File:Atkinson_Rowan_crop.jpg
-https://creativecommons.org/licenses/by-sa/3.0/
+blackadder.jpg — Rowan Atkinson as Edmund Blackadder, Blackadder II.
+Published by naEKRANIE.pl.
+https://naekranie.pl/artykuly/czarna-zmija-czyli-dobry-serial-i-najlepsza-rola-rowana-atkinsona
 
-mrt.jpg — Mr. T and Nancy Reagan, 1983, uncredited White House photographer.
-Public domain in the US, federal government work.
-https://commons.wikimedia.org/wiki/File:NancyReaganMrTChristmas1983_cropped.jpg
+baracus.jpg — Mr. T as B.A. Baracus, The A-Team.
+The Trouble with Harry, series 4, episode 21. Apple TV.
+https://tv.apple.com/de/episode/arger-mit-harry/umc.cmc.4213fw8i7xjst25exp629zx77?l=en-GB
 
-Rik Mayall uses the existing AI-generated illustration in ../portraits/.
-See ../portraits/README.txt.
+rick.jpg — Rik Mayall as Rick, The Young Ones.
+Time, series 2, episode 4. IMDb.
+https://www.imdb.com/title/tt0752263/characters/nm0562201/
