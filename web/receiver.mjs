@@ -6,7 +6,7 @@ import { prepareFeedback, knobAngle } from "./photo-feedback.mjs";
 
 // Bind the photographed hardware once. Changing machine swaps the image and its interaction map together.
 
-export function createReceiver(mapPhotoKeys) {
+export function createReceiver(mapPhotoKeys, onMenuExit) {
   const showPortrait = createPortrait();
   let snowTimer = 0,
     snowFrame = 0,
@@ -204,10 +204,12 @@ export function createReceiver(mapPhotoKeys) {
   el("view").onchange = layoutView;
   const menu = el("displayMenu");
 
-  function closeMenu() {
+  function closeMenu(enteringSettings = false) {
+    if (menu.hidden) return;
     el("settingsFlyout").hidden = true;
     el("viewSettings").setAttribute("aria-expanded", "false");
     menu.hidden = true;
+    if (!enteringSettings) onMenuExit();
   }
 
   function openMenu(x, y) {
@@ -259,7 +261,7 @@ export function createReceiver(mapPhotoKeys) {
 
   function openSettings(section = "Machine") {
     settingsSection(section);
-    closeMenu();
+    closeMenu(true);
     alignPanel();
     panel.showModal();
   }

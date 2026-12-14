@@ -36,6 +36,7 @@ Atari800 and this wrapper use GPL-2.0-or-later. See LICENSE and the separate Alt
 
 Right-click the display and open Settings → Machine → Emulation engine.
 Select Atari800 (default) or Altirra (experimental), then Restart with settings.
+Changing **Model** automatically restarts with the selected settings when you close the menu. Back lets you continue editing before restarting.
 Only the selected engine loads. The model, RAM, television standard, BASIC
 setting and selected file carry over on restart. This performs a cold boot.
 Save your work first. RAM, CPU state and unsaved disk changes do not transfer.
