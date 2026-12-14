@@ -74,14 +74,14 @@ Gamepads require browser Gamepad API access, normally over HTTPS or localhost. T
 
 ## A familiar face in the room
 
-In the full setup, click the framed picture to change the portrait. Two clicks from the default reveal the comedian. A third brings back the original. The frame disappears when you zoom in.
+In the full setup, click the framed picture to change the portrait. Two clicks from the default reveal the comedian. Keep clicking to cycle through the remaining photographs and back to the original. The frame disappears when you zoom in.
 
 | Computer | US (NTSC) | UK (PAL) |
 | --- | --- | --- |
-| 800 | Jimmy Carter → Ronald Reagan → Steve Martin | Margaret Thatcher → James Callaghan → Eric Morecambe |
-| 800XL | Ronald Reagan → Walter Mondale → Chevy Chase | Margaret Thatcher → Neil Kinnock → Rowan Atkinson |
-| 130XE | Ronald Reagan → Walter Mondale → Bill Murray | Margaret Thatcher → Neil Kinnock → Rik Mayall |
+| 800 | Jimmy Carter → Ronald Reagan → Steve Martin → Robin Williams → Dolly Parton → Carl Sagan → KISS | Margaret Thatcher → James Callaghan → Eric Morecambe → Queen Elizabeth II → Freddie Mercury → Kate Bush → Queen |
+| 800XL | Ronald Reagan → Jesse Jackson → Chevy Chase → Sally Ride → Carl Sagan → Van Halen | Margaret Thatcher → Neil Kinnock → Rowan Atkinson → David Bowie → Kate Bush → Queen Elizabeth II → Duran Duran |
+| 130XE | Ronald Reagan → Jesse Jackson → Bill Murray → Prince → Sally Ride → Bon Jovi | Margaret Thatcher → Neil Kinnock → Rik Mayall → Diana, Princess of Wales → Freddie Mercury → David Bowie → Tears for Fears |
 
 Your browser remembers a separate portrait for each computer and region. TV and monitor share the choice, as do both emulator engines. With storage blocked, the choice lasts until you reload.
 
-The [period portraits](web/portraits/README.txt) are AI-generated. To place the frame in your own room, see the [custom scene guide](web/CUSTOM-SCENES.md#position-the-framed-portrait).
+The [portrait credits](web/portraits/README.txt) distinguish archival photographs from AI-generated prints. To place the frame in your own room, see the [custom scene guide](web/CUSTOM-SCENES.md#position-the-framed-portrait).
