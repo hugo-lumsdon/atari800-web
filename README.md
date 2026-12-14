@@ -47,6 +47,27 @@ check src/altirra.patch against that revision and rerun the build and tests.
 The patch builds a module instead of a shared library, uses the SDK's CMake,
 includes the host adapter and skips the per-frame debugger RAM snapshot.
 
+### Altirra settings
+
+With Altirra selected, right-click the picture and open **Settings → Altirra**.
+Changes are saved in this browser for this player. They take effect on the next
+cold boot. **Restart with settings** boots the selected media again and loses
+unsaved progress. Switching to Atari800 hides this page and leaves these
+preferences intact.
+
+| Setting | Default | When to change it |
+| --- | --- | --- |
+| Fast disk loading | On | Turn off SIO acceleration to try a disk that depends on normal I/O timing. |
+| Stereo POKEY | Off | Enable a second sound chip for music and demos written for dual POKEY. |
+| Drive sounds | Off | Enable mechanical drive audio during disk activity. |
+| Processing | Performance | Quality enables automatic composite colours and audio filtering when their controls are set to Auto. |
+| Artifact colours | Auto | Use Off, NTSC or PAL, including high-quality modes. This changes composite colour simulation independently of scanlines and machine timing. |
+| Audio filters | Auto | Force filtering on or off independently of Processing. |
+| Overscan | Normal | Extended and Full show more border within the same screen opening. |
+
+Performance leaves both Auto effects off. Explicit colour and filter selections
+override the preset. The high-quality modes can be slower on mobile devices.
+
 ## Quick switch
 
 On the first successful start, **Quick switch** opens automatically. Choose your setup or press Escape to keep the defaults. Returning visitors with saved settings go straight to the emulator. If browser storage is blocked, open the selector manually.
@@ -74,14 +95,14 @@ Gamepads require browser Gamepad API access, normally over HTTPS or localhost. T
 
 ## A familiar face in the room
 
-In the full setup, click the framed picture to change the portrait. Two clicks from the default reveal the comedian. A third brings back the original. The frame disappears when you zoom in.
+In the full setup, click the framed picture to change the portrait. Two clicks from the default reveal the comedian. Keep clicking to cycle through the remaining photographs and back to the original. The frame disappears when you zoom in.
 
 | Computer | US (NTSC) | UK (PAL) |
 | --- | --- | --- |
-| 800 | Jimmy Carter → Ronald Reagan → Steve Martin | Margaret Thatcher → James Callaghan → Eric Morecambe |
-| 800XL | Ronald Reagan → Walter Mondale → Chevy Chase | Margaret Thatcher → Neil Kinnock → Rowan Atkinson |
-| 130XE | Ronald Reagan → Walter Mondale → Bill Murray | Margaret Thatcher → Neil Kinnock → Rik Mayall |
+| 800 | Jimmy Carter → Ronald Reagan → Steve Martin → Robin Williams → Dolly Parton → Carl Sagan → KISS | Margaret Thatcher → James Callaghan → Eric Morecambe → Queen Elizabeth II → Freddie Mercury → Kate Bush → Queen |
+| 800XL | Ronald Reagan → Jesse Jackson → Chevy Chase → Sally Ride → Carl Sagan → Van Halen | Margaret Thatcher → Neil Kinnock → Rowan Atkinson → David Bowie → Kate Bush → Queen Elizabeth II → Duran Duran |
+| 130XE | Ronald Reagan → Jesse Jackson → Bill Murray → Prince → Sally Ride → Bon Jovi | Margaret Thatcher → Neil Kinnock → Rik Mayall → Diana, Princess of Wales → Freddie Mercury → David Bowie → Tears for Fears |
 
 Your browser remembers a separate portrait for each computer and region. TV and monitor share the choice, as do both emulator engines. With storage blocked, the choice lasts until you reload.
 
-The [period portraits](web/portraits/README.txt) are AI-generated. To place the frame in your own room, see the [custom scene guide](web/CUSTOM-SCENES.md#position-the-framed-portrait).
+The [portrait credits](web/portraits/README.txt) distinguish archival photographs from AI-generated prints. To place the frame in your own room, see the [custom scene guide](web/CUSTOM-SCENES.md#position-the-framed-portrait).

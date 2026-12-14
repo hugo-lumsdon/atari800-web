@@ -18,9 +18,26 @@ const mounts = {
 };
 
 const names = {
+  tears: "Tears for Fears",
+  jovi: "Bon Jovi",
+  duran: "Duran Duran",
+  vanhalen: "Van Halen",
+  queenband: "Queen",
+  kiss: "KISS",
   carter: "Jimmy Carter",
   reagan: "Ronald Reagan",
-  mondale: "Walter Mondale",
+  jackson: "Jesse Jackson",
+  sagan: "Carl Sagan",
+  ride: "Sally Ride",
+  williams: "Robin Williams",
+  parton: "Dolly Parton",
+  prince: "Prince",
+  queen: "Queen Elizabeth II",
+  kate: "Kate Bush",
+  freddie: "Freddie Mercury",
+  bowie: "David Bowie",
+  diana: "Diana, Princess of Wales",
+  mercury: "Freddie Mercury",
   thatcher: "Margaret Thatcher",
   callaghan: "James Callaghan",
   kinnock: "Neil Kinnock",
@@ -33,12 +50,24 @@ const names = {
 };
 
 const rooms = {
-  "800-ntsc": ["carter", "reagan", "martin"],
-  "800xl-ntsc": ["reagan", "mondale", "chase"],
-  "130xe-ntsc": ["reagan", "mondale", "murray"],
-  "800-pal": ["thatcher", "callaghan", "morecambe"],
-  "800xl-pal": ["thatcher", "kinnock", "atkinson"],
-  "130xe-pal": ["thatcher", "kinnock", "mayall"],
+  "800-ntsc": ["carter", "reagan", "martin", "williams", "parton", "sagan", "kiss"],
+  "800xl-ntsc": ["reagan", "jackson", "chase", "ride", "sagan", "vanhalen"],
+  "130xe-ntsc": ["reagan", "jackson", "murray", "prince", "ride", "jovi"],
+  "800-pal": ["thatcher", "callaghan", "morecambe", "queen", "freddie", "kate", "queenband"],
+  "800xl-pal": ["thatcher", "kinnock", "atkinson", "bowie", "kate", "queen", "duran"],
+  "130xe-pal": ["thatcher", "kinnock", "mayall", "diana", "mercury", "bowie", "tears"],
+};
+
+// Enlarge wider publicity and concert shots within the fixed frame.
+const framing = {
+  jackson: [1.45, "44% 20%"],
+  williams: [1.6, "68% 15%"],
+  sagan: [1.35, "50% 8%"],
+  prince: [1.9, "50% 17%"],
+  kate: [1.6, "50% 0%"],
+  bowie: [2.15, "55% 6%"],
+  diana: [1.35, "50% 0%"],
+  mercury: [1.7, "34% 4%"],
 };
 
 export function createPortrait() {
@@ -72,6 +101,10 @@ export function createPortrait() {
 
     function display() {
       const subject = choices.get(room);
+      const [zoom, focus] = framing[subject] || [1, "center"];
+      print.style.setProperty("--zoom", zoom);
+      print.style.setProperty("--focus", focus);
+      print.classList.toggle("group", ["queenband", "duran", "vanhalen", "jovi"].includes(subject));
       print.src = "portraits/" + subject + ".webp";
       frame.setAttribute("aria-label", "Change portrait of " + names[subject]);
     }

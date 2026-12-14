@@ -11,6 +11,11 @@ unsigned buttons[2];
 retro_system_av_info av;
 const char *systemName, *ram, *standard, *basicMode;
 
+// Each WebAssembly instance owns one cold boot. Keep legacy defaults for
+// callers that start the core without supplying browser preferences.
+const char *sio = "disk", *stereo = "disabled", *drive = "disabled";
+const char *tier = "performance", *artifact = "none", *filters = "auto", *crop = "normal";
+
 bool environment(unsigned command, void *data) {
     switch (command) {
     case RETRO_ENVIRONMENT_SET_PIXEL_FORMAT:
@@ -26,7 +31,10 @@ bool environment(unsigned command, void *data) {
             {"altirra_os_firmware", "internal"}, {"altirra_basic_firmware", "internal"},
             {"altirra_vkbd_toggle", "none"}, {"altirra_input_port1", "joystick"},
             {"altirra_input_port2", "joystick"},
-            {"altirra_performance_tier", "performance"}, {"altirra_artifacting", "none"},
+            {"altirra_performance_tier", tier}, {"altirra_artifacting", artifact},
+            {"altirra_sio_patch", sio}, {"altirra_stereo_pokey", stereo},
+            {"altirra_drive_sounds", drive}, {"altirra_audio_filters", filters},
+            {"altirra_crop_overscan", crop},
         };
         for (const auto &value : settings) {
             if (!std::strcmp(value.key, option.key)) {
@@ -65,6 +73,23 @@ int16_t input(unsigned port, unsigned device, unsigned, unsigned id) {
 }
 
 extern "C" {
+// Ordinals match the explicit option values in the Altirra settings panel.
+EMSCRIPTEN_KEEPALIVE int configure(int fast, int dual, int sounds, int quality,
+                                   unsigned artifact, unsigned filters, unsigned crop) {
+    static const char *artifacts[] = {"auto", "none", "ntsc", "ntschi", "pal", "palhi"};
+    static const char *filterModes[] = {"auto", "disabled", "enabled"};
+    static const char *borders[] = {"normal", "extended", "full"};
+    if (artifact >= 6 || filters >= 3 || crop >= 3) return 0;
+    web::sio = fast ? "disk" : "off";
+    web::stereo = dual ? "enabled" : "disabled";
+    web::drive = sounds ? "enabled" : "disabled";
+    web::tier = quality ? "quality" : "performance";
+    web::artifact = artifacts[artifact];
+    web::filters = filterModes[filters];
+    web::crop = borders[crop];
+    return 1;
+}
+
 EMSCRIPTEN_KEEPALIVE int boot(int model, int pal, int media, int basic) {
     static const char *systems[] = {"800xl", "130xe", "800", "130xe", "130xe", "130xe"};
     static const char *memory[] = {"64K", "128K", "48K", "320K_Compy", "576K", "1088K"};

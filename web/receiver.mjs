@@ -240,7 +240,8 @@ export function createReceiver(mapPhotoKeys) {
     const glass = tube.getBoundingClientRect();
 
     // Scale the OSD with the receiver so controls fit inside its glass.
-    const scale = Math.min(1, glass.width / 345, glass.height / 240);
+    const minHeight = el("altOptions").hidden ? 240 : 268;
+    const scale = Math.min(1, glass.width / 345, glass.height / minHeight);
     Object.assign(panel.style, {
       left: glass.left + glass.width / 2 + "px",
       top: glass.top + glass.height / 2 + "px",
@@ -301,9 +302,11 @@ export function createReceiver(mapPhotoKeys) {
     const choice = document.createElement("button");
     choice.textContent = section.dataset.settings;
     choice.onclick = () => openSettings(section.dataset.settings);
+    if (section.id === "altOptions") choice.id = "altChoice";
     flyout.append(choice);
   }
   function showSections() {
+    el("altChoice").hidden = el("engine").value !== "altirra";
     flyout.hidden = false;
     el("viewSettings").setAttribute("aria-expanded", "true");
     const anchor = el("viewSettings").getBoundingClientRect();
@@ -338,7 +341,7 @@ export function createReceiver(mapPhotoKeys) {
       el("viewSettings").focus();
     } else if (["ArrowUp", "ArrowDown"].includes(event.key)) {
       event.preventDefault();
-      const choices = [...flyout.children];
+      const choices = [...flyout.children].filter(choice => !choice.hidden);
       const offset = event.key === "ArrowUp" ? -1 : 1;
       choices[(choices.indexOf(document.activeElement) + choices.length + offset) % choices.length].focus();
     }

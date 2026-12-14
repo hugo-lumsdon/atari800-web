@@ -3,7 +3,7 @@ import { createQuickSwitch } from "./quick-switch.mjs";
 import { el, canvas, panel, consoleKeys } from "./elements.mjs";
 import { createKeyboard } from "./keyboard.mjs";
 import { createReceiver } from "./receiver.mjs";
-import { restorePreferences } from "./preferences.mjs";
+import { altFields, altOptions, restorePreferences } from "./preferences.mjs";
 import { startEngine } from "./engines.mjs";
 
 const context = canvas.getContext("2d");
@@ -12,6 +12,8 @@ const button = el("power"),
   file = el("file"),
   status = el("status");
 const hardware = ["engine", "machine", "memory", "video", "basic", "file"].map(el);
+hardware.push(...altFields.map(el), el("altRestart"));
+el("altRestart").onclick = () => button.click();
 const models = {
   xl: [[64, 0]],
   xe: [
@@ -291,6 +293,7 @@ button.onclick = async () => {
         : null;
     const data = disk && new Uint8Array(disk);
     const emu = await startEngine(el("engine").value, {
+      options: altOptions(),
       model: Number(el("memory").value),
       pal: el("video").value === "pal",
       media: data ? mediaType(data) : 0,

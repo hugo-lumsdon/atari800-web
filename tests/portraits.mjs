@@ -32,24 +32,34 @@ try {
         await page.locator("#scene").evaluate(img => img.decode());
         assert.equal(await page.locator("#stage").getAttribute("data-scene"), scene);
         const original = await photo.getAttribute("src");
-        for (const state of ["default", "alternate", "comedian"]) {
+        const count = region === "ntsc" && model !== "800" ? 6 : 7;
+        const seen = new Set();
+        for (let state = 0; state < count; state++) {
           await photo.evaluate(img => img.decode());
           const name = (await photo.getAttribute("src")).split("/").pop();
+          assert.ok(!seen.has(name));
+          seen.add(name);
+          if (count === 6 && state === 1) assert.equal(name, "jackson.webp");
           console.log(scene, state, name);
           if (process.env.PREVIEW)
             await page.screenshot({path: process.env.PREVIEW + "/" + scene + "-" + state + ".png"});
           await frame.click({ timeout: 4000 });
-          assert.equal(await photo.getAttribute("src") === original, state === "comedian");
+          assert.equal(await photo.getAttribute("src") === original, state === count - 1);
           assert.ok(await page.evaluate(() => document.activeElement === document.querySelector("canvas")));
         }
       }
     }
   }
-  await frame.click();
-  await frame.click();
+  for (let i = 0; i < 3; i++) await frame.click();
+  await page.evaluate(() => {
+    const scan = document.querySelector("#scan");
+    scan.checked = false;
+    scan.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  assert.equal(await photo.getAttribute("src"), "portraits/diana.webp");
   await page.reload();
   await page.waitForFunction(() => document.querySelector("#status").textContent === "Running");
-  assert.equal(await photo.getAttribute("src"), "portraits/mayall.webp");
+  assert.equal(await photo.getAttribute("src"), "portraits/diana.webp");
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();
