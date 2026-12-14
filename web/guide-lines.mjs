@@ -1,11 +1,11 @@
 // Original help invitations inspired by period TV and film.
-// The external images are references only. Check licensing before release.
+// See guides/CREDITS.txt for local image sources and reuse terms.
 export const guides = {
   "800-pal": {
     name: "Eric Morecambe",
-    crop: [110, 1, 153],
-    outline: "68 49 72 31 80 17 93 1 114 3 138 24 149 51 156 79 153 105 144 123 136 138 126 149 110 151 92 143 74 128 72 112 71 93 71 78",
-    image: "portraits/morecambe.webp",
+    crop: [68.44444444444444, 46.44444444444444, 65.77777777777777],
+    outline: "47.56 75.33 48.44 66.00 51.56 60.22 57.78 54.00 61.33 51.78 62.67 48.22 68.89 46.89 75.11 50.89 83.11 55.33 88.44 65.11 90.22 73.56 89.33 77.56 90.67 78.89 87.56 89.56 84.89 91.33 81.33 101.56 73.33 109.11 66.67 111.78 60.89 110.44 55.11 103.33 51.56 89.56 48.89 87.33 46.67 78.00",
+    image: "guides/morecambe-show.jpg",
     invite: "All the right keys in the wrong order? Let me help!",
     lines: [
       "Three Ataris, Ern! Which one’s got BBC Two?",
@@ -19,9 +19,9 @@ export const guides = {
   },
   "800-ntsc": {
     name: "Robin Williams",
-    crop: [94, 7, 62],
-    outline: "65 33 69 23 79 12 91 7 103 9 114 15 119 27 119 39 115 41 112 51 109 50 105 61 99 67 94 68 88 65 82 56 79 50 77 43 70 43",
-    image: "guides/mork.jpg",
+    crop: [113.4, 0, 83.82],
+    outline: "74.11 53.34 74.91 42.35 79.60 32.94 78.82 26.66 84.31 16.48 92.94 10.99 98.43 3.14 107.84 0.00 115.69 4.71 125.89 7.05 136.07 14.11 141.58 21.96 143.13 30.59 148.64 32.94 153.33 50.98 150.98 60.40 154.90 61.95 149.41 72.15 140.78 76.86 132.95 72.15 122.75 79.21 110.98 83.13 102.35 81.58 97.65 77.64 91.37 80.78 80.39 72.95 77.25 65.09 79.60 65.09",
+    image: "guides/mork-colour.jpg",
     invite: "Mork calling Earth. Who needs help?",
     lines: [
       "Orson, I’ve landed in Britain. Wait, now it’s America!",
@@ -83,9 +83,9 @@ export const guides = {
   },
   "130xe-ntsc": {
     name: "Doc Brown",
-    crop: [110, 10, 133],
-    outline: "59 74 63 47 72 29 91 18 107 11 123 14 141 25 156 46 160 70 157 95 145 107 139 106 122 128 96 141 78 139 69 130 65 108 60 103",
-    image: "guides/lloyd.jpg",
+    crop: [99.1111111111111, 53.11111111111111, 56.888888888888886],
+    outline: "72.89 78.00 75.11 69.56 78.22 65.56 76.89 64.22 83.11 58.89 88.00 57.56 92.89 54.00 99.56 53.56 109.78 56.22 115.56 59.33 120.89 64.22 118.67 64.22 125.78 73.56 122.67 73.11 125.78 78.89 122.22 86.00 117.78 90.00 116.44 87.78 112.89 94.00 108.44 96.22 106.22 102.00 100.44 107.33 94.67 108.67 88.00 106.00 83.56 99.78 80.89 90.00 77.78 87.33 76.00 79.78",
+    image: "guides/doc-brown.jpg",
     invite: "Great Scott! You needed help yesterday? I can do that!",
     lines: [
       "Set the time circuits! 1979, 1983 or 1985?",

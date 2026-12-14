@@ -22,7 +22,7 @@ Click the floating face or its speech bubble for a seven-step tour of the machin
 
 Press Escape or use × to dismiss the guide. The browser remembers that choice for this installation. To bring it back, open **Quick switch → Show me around**. Starting the tour from a zoomed view temporarily shows the whole setup and restores your view when you finish. The tour respects reduced motion.
 
-The tour uses four local photos and two existing illustrations. See [guide image sources and licences](web/guides/CREDITS.txt) and [portrait credits](web/portraits/README.txt).
+The tour uses five local photographs and one illustration. Redistribution rights for the Morecambe, Mork and Doc Brown stills remain unverified. See [guide image sources and licences](web/guides/CREDITS.txt) and [portrait credits](web/portraits/README.txt).
 
 ## Upgrades and releases
 

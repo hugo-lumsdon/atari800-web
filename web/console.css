@@ -860,7 +860,6 @@ main:has(dialog[open],#displayMenu:not([hidden])) #comicGuide { visibility: hidd
 main:has(dialog[open],#displayMenu:not([hidden])) #guideBadge { visibility: hidden; }
 #guideBadge div { position: relative; height: var(--diameter); }
 #guideBadge img { position: absolute; max-width: none; aspect-ratio: 1; height: auto; object-fit: contain; }
-#guideBadge img[src="guides/mork.jpg"] { filter: sepia(.5); }
 @media (prefers-reduced-motion: no-preference) {
   #tour::after { animation: point .8s ease-in-out infinite alternate; }
   .above #tour::after { animation-direction: alternate-reverse; }
