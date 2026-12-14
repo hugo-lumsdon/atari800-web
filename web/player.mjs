@@ -369,6 +369,10 @@ button.onclick = async () => {
       }
       frameId = requestAnimationFrame(tick);
     }
+    const engine = el("engine").value === "altirra" ? "Altirra" : "Atari800";
+    const era = { 800: "Late 1970s", xl: "Early 1980s", xe: "Mid 1980s" }[el("machine").value];
+    const region = el("video").value === "pal" ? "British" : "American";
+    document.title = engine + " · " + era + " " + region;
     playing = true;
     el("shot").disabled = false;
     el("record").disabled = !canRecord;
