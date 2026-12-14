@@ -1,0 +1,28 @@
+Help tour artwork
+=================
+
+The four photographs are distributed unchanged. The player uses a CSS
+silhouette and scaling for display. Mork has a sepia tint. The software
+licence does not replace the image terms below. Any rights in the displayed
+Atkinson and Lloyd adaptations are offered under the respective licences
+below. These credits do not imply endorsement by the subjects or creators.
+
+atkinson.jpg — Rowan Atkinson, Gerhard Heeke, CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Atkinson_Rowan_crop.jpg
+https://creativecommons.org/licenses/by-sa/3.0/
+
+lloyd.jpg — Christopher Lloyd, Miguel Discart, CC BY-SA 2.0
+https://commons.wikimedia.org/wiki/File:Christopher_Lloyd_(52472776099).jpg
+https://creativecommons.org/licenses/by-sa/2.0/
+
+mrt.jpg — Mr. T and Nancy Reagan, 1983, uncredited White House photographer.
+Public domain in the US, federal government work.
+https://commons.wikimedia.org/wiki/File:NancyReaganMrTChristmas1983_cropped.jpg
+
+mork.jpg — Robin Williams, Jay Thomas and Gina Hecht, ABC Television, 1979.
+Commons records US publication without copyright notice and no registration
+within five years. Public domain in the US. Status elsewhere may differ.
+https://commons.wikimedia.org/wiki/File:Robin_Williams,_Jay_Thomas_%26_Gina_Hecht_%22Mork_%26_Mindy%22_(1979_ABC_press_photo).jpg
+
+The Eric Morecambe and Rik Mayall images are the existing AI-generated
+portraits in ../portraits/. See ../portraits/README.txt.

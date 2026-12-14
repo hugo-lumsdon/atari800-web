@@ -16,6 +16,14 @@ Open http://localhost:8080 to start the emulator. With an empty drive, Auto star
 
 Machine options are 800 (48 KB), xl (64 KB) and xe (128 KB by default). The XE memory menu also offers 320 KB Compy Shop, 576 KB and 1088 KB profiles. Select PAL or NTSC before power-on. The display reports measured emulation frames per second and target frequency. Scanlines are enabled by default. Pause, volume and fullscreen are available during emulation. The player uses the bundled Altirra replacement OS. Each page load starts a fresh session.
 
+## Guided tour
+
+Click the floating face or its speech bubble for a seven-step tour of the machine selector, settings, volume, joystick, drive, keyboard and framed picture. The guide changes with the Atari model and region. Its jokes are fictional dialogue. No external image requests are needed.
+
+Press Escape or use × to dismiss the guide. The browser remembers that choice for this installation. To bring it back, open **Quick switch → Show me around**. Starting the tour from a zoomed view temporarily shows the whole setup and restores your view when you finish. The tour respects reduced motion.
+
+The tour uses four local photos and two existing illustrations. See [guide image sources and licences](web/guides/CREDITS.txt) and [portrait credits](web/portraits/README.txt).
+
 ## Upgrades and releases
 
 Edit versions.env to update the Atari800 release number, the SHA-256 of its official source archive, or the emscripten/emsdk image version. A cached archive is verified on each build. To build from the corresponding-source bundle offline with the SDK image already cached, put both upstream tarballs inside .cache/ first.

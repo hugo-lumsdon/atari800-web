@@ -1,3 +1,4 @@
+import { createGuide } from "./guide.mjs";
 import { createControllers } from "./controllers.mjs";
 import { createQuickSwitch } from "./quick-switch.mjs";
 import { el, canvas, panel, consoleKeys } from "./elements.mjs";
@@ -31,6 +32,7 @@ let playing = false,
   config,
   controls;
 const quickSwitch = createQuickSwitch();
+const guide = createGuide();
 const controllers = createControllers();
 const keyboard = createKeyboard(() => playing && !paused, controllers);
 const refreshReceiver = createReceiver(keyboard.mapPhotoKeys);
@@ -377,6 +379,7 @@ button.onclick = async () => {
     const region = el("video").value === "pal" ? "British" : "American";
     document.title = engine + " · " + era + " " + region;
     playing = true;
+    guide.boot(Boolean(data));
     el("shot").disabled = false;
     el("record").disabled = !canRecord;
     status.textContent = "Running";

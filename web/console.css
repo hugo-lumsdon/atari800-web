@@ -781,3 +781,135 @@ main:not([data-view="room"]) #stickPhoto { display: none; }
 #panel #altOptions input { margin: 1px 4px; }
 #panel #altRestart { display: block; width: 100%; padding: 2px; margin-top: 4px; }
 #altOptions small { display: block; text-align: center; color: #ffd79c; }
+
+/* Comic invitation beside the CRT. The pointer follows the
+   measured target even when the balloon is clamped to a viewport edge. */
+#quickHelp { width: 100%; margin-top: 5px; }
+#comicGuide {
+  --paper: #ffe458;
+  --accent: #ee4035;
+
+  --ink: #251b2a;
+  position: fixed;
+  z-index: 7;
+  width: max-content;
+  color: var(--ink);
+  font: 15px/1.35 system-ui, sans-serif;
+  filter: drop-shadow(1px 3px 2px #1a0a0455);
+}
+main:has(dialog[open],#displayMenu:not([hidden])) #comicGuide { visibility: hidden; }
+#comicGuide[data-model="800"] { --paper: #fff0c0;  --accent: #ed5729; }
+#comicGuide[data-model="xe"] { --paper: #6af3fb;  --accent: #ff419a; }
+#comicGuide[data-region="ntsc"] { --accent: #5184ff; }
+#comicGuide button { border: 0; color: inherit; background: none; padding: 0; }
+#tour {
+  border: 2px solid var(--ink);
+  background: radial-gradient(#2b0d1717 .7px,transparent .9px) 0 0 / 4px 4px,var(--paper);
+  box-shadow: 2px 3px var(--ink), inset 0 0 0 2px #fff9;
+}
+#comicGuide :is(#hideHint,#exitTour) {
+  position: absolute; right: 0; top: 0; background: var(--ink); color: white;
+  width: 21px; height: 21px; border-radius: 50%; font: bold 16px/1 system-ui;
+}
+#comicGuide.guiding { width: min(308px,94vw); }
+#tour {
+  padding: 13px 16px 10px;
+  border-radius: 21px;
+  background-color: #fff9e8;
+}
+#tour small { font: 900 11px system-ui; letter-spacing: .11em; background: var(--paper); padding: 2px 6px; }
+#tour h2 { font: italic 1000 21px/1.12 system-ui; letter-spacing: -.035em; margin: 6px 0; }
+#tour p { margin: 0 0 20px; font-size: 14px; }
+#comicGuide #exitTour { top: 10px; right: 11px; }
+#tour footer { display: flex; justify-content: end; gap: 12px; }
+#tour footer button { font: bold 14px system-ui; padding: 6px 10px; }
+#tour #nextTip { border: 2px solid; border-radius: 10px; background: var(--paper); }
+#tour button:disabled { visibility: hidden; }
+#tour::after {
+  content: ""; position: absolute; left: var(--tip); top: -9px;
+  width: 16px; height: 16px; transform: translateX(-50%) rotate(45deg);
+  border: solid var(--ink); border-width: 2px 0 0 2px; background: #fff9e8;
+}
+.above #tour::after { top: auto; bottom: -9px; transform: translateX(-50%) rotate(225deg); }
+.tourTarget { outline: 3px dashed #ffed62 !important; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  #comicGuide.guiding { transition: left .38s ease-in-out, top .38s ease-in-out; }
+}
+
+@media (max-width: 740px), (max-height: 480px) {
+  #tour p { margin-bottom: 12px; }
+}
+
+#comicGuide #hideHint, #comicGuide #exitTour {
+  width: 30px;
+  height: 30px;
+  border: 2px solid white;
+  font-size: 21px;
+}
+#tour h2 { text-wrap: balance; }
+#tour small { text-transform: uppercase; }
+
+#guideBadge {
+  position: fixed;
+  width: var(--diameter);
+  z-index: 5;
+  pointer-events: none;
+  text-align: center;
+  filter: drop-shadow(1px 3px 2px #14090473);
+}
+main:has(dialog[open],#displayMenu:not([hidden])) #guideBadge { visibility: hidden; }
+#guideBadge div { position: relative; height: var(--diameter); }
+#guideBadge img { position: absolute; max-width: none; aspect-ratio: 1; height: auto; object-fit: contain; }
+#guideBadge img[src="guides/mork.jpg"] { filter: sepia(.5); }
+@media (prefers-reduced-motion: no-preference) {
+  #tour::after { animation: point .8s ease-in-out infinite alternate; }
+  .above #tour::after { animation-direction: alternate-reverse; }
+}
+@keyframes point { to { scale: 1.35; } }
+#guideBadge, #helpTab {
+  --diameter: clamp(54px, min(7.3vw, 13vh), 116px);
+}
+#comicGuide #helpTab {
+  display: block;
+  width: var(--diameter);
+  height: var(--diameter);
+  cursor: help;
+  border-radius: 50%;
+}
+#comicGuide.guiding #helpTab { display: none; }
+#comicGuide #hideHint { top: -10px; right: 83%; }
+#comicGuide.rightSide #hideHint { left: 83%; right: auto; }
+#comicGuide #hideHint {
+  width: 30px;
+  height: 30px;
+  font: 15px/1 system-ui;
+  border: 0;
+  background: radial-gradient(circle, #211b19ae 8px, transparent 9px);
+}
+@media (hover: hover) and (pointer: fine) {
+  #comicGuide:not(:hover):not(:focus-within) #hideHint { opacity: 0; }
+}
+#helpTab span {
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 50%;
+  translate: -50%;
+  width: max-content;
+  max-width: clamp(105px, 11vw, 148px);
+  padding: 5px 9px;
+  background: #fffdf6;
+  border-radius: 15px;
+  color: #342e27;
+  font: 500 clamp(12px, 1vw, 15px)/1.2 system-ui;
+  text-wrap: balance;
+}
+#helpTab span::before {
+  position: absolute;
+  content: "";
+  width: 8px;
+  height: 8px;
+  top: -4px;
+  left: calc(50% - 4px);
+  rotate: 45deg;
+  background: inherit;
+}
