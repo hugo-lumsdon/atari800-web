@@ -20,7 +20,7 @@ Machine options are 800 (48 KB), xl (64 KB) and xe (128 KB by default). The XE m
 
 Click the floating face or its speech bubble for a seven-step tour of the machine selector, settings, volume, joystick, drive, keyboard and framed picture. The guide changes with the Atari model and region. Its jokes are fictional dialogue. No external image requests are needed.
 
-Press Escape or use × to dismiss the guide. The browser remembers that choice for this installation. To bring it back, open **Quick switch → Show me around**. Starting the tour from a zoomed view temporarily shows the whole setup and restores your view when you finish. The tour respects reduced motion.
+Press Escape or use × to dismiss the guide. The browser remembers dismissal or completion for each character. Switching computer or region introduces a new guide. TV and monitor share the same dismissal. Screen only and loaded games hide automatic invitations. To bring it back, open **Quick switch → Show me around**. Starting the tour from a zoomed view temporarily shows the whole setup and restores your view when you finish. The tour respects reduced motion.
 
 The six guide portraits are bundled TV and film stills. The player displays them with CSS masks and makes no requests to third-party image hosts. Redistribution rights for all six stills remain unverified. See [guide sources and rights notes](web/guides/CREDITS.txt) and the separate [framed portrait credits](web/portraits/README.txt).
 
