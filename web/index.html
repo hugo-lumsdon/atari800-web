@@ -151,6 +151,43 @@
         </div>
 <button id="power" disabled>Restart with settings</button><button id="pause" disabled>Pause</button>
         </section>
+        <section data-settings="Altirra" id="altOptions" hidden>
+          <label>Fast disk loading <input id="altFast" type="checkbox" checked /></label>
+          <label>Stereo POKEY <input id="altStereo" type="checkbox" /></label>
+          <label>Drive sounds <input id="altDrive" type="checkbox" /></label>
+          <label>Processing
+            <select id="altQuality">
+              <option value="0">Performance</option>
+              <option value="1">Quality</option>
+            </select>
+          </label>
+          <label>Artifact colours
+            <select id="altArtifact">
+              <option value="0">Auto</option>
+              <option value="1">Off</option>
+              <option value="2">NTSC</option>
+              <option value="3">NTSC high</option>
+              <option value="4">PAL</option>
+              <option value="5">PAL high</option>
+            </select>
+          </label>
+          <label>Audio filters
+            <select id="altFilters">
+              <option value="0">Auto</option>
+              <option value="1">Off</option>
+              <option value="2">On</option>
+            </select>
+          </label>
+          <label>Overscan
+            <select id="altCrop">
+              <option value="0">Normal</option>
+              <option value="1">Extended</option>
+              <option value="2">Full</option>
+            </select>
+          </label>
+          <button id="altRestart" type="button">Restart with settings</button>
+          <small>Cold boot loses unsaved work.</small>
+        </section>
         <section data-settings="Display" hidden>
           <label>
           View

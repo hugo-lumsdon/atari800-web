@@ -47,6 +47,27 @@ check src/altirra.patch against that revision and rerun the build and tests.
 The patch builds a module instead of a shared library, uses the SDK's CMake,
 includes the host adapter and skips the per-frame debugger RAM snapshot.
 
+### Altirra settings
+
+With Altirra selected, right-click the picture and open **Settings → Altirra**.
+Changes are saved in this browser for this player. They take effect on the next
+cold boot. **Restart with settings** boots the selected media again and loses
+unsaved progress. Switching to Atari800 hides this page and leaves these
+preferences intact.
+
+| Setting | Default | When to change it |
+| --- | --- | --- |
+| Fast disk loading | On | Turn off SIO acceleration to try a disk that depends on normal I/O timing. |
+| Stereo POKEY | Off | Enable a second sound chip for music and demos written for dual POKEY. |
+| Drive sounds | Off | Enable mechanical drive audio during disk activity. |
+| Processing | Performance | Quality enables automatic composite colours and audio filtering when their controls are set to Auto. |
+| Artifact colours | Auto | Use Off, NTSC or PAL, including high-quality modes. This changes composite colour simulation independently of scanlines and machine timing. |
+| Audio filters | Auto | Force filtering on or off independently of Processing. |
+| Overscan | Normal | Extended and Full show more border within the same screen opening. |
+
+Performance leaves both Auto effects off. Explicit colour and filter selections
+override the preset. The high-quality modes can be slower on mobile devices.
+
 ## Quick switch
 
 On the first successful start, **Quick switch** opens automatically. Choose your setup or press Escape to keep the defaults. Returning visitors with saved settings go straight to the emulator. If browser storage is blocked, open the selector manually.

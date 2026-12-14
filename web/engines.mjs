@@ -1,11 +1,13 @@
 // Each restart owns a fresh WASM instance and an isolated in-memory disk.
 // Read heap views on demand because growing WASM memory invalidates them.
-export async function startEngine(engine, { model, pal, media, data, basic }) {
+export async function startEngine(engine, { model, pal, media, data, basic, options }) {
   const alt = engine === "altirra";
   const { default: create } = alt
     ? await import("./altirra.mjs")
     : await import("./atari800.mjs");
   const core = await create();
+  if (alt && options && !core._configure(...options))
+    throw new Error("Invalid Altirra settings");
   if (media) core.FS.writeFile(media === 2 ? "/boot.xex" : "/boot.atr", data);
   if (!core._boot(model, pal, media, basic))
     throw new Error((alt ? "Altirra" : "Atari800") + " failed to initialise");

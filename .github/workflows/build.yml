@@ -35,6 +35,7 @@ jobs:
           trap 'kill $!' EXIT
           curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8080/ >/dev/null
           node tests/quick-switch.mjs
+          node tests/altirra-settings.mjs
           node tests/portraits.mjs
           node tests/modifiers.mjs
           node tests/joysticks.mjs
