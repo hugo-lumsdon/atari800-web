@@ -28,7 +28,11 @@ int boot(int machine, int pal, int media, int basic) {
     };
 
     libatari800_clear_input_array(&input);
-    return libatari800_init(-1, args);
+    if (!libatari800_init(-1, args)) return 0;
+
+    /* Let the guest OS handle 6502 BRK interrupts. Initialisation resets this flag. */
+    libatari800_continue_emulation_on_brk(1);
+    return 1;
 }
 
 /* Apply one frame of host input. Reset and Break take priority over typed keys. */

@@ -31,6 +31,7 @@ jobs:
           # Validate the shipped, fingerprinted Altirra module.
           node tests/boot-disk.mjs /tmp/test.atr
           node tests/altirra.mjs dist /tmp/test.atr
+          node tests/guest-brk.mjs dist
           python3 -m http.server 8080 --bind 127.0.0.1 --directory dist >/tmp/player-http.log 2>&1 &
           trap 'kill $!' EXIT
           curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8080/ >/dev/null
