@@ -1,8 +1,8 @@
 // A shared link may select a known release, never an arbitrary download URL.
-const release = "https://raw.githubusercontent.com/hugo-lumsdon/beagle-3d/a9d38904e3300af4f948f66d94c30f3f1709c997/release/";
+const release = "https://raw.githubusercontent.com/hugo-lumsdon/beagle-3d/bce177767c7a9dbf93fa9777b697ccc5e640be70/release/";
 const hashes = {
-  pal: "d7367a1a49e4860a406cb8ec751f4ae7465be1b03e90bac265428b2e5f0d8fb3",
-  ntsc: "e0c3d569d44f9dbef2320e700305694789f4a390aebce50ffb2251341d48ead2",
+  pal: "64c1752df78eb3364bc53bd6ee3c3564afa48b08fc59efad9d204a47d920c424",
+  ntsc: "7269c32f61a9b1ed69b9890697d5e3a3acd47dec68c917f33c043063b4515270",
 };
 
 export async function beagleLaunch(search) {
