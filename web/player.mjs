@@ -1,3 +1,4 @@
+import { beagleLaunch } from "./beagle.mjs";
 import { createGuide } from "./guide.mjs";
 import { createControllers } from "./controllers.mjs";
 import { createQuickSwitch } from "./quick-switch.mjs";
@@ -425,6 +426,24 @@ try {
   el("video").value = config.video;
   if (config.disk) el("inputMode").value = "joystick";
   restorePreferences(memoryOptions);
+  // Apply the preset once. Do not save it over the player's normal settings.
+  try {
+    const launch = await beagleLaunch(location.search);
+    if (launch) {
+      el("engine").value = "atari800";
+      el("video").value = launch.video;
+      el("machine").value = "xe";
+      memoryOptions(); // First XE entry is 128 KB, core model 1.
+      el("basic").value = "off";
+      el("inputMode").value = "joystick";
+      el("inputMode").dispatchEvent(new Event("change"));
+      const transfer = new DataTransfer();
+      transfer.items.add(launch.file);
+      file.files = transfer.files;
+    }
+  } catch (error) {
+    notice(error.message);
+  }
   button.disabled = false;
   await button.onclick();
 } catch (error) {
