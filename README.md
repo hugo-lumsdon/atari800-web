@@ -115,3 +115,9 @@ In the full setup, click the framed picture to change the portrait. Two clicks f
 Your browser remembers a separate portrait for each computer and region. TV and monitor share the choice, as do both emulator engines. With storage blocked, the choice lasts until you reload.
 
 The [portrait credits](web/portraits/README.txt) distinguish archival photographs from AI-generated prints. To place the frame in your own room, see the [custom scene guide](web/CUSTOM-SCENES.md#position-the-framed-portrait).
+
+### Beagle 3D
+
+[Play PAL](https://hugo-lumsdon.github.io/atari800-web/?game=beagle-3d&video=pal) · [Play NTSC](https://hugo-lumsdon.github.io/atari800-web/?game=beagle-3d&video=ntsc)
+
+The link loads a pinned [Beagle 3D](https://github.com/hugo-lumsdon/beagle-3d) executable, verifies SHA-256 and boots Atari800 as a 128 KB 130XE with BASIC disabled. Port 1 uses the keyboard joystick. The default bindings are the arrow keys and Space. Only the exact game ID is supported. Omitting the region selects PAL. Normal startup and local file selection remain available.
