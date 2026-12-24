@@ -120,4 +120,4 @@ The [portrait credits](web/portraits/README.txt) distinguish archival photograph
 
 [Play PAL](https://hugo-lumsdon.github.io/atari800-web/?game=beagle-3d&video=pal) · [Play NTSC](https://hugo-lumsdon.github.io/atari800-web/?game=beagle-3d&video=ntsc)
 
-The link loads a pinned [Beagle 3D](https://github.com/hugo-lumsdon/beagle-3d) executable, verifies SHA-256 and boots Atari800 as a 128 KB 130XE with BASIC disabled. Port 1 uses the keyboard joystick. The default bindings are the arrow keys and Space. Only the exact game ID is supported. Omitting the region selects PAL. Normal startup and local file selection remain available.
+The links load the latest successful [Beagle 3D](https://github.com/hugo-lumsdon/beagle-3d) executable, verifies SHA-256 and boots Atari800 as a 128 KB 130XE with BASIC disabled. Port 1 uses the keyboard joystick. The default bindings are the arrow keys and Space. Release links add `version=<40-character commit SHA>` to replay a particular build. Only the exact game ID is supported. Omitting the region selects PAL. Normal startup and local file selection remain available.
